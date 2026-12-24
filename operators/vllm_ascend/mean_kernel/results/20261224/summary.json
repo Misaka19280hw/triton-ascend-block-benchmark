@@ -1,0 +1,14 @@
+{
+  "case": "V04-04",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 7.938668204948314,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "F16 将逐行提前返回向量化为逐行读写掩码，保留逐列掩码和 1024 元素分段顺序。",
+  "mode_change": null
+}

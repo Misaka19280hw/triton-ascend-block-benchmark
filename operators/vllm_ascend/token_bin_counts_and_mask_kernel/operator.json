@@ -1,0 +1,26 @@
+{
+  "id": "SRC0421",
+  "definition_id": 421,
+  "name": "token_bin_counts_and_mask_kernel",
+  "kernel_symbol": "token_bin_counts_and_mask_kernel",
+  "family": "bincount",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/token_bin_counts_and_mask_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/bincount.py",
+    "line": 31,
+    "symbol": "token_bin_counts_and_mask_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "0c80c2907482b9d1bbd6386b9a1cf73cd6d4cc63b471016f84af9cb3ad381215",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,14 @@
+{
+  "case": "L09-05",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.6659056587155798,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "相邻四个 PID 的行槽交错排列。保留每 PID 的 4 个槽位与局部、全局比较，组内各 PID 使用 X 和 Y 原有的动态行距。",
+  "mode_change": null
+}

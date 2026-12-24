@@ -1,51 +1,63 @@
 # Triton-Ascend Block 合并 Benchmark
 
-在 Ascend 950PR 上比较原始 F1 和手改 TTIR 的 Block 合并方案。2026-12-24 的快照包含 **474 个内核定义、104 个达标样本、208 份 TTIR**。每个定义最多计一次，每项保留一个实测规格和一个合并方案。
+按来源和内核独立保存 Triton 原始函数、冻结规格、F1 与手改合并 TTIR、正确性检查及 Ascend 950PR 实测结果。目录和命令行参考 [triton-operator-benchmarks](https://github.com/elstainniles/triton-operator-benchmarks/tree/e6cf7c979f4b09968c59f25a15a542d282c9c7f2)。
 
-[逐项成绩](data/results.csv) · [完整索引](data/inventory.csv) · [A5 复跑方法](replay/README.md) · [最新三项复跑](data/replay-smoke.json)
+[算子目录](catalog.json) · [按规格查成绩](data/results.csv) · [A5 运行指南](docs/TESTING.md) · [新入口验证](docs/VALIDATION.md) · [来源与许可](NOTICE)
 
-| 来源仓库 | 定义数 | CV ≥ 2× | VV ≥ 1.5× | 达标定义 |
-|---|---:|---:|---:|---:|
-| LigerKernel | 74 | 0 | 28 | 28 |
-| flash-linear-attention | 292 | 18 | 45 | 63 |
-| sgl-kernel-npu | 48 | 1 | 10 | 11 |
-| vllm-ascend | 60 | 0 | 2 | 2 |
-| **合计** | **474** | **19** | **85** | **104** |
+## 算子库
 
-**如何解读 21.94%**　104 个定义在至少一个已测规格达标。索引中其余 370 个定义没有纳入本次达标样本，涵盖未验证、已测方案未过线和归因未通过等情况。只用这 104 项评估门槛会产生选择偏差，不能估计全仓误合并率。结果限于单内核，不能直接外推到其他规格或端到端任务。
+2026-12-24 归档 474 个按代码位置和符号区分的定义。104 项有独立输入构造、输出检查和手改 TTIR，另外 370 项仅保存原函数。相同名称在不同文件中可对应多个定义。
 
-## 离线复核
+| 来源目录 | 全部定义 | 可执行 | CV ≥ 2× | VV ≥ 1.5× | 仅归档 |
+|---|---:|---:|---:|---:|---:|
+| [LigerKernel](operators/liger_kernel/) | 74 | 28 | 0 | 28 | 46 |
+| [flash-linear-attention](operators/flash_linear_attention/) | 292 | 63 | 18 | 45 | 229 |
+| [sgl-kernel-npu](operators/sgl_kernel_npu/) | 48 | 11 | 1 | 10 | 37 |
+| [vllm-ascend](operators/vllm_ascend/) | 60 | 2 | 0 | 2 | 58 |
+| **合计** | **474** | **104** | **19** | **85** | **370** |
 
-Python 3.10 及以上，只使用标准库。在仓库根目录执行以下命令。
+历史达标覆盖率为 **21.94%**。每项仅保留一个通过范围审核、在该规格达标的方案。只用这 104 项评估门槛会产生选择偏差。其余 370 项未入选的原因各不相同，不能据此判断性能。单内核的结果不保证其它规格或完整模型同样加速。
+
+## 快速上手
+
+离线命令只用 Python 3.10+ 标准库。在仓库根目录运行。
 
 ```bash
-python -B bench.py verify
-python -B bench.py list --kind CV
-python -B bench.py show K33-04
-python -B bench.py list --repo sgl --csv out/sgl.csv
-python -B bench.py compare data/replay-smoke.json
-python -B -m unittest -v
+python tools/run.py list --operator sgl
+python tools/run.py plan --operator K33-04 --variants all
+python tools/verify_repository.py
+python -m unittest discover -s tests -v
 ```
 
-每个 [cases](cases) 子目录包含 `f1.ttir`、`merged.ttir`、参数与布局 `spec.json`、原始设备耗时数组 `timings.json`。文件名就是比较方向。以 [K33-04](cases/K33-04) 为例，仓库调用会为 1×256 的输入分配 56 个逻辑 PID。合并后物理启动网格缩至 7，逐组处理原来的 8 个 PID。原始张量形状与分块不变。
+上卡所需的输入构造与校验代码已经随仓保存，无需旧实验目录。需要另行配置匹配的编译器、CANN、Torch 和设备运行环境。详见[运行指南](docs/TESTING.md)。
 
-- [manifest.json](data/manifest.json) 保存源码提交、编译器标识、逻辑网格、合并范围、TTIR 与二进制摘要。分发 TTIR 的源位置只保留文件名，原文件与分发文件分别记录 SHA-256。
-- [f1-audit.json](data/f1-audit.json) 保存 L09、K13、K33、V04、V53 的额外对照。执行固定版本的原仓启动函数，使用同提交未打实验补丁的编译器，五项 JIT 二进制均与计时基线相同。V04 使用仓库单测的 BF16 入口，显式传入 dtype=None。
-- 对比复跑输出时，可执行 `python -B bench.py compare /path/to/summary.json`。退出码 0 表示通过，1 表示有未过线项，2 表示有无效测量。
+```bash
+python -I tools/run.py run --operator K33-04,fl019 --variants all \
+  --physical-card 1 --environment environment.local.json --output runs/first
+python bench.py compare runs/first/summary.json
+```
 
-## 计时与入选标准
+每次运行会新建目录并写入汇总和逐项日志。仅测基线可传 `--variants baseline`，只查正确性可加 `--correctness-only`。使用 `--operator executable` 串行运行全部 104 项。
 
-1. 同一对照内固定输入、类型、分块、原始逻辑任务和编译参数。F1 直接使用原始 JIT，候选仅重映射 Block 及其地址、维度和掩码。禁止手动删判断、去重写回、更换数学运算或将动态步长固定为测试常量。
-2. 先做输出、精度和缓冲区检查。按历史脚本记录的设备执行顺序配对。每个版本每组取 16 条设备 Duration 的中位数，单位为微秒。每组算 F1 除以合并版本，最后取 10 组加速比的中位数。不要直接用汇总表两列时延相除。
-3. 104 项共 1,040 组配对，另有 98 项带原样重编对照，合计 48,960 条设备耗时。3 项重编的 F1 二进制有差异，两套基线都须过线。6 项无重编计时，已有相同二进制的重放确认。8 项在合并后由编译器自动切换执行模式，详见结果表。
-4. sg033 只有 5/10 组过线，V53-02 有一次早期筛查为 1.497×。保留配对中位数及过线组数，以便查看临界样本。离线检查验证文件身份和算术，语义审核及设备正确性仍依赖原始实验。
+新入口已在 A5 上抽查 9 个定义，其中 5 个完成配对计时，1 个仅测 F1，3 个只做正确性检查。其余 95 个可执行条目完成了离线运行包构建，性能沿用历史记录。[验证范围与失败记录](docs/VALIDATION.md)
 
-## 上卡复跑
+## 一个算子存什么
 
-见 [replay](replay/README.md)。从已有四仓实验归档准备私有运行包，包含原始内核、输入构造和精度检查。生成后可以独立放在原 A5 环境上使用。仓库不携带访问凭据、完整第三方源码、私有环境或编译器二进制。硬件复跑需要原始归档或已生成的运行包，以及匹配的编译器环境。
+以 [K33-04](operators/sgl_kernel_npu/add_gemma_rms_norm_kernel/) 为例，1×256 的输入按仓库逻辑启动 56 个 PID。合并版按 7 组执行，每组依次处理 8 个原始 PID。
 
-快照采用 Triton-Ascend `3b73949b04ac` 的隔离构建，固定 factor=1、axis=-1 和 rule_mask=262647，关闭额外的 StridedAxis 与 Chunk 自动合并。相同设置应用于直接 JIT、原样重编和手改 TTIR。新实验应保留独立的结果目录，避免覆盖快照。
+| 文件 | 用途 |
+|---|---|
+| `upstream/kernel.py`、`operator.json` | 原始函数、提交、路径、行号、许可和 SHA-256 |
+| `kernels.py`、`cases.json`、`spec.json` | 执行入口、规格、布局、参数、分块与种子 |
+| `f1.ttir`、`merged.ttir` | 同规格的原始和手改 TTIR，源位置已去除绝对路径 |
+| `results/20261224/` | 历史实测摘要和逐组设备 Duration |
 
-2026-12-24 以此入口抽测 K33-04、fl019、V53-02，分别为 2.005×、3.962×、1.510×。fl019 首次因设备繁忙未采用。抽测结果与历史结果分别保存。
+每项的输入与校验由 [opbench/runtime_data](opbench/runtime_data/) 的共享适配器提供。104 项函数签名与函数体均核对原仓源码。61 项为固定配置运行调整了外层装饰器，未复现上游所有自动调优过程。仅归档项会在计划中显示 `not_executable`。
 
-维护时可用 `python -B tools/import_archive.py "$ARCHIVE" --dest out/rebuilt` 从本地归档重建本批快照。该导入器只处理已审核的这批记录，新增候选需独立复核。第三方内核的来源和版本见索引与清单，沿用各自上游许可。
+## 历史计时
+
+每组各取 16 个设备耗时的中位数，再对 10 组 F1 与合并版的比值取中位数。CV 门槛 2×，VV 门槛 1.5×。仅接受 Block 合并引起的逻辑 PID、维度、地址和掩码映射变化。固定原始分块与数学语义，拒绝额外去重、删掉边界保护或将动态行距替换成测试常量。
+
+[完整索引](data/inventory.csv) · [历史归档清单](data/manifest.json) · [五项独立基线复核](data/f1-audit.json) · [维护说明](CONTRIBUTING.md)
+
+保留 `python bench.py verify`、`python bench.py list --kind CV` 和 `python bench.py show K33-04`。原始实验目录的导入及复跑工具见 [replay](replay/README.md)。

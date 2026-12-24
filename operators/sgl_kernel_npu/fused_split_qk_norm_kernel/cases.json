@@ -1,0 +1,115 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "qk4096",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "fused_ptr": {
+          "shape": [
+            4096,
+            1088
+          ],
+          "stride": [
+            1088,
+            1
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        "q_lora_ptr": {
+          "shape": [
+            4096,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        "k_nope_ptr": {
+          "shape": [
+            4096,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        "k_pe_ptr": {
+          "shape": [
+            4096,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        "q_rms_w_ptr": {
+          "shape": [
+            512
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        "q_rms_b_ptr": {
+          "shape": [
+            512
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        "k_rms_w_ptr": {
+          "shape": [
+            512
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.bfloat16"
+        },
+        "k_rms_b_ptr": {
+          "shape": [
+            512
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.bfloat16"
+        }
+      },
+      "outputs": [
+        "q_lora_ptr",
+        "k_nope_ptr",
+        "k_pe_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          512,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

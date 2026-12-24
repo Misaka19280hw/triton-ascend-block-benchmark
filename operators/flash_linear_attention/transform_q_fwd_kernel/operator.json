@@ -1,0 +1,26 @@
+{
+  "id": "SRC0309",
+  "definition_id": 309,
+  "name": "transform_q_fwd_kernel",
+  "kernel_symbol": "transform_q_fwd_kernel",
+  "family": "transform_q",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/transform_q_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/path_attn/transform_q.py",
+    "line": 19,
+    "symbol": "transform_q_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "04dc6e40adec397adbda017aa2ce06a92030dd0b8d0ae275adff5f09dd337ecd",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0266",
+  "definition_id": 266,
+  "name": "chunk_kda_fwd_kernel_intra_token_parallel",
+  "kernel_symbol": "chunk_kda_fwd_kernel_intra_token_parallel",
+  "family": "chunk_intra_token_parallel",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_kda_fwd_kernel_intra_token_parallel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/kda/chunk_intra_token_parallel.py",
+    "line": 32,
+    "symbol": "chunk_kda_fwd_kernel_intra_token_parallel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "6a82c1b068f4ad0cd2ef1e15dcf12b4dd47e17fefbe42044941a0d0010b6b2d0",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

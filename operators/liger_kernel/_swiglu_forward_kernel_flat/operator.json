@@ -1,0 +1,26 @@
+{
+  "id": "SRC0024",
+  "definition_id": 24,
+  "name": "_swiglu_forward_kernel_flat",
+  "kernel_symbol": "_swiglu_forward_kernel_flat",
+  "family": "swiglu",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_swiglu_forward_kernel_flat",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/backends/_ascend/ops/swiglu.py",
+    "line": 14,
+    "symbol": "_swiglu_forward_kernel_flat",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "c03daec65f7671b21614755a653505fe9bc3836a5227994c4a84e88ee2f0f068",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

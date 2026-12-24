@@ -1,0 +1,26 @@
+{
+  "id": "SRC0141",
+  "definition_id": 141,
+  "name": "attnres_bwd_kernel_dv",
+  "kernel_symbol": "attnres_bwd_kernel_dv",
+  "family": "fused",
+  "direction": "bwd",
+  "type": "unknown",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/attnres_bwd_kernel_dv",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/attnres/fused.py",
+    "line": 166,
+    "symbol": "attnres_bwd_kernel_dv",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "3dc111548f44ffdca759a02f0faec17b285b90c3dfe40662839f8c47d4c6ec03",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

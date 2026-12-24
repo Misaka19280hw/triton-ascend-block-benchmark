@@ -1,0 +1,26 @@
+{
+  "id": "SRC0304",
+  "definition_id": 304,
+  "name": "parallel_path_bwd_dkv_kernel",
+  "kernel_symbol": "parallel_path_bwd_dkv_kernel",
+  "family": "parallel_path_bwd_inter_dkv",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/parallel_path_bwd_dkv_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/path_attn/parallel_path_bwd_inter_dkv.py",
+    "line": 20,
+    "symbol": "parallel_path_bwd_dkv_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "e6cbdf5f17a8939b26a3946f4abda4236cc40fdfbd40e28cc7220e437dc442de",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

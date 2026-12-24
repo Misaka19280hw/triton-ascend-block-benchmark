@@ -1,0 +1,14 @@
+{
+  "case": "fl044",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.9895287498806686,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "V 64→128。保留完整 64×64 注意力乘积，只给加宽的输出累加器增补同值零张量。",
+  "mode_change": null
+}

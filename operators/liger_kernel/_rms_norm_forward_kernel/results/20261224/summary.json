@@ -1,0 +1,14 @@
+{
+  "case": "lk060",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.700100171290358,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "四行独立平方和及倒均方根计算，W 按列广播，保留 RSTD 与 Y 两个输出。",
+  "mode_change": null
+}

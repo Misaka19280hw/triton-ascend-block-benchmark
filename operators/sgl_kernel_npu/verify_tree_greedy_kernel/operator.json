@@ -1,0 +1,26 @@
+{
+  "id": "SRC0414",
+  "definition_id": 414,
+  "name": "verify_tree_greedy_kernel",
+  "kernel_symbol": "verify_tree_greedy_kernel",
+  "family": "verify_tree_greedy",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "sgl-kernel-npu",
+  "path": "operators/sgl_kernel_npu/verify_tree_greedy_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/sgl-kernel-npu",
+    "revision": "9b71a11897bc29322a1effd87c5d97eeac1eaa38",
+    "path": "python/sgl_kernel_npu/sgl_kernel_npu/sample/verify_tree_greedy.py",
+    "line": 7,
+    "symbol": "verify_tree_greedy_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "db597a288e0d78e5ab58a6b86947734c71a372faa061e889563e8923351b2fb9",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

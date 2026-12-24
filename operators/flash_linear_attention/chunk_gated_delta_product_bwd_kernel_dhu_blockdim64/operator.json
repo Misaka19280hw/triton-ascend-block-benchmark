@@ -1,0 +1,26 @@
+{
+  "id": "SRC0189",
+  "definition_id": 189,
+  "name": "chunk_gated_delta_product_bwd_kernel_dhu_blockdim64",
+  "kernel_symbol": "chunk_gated_delta_product_bwd_kernel_dhu_blockdim64",
+  "family": "chunk_deltaproduct_h",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_gated_delta_product_bwd_kernel_dhu_blockdim64",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gated_delta_product/chunk_deltaproduct_h.py",
+    "line": 217,
+    "symbol": "chunk_gated_delta_product_bwd_kernel_dhu_blockdim64",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "573a823cc8015518dedaa91b0cbeda48b90b7cdd890ed8cb0b5ed6eec78ef51e",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

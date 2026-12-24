@@ -1,0 +1,26 @@
+{
+  "id": "SRC0106",
+  "definition_id": 106,
+  "name": "l2norm_bwd_kernel",
+  "kernel_symbol": "l2norm_bwd_kernel",
+  "family": "l2norm",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/l2norm_bwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/l2norm.py",
+    "line": 113,
+    "symbol": "l2norm_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "b7c8d4b4e05f6168f7a13551e59ac2454fb2b167b900ad84903e71a109f45e1a",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

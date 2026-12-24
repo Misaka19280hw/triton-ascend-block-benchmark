@@ -1,0 +1,26 @@
+{
+  "id": "SRC0048",
+  "definition_id": 48,
+  "name": "_grpo_loss_bwd_kernel",
+  "kernel_symbol": "_grpo_loss_bwd_kernel",
+  "family": "grpo_loss",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_grpo_loss_bwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/grpo_loss.py",
+    "line": 191,
+    "symbol": "_grpo_loss_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "ffd162a355f789c86bb15da2d5e0ead3a2fc8e1509aed7a4c1e4a3d97f416a54",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

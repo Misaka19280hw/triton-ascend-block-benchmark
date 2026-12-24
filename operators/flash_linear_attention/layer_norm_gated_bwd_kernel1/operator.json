@@ -1,0 +1,26 @@
+{
+  "id": "SRC0100",
+  "definition_id": 100,
+  "name": "layer_norm_gated_bwd_kernel1",
+  "kernel_symbol": "layer_norm_gated_bwd_kernel1",
+  "family": "fused_norm_gate",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/layer_norm_gated_bwd_kernel1",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/fused_norm_gate.py",
+    "line": 330,
+    "symbol": "layer_norm_gated_bwd_kernel1",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "814315c31f57c6e953be8d398c74ae3667855aeabe20bbb5de04656e6e4ecf83",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

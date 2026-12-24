@@ -1,0 +1,26 @@
+{
+  "id": "SRC0433",
+  "definition_id": 433,
+  "name": "merge_16x16_to_32x32_inverse_kernel",
+  "kernel_symbol": "merge_16x16_to_32x32_inverse_kernel",
+  "family": "solve_tril",
+  "direction": "unspecified",
+  "type": "cv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/merge_16x16_to_32x32_inverse_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/fla/solve_tril.py",
+    "line": 138,
+    "symbol": "merge_16x16_to_32x32_inverse_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "f59046902c721746cbfab655f385e5dbb1c461fcf3cd379fe6025b4bc0016f92",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0427",
+  "definition_id": 427,
+  "name": "chunk_local_cumsum_scalar_kernel",
+  "kernel_symbol": "chunk_local_cumsum_scalar_kernel",
+  "family": "cumsum",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/chunk_local_cumsum_scalar_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/fla/cumsum.py",
+    "line": 22,
+    "symbol": "chunk_local_cumsum_scalar_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a21d2f48d1a32bc384edfcf68e9e062403eae67d05088227e5adb2f155d4e9d6",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

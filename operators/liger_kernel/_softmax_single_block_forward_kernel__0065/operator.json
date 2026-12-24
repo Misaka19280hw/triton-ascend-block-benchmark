@@ -1,0 +1,40 @@
+{
+  "id": "lk065",
+  "definition_id": 65,
+  "name": "_softmax_single_block_forward_kernel__0065",
+  "kernel_symbol": "_softmax_single_block_forward_kernel",
+  "family": "softmax",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_softmax_single_block_forward_kernel__0065",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/softmax.py",
+    "line": 12,
+    "symbol": "_softmax_single_block_forward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "f0591fc713f5c347bace8e154611d1aee7a6327c26f4797eb0ab366111359deb",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "07e2634e60d067c928fde656487bf92e0e2b9d01c96bac4807f5bd2a5f00741c",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

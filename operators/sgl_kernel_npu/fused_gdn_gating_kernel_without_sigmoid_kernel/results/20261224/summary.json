@@ -1,0 +1,14 @@
+{
+  "case": "K13-02",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.7194541251595301,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿行合并，逐个逻辑 PID 比较 batch 边界，保留头掩码。",
+  "mode_change": null
+}

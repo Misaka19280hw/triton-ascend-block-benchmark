@@ -1,0 +1,14 @@
+{
+  "case": "lk016",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.697532334342693,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "相邻两行共用步进循环，原步长 112。512 行时同组两个 PID 的迭代次数相同，组间可以不同。权重不依赖行，两次 X 读取和原缓存属性均保留。",
+  "mode_change": null
+}

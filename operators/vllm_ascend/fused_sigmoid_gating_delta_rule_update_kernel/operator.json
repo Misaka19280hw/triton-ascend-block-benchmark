@@ -1,0 +1,26 @@
+{
+  "id": "SRC0431",
+  "definition_id": 431,
+  "name": "fused_sigmoid_gating_delta_rule_update_kernel",
+  "kernel_symbol": "fused_sigmoid_gating_delta_rule_update_kernel",
+  "family": "sigmoid_gating",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/fused_sigmoid_gating_delta_rule_update_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/fla/sigmoid_gating.py",
+    "line": 180,
+    "symbol": "fused_sigmoid_gating_delta_rule_update_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "fec4991519a134aa3ed36c6b3b9f10f0a6fb74e55f685c020bf7823d5c1e50d0",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

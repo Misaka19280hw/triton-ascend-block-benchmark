@@ -1,0 +1,26 @@
+{
+  "id": "SRC0015",
+  "definition_id": 15,
+  "name": "_rms_norm_forward_kernel_no_tiling",
+  "kernel_symbol": "_rms_norm_forward_kernel_no_tiling",
+  "family": "rms_norm",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_rms_norm_forward_kernel_no_tiling",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/backends/_ascend/ops/rms_norm.py",
+    "line": 31,
+    "symbol": "_rms_norm_forward_kernel_no_tiling",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "8e517f5726392734bdb559878989065e27f89c94cac85e3132736ae3e9946044",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

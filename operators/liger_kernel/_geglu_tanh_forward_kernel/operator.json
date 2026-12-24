@@ -1,0 +1,40 @@
+{
+  "id": "lk042",
+  "definition_id": 42,
+  "name": "_geglu_tanh_forward_kernel",
+  "kernel_symbol": "_geglu_tanh_forward_kernel",
+  "family": "geglu",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_geglu_tanh_forward_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/geglu.py",
+    "line": 24,
+    "symbol": "_geglu_tanh_forward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "fe715221d47e567cb0d5b3787fd6c0f577cd2bafd6616390a00dde08caad4542",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "5d24a5b00d42dd434cd66729e5115633f29059076bb20366869c438225b20391",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

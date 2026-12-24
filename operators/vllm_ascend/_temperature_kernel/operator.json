@@ -1,0 +1,26 @@
+{
+  "id": "SRC0466",
+  "definition_id": 466,
+  "name": "_temperature_kernel",
+  "kernel_symbol": "_temperature_kernel",
+  "family": "gumbel",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_temperature_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/worker/v2/sample/gumbel.py",
+    "line": 26,
+    "symbol": "_temperature_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "ccf144da9f32d4894e9f25061b9055109c45119b162e030b7e7da021954bea54",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,40 @@
+{
+  "id": "lk064",
+  "definition_id": 64,
+  "name": "_triton_rope",
+  "kernel_symbol": "_triton_rope",
+  "family": "rope",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_triton_rope",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/rope.py",
+    "line": 7,
+    "symbol": "_triton_rope",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "6f4af296ab328b9c1d5322bae4efa916a6393f132a058f169e98d8caefd9db20",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "43d12ffa62e8d7bc8f760631a11ae2af4b6e2de5bb95f78492b691c06c4482d9",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

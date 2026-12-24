@@ -1,0 +1,14 @@
+{
+  "case": "fl142",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.873300991730228,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "K 32→64、V 32→128。K、V 分别对应状态梯度矩阵两轴，原 64 长度点积和门控边界保留。",
+  "mode_change": null
+}

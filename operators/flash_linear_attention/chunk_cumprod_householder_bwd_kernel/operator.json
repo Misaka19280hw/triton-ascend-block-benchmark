@@ -1,0 +1,26 @@
+{
+  "id": "SRC0299",
+  "definition_id": 299,
+  "name": "chunk_cumprod_householder_bwd_kernel",
+  "kernel_symbol": "chunk_cumprod_householder_bwd_kernel",
+  "family": "cumprod_householder_bwd",
+  "direction": "bwd",
+  "type": "unknown",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_cumprod_householder_bwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/path_attn/cumprod_householder_bwd.py",
+    "line": 20,
+    "symbol": "chunk_cumprod_householder_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "4fd36e98b5b69650006e67500a9181d1329a5590f4805be4efbbce7b28f0f743",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

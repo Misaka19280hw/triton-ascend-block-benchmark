@@ -1,0 +1,14 @@
+{
+  "case": "lk052",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.5549824985214036,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "四行独立均值与方差归约，权重和偏置无行索引，保留三次写回。",
+  "mode_change": null
+}

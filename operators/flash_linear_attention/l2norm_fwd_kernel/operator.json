@@ -1,0 +1,26 @@
+{
+  "id": "SRC0105",
+  "definition_id": 105,
+  "name": "l2norm_fwd_kernel",
+  "kernel_symbol": "l2norm_fwd_kernel",
+  "family": "l2norm",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/l2norm_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/l2norm.py",
+    "line": 83,
+    "symbol": "l2norm_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "42caad12fa71a5fa39ccd316c0da14c8c1a7f04d175db28a279e7cb900f6e46c",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

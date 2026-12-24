@@ -1,0 +1,14 @@
+{
+  "case": "DyT_1024_beta1",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.4685815703755,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Y 轴四行展开，原行长 1024。Alpha、Gamma、Beta 无行索引，原列掩码广播。保留原外部逐元素函数。",
+  "mode_change": null
+}

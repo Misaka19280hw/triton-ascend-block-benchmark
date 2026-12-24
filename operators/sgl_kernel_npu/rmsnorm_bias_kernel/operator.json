@@ -1,0 +1,40 @@
+{
+  "id": "sg036",
+  "definition_id": 403,
+  "name": "rmsnorm_bias_kernel",
+  "kernel_symbol": "rmsnorm_bias_kernel",
+  "family": "rmsnorm_bias",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "sgl-kernel-npu",
+  "path": "operators/sgl_kernel_npu/rmsnorm_bias_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/sgl-kernel-npu",
+    "revision": "9b71a11897bc29322a1effd87c5d97eeac1eaa38",
+    "path": "python/sgl_kernel_npu/sgl_kernel_npu/norm/rmsnorm_bias.py",
+    "line": 9,
+    "symbol": "rmsnorm_bias_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a3762e8a9f3b3fb3e855e7e4c6041b3e83177e0a4dc2c059fa05b2f9021aa8d9",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "aee210254ad4e147e5728cd44a562c31185e1b68fac4996b9b7f923b5900856c",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "bf16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

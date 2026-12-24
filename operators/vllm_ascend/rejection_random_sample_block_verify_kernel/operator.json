@@ -1,0 +1,26 @@
+{
+  "id": "SRC0457",
+  "definition_id": 457,
+  "name": "rejection_random_sample_block_verify_kernel",
+  "kernel_symbol": "rejection_random_sample_block_verify_kernel",
+  "family": "reject_sample",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/rejection_random_sample_block_verify_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/reject_sample.py",
+    "line": 455,
+    "symbol": "rejection_random_sample_block_verify_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "5426888bde0a65fc9b1324eb6b215e417e9035b0277ca88701be022aa9cbc283",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

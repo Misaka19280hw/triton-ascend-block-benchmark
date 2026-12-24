@@ -1,0 +1,26 @@
+{
+  "id": "SRC0425",
+  "definition_id": 425,
+  "name": "chunk_fwd_kernel_o_update",
+  "kernel_symbol": "chunk_fwd_kernel_o_update",
+  "family": "chunk_o_update",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/chunk_fwd_kernel_o_update",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/fla/chunk_o_update.py",
+    "line": 25,
+    "symbol": "chunk_fwd_kernel_o_update",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "ddb6ec3458f3f0bebba69fdcb78a7887fa3e3e684c5b49cad6434586bf4e88c3",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

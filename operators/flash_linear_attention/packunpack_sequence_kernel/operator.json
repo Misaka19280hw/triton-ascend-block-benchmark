@@ -1,0 +1,26 @@
+{
+  "id": "SRC0359",
+  "definition_id": 359,
+  "name": "packunpack_sequence_kernel",
+  "kernel_symbol": "packunpack_sequence_kernel",
+  "family": "pack",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/packunpack_sequence_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/pack.py",
+    "line": 28,
+    "symbol": "packunpack_sequence_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a58f4e01bee99c79c721663512c500c9cf628a988808ac4df93541c577de917c",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

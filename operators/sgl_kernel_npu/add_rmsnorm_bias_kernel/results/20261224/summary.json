@@ -1,0 +1,14 @@
+{
+  "case": "sg031",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.6703061712348044,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "八行共用行循环，恢复步长 56。实测 56 行均执行一次，行距沿用 128，残差和归一化输出均保留。",
+  "mode_change": null
+}

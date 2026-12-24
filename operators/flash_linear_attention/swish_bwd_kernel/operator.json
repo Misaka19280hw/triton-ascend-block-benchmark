@@ -1,0 +1,26 @@
+{
+  "id": "SRC0080",
+  "definition_id": 80,
+  "name": "swish_bwd_kernel",
+  "kernel_symbol": "swish_bwd_kernel",
+  "family": "activations",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/swish_bwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/activations.py",
+    "line": 356,
+    "symbol": "swish_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "84f65d0e1960bd30e94b050b6d4529a30eae3b45e51707bb845464a543ec5586",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

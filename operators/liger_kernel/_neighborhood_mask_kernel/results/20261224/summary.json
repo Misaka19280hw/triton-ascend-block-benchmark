@@ -1,0 +1,14 @@
+{
+  "case": "lk035",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.732896762901699,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "邻域上下界按 16 个逻辑行分别比较，列掩码独立于行，保留原选择与输出。",
+  "mode_change": null
+}

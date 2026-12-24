@@ -1,0 +1,40 @@
+{
+  "id": "gc118",
+  "definition_id": 334,
+  "name": "k_update_fwd_kernel_long",
+  "kernel_symbol": "k_update_fwd_kernel_long",
+  "family": "fused_k_update",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/k_update_fwd_kernel_long",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/rwkv7/fused_k_update.py",
+    "line": 76,
+    "symbol": "k_update_fwd_kernel_long",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a06bb3bb3a9732f930195377541bc8a34110e390c6b31c4cbc10adb6e49c4e54",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "e4b65f0116413371515d42bc1132edbc3c77ba581ea6d309ad1dd5b6161161f1",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

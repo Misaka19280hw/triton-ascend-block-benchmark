@@ -1,0 +1,26 @@
+{
+  "id": "SRC0294",
+  "definition_id": 294,
+  "name": "parallel_nsa_kernel_topk",
+  "kernel_symbol": "parallel_nsa_kernel_topk",
+  "family": "parallel",
+  "direction": "unspecified",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/parallel_nsa_kernel_topk",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/nsa/parallel.py",
+    "line": 44,
+    "symbol": "parallel_nsa_kernel_topk",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a6c5f086eb017565fb61a2407337ed457c54aee1b8474c4bac87690b2feb07a5",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

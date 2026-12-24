@@ -1,0 +1,40 @@
+{
+  "id": "lk050",
+  "definition_id": 50,
+  "name": "_kldiv_kernel_forward",
+  "kernel_symbol": "_kldiv_kernel_forward",
+  "family": "kl_div",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_kldiv_kernel_forward",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/kl_div.py",
+    "line": 47,
+    "symbol": "_kldiv_kernel_forward",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "9f844a5649792f1cbe644c63c9352dc714e2eca9d087e4622d0c3b444d5ccb27",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "b45c5442067cc23e1e269e9b2f6cd6274b259413512b9c7afd2bbb4c77b209b5",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

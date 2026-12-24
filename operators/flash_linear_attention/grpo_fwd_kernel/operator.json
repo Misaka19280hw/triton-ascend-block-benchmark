@@ -1,0 +1,26 @@
+{
+  "id": "SRC0101",
+  "definition_id": 101,
+  "name": "grpo_fwd_kernel",
+  "kernel_symbol": "grpo_fwd_kernel",
+  "family": "grpo",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/grpo_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/grpo.py",
+    "line": 80,
+    "symbol": "grpo_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "fbb3d1d3ad298f8edb500fa6af239b295da11fb29707dc0b266ebe690493fa26",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

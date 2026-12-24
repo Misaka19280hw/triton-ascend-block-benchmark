@@ -1,0 +1,40 @@
+{
+  "id": "L09-05",
+  "definition_id": 9,
+  "name": "_layer_norm_forward_kernel_npu",
+  "kernel_symbol": "_layer_norm_forward_kernel_npu",
+  "family": "layer_norm",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_layer_norm_forward_kernel_npu",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/backends/_ascend/ops/layer_norm.py",
+    "line": 18,
+    "symbol": "_layer_norm_forward_kernel_npu",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "5fd2a6435a828f3ee74b8a7a3fa873744275091cdd1ff760f7640c4880a7b724",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "617cbbd54921b4bf9ebaf832c0077d38997c02ff40a9d876ef4619242681ecfd",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

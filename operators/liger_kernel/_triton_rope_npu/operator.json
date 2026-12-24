@@ -1,0 +1,26 @@
+{
+  "id": "SRC0019",
+  "definition_id": 19,
+  "name": "_triton_rope_npu",
+  "kernel_symbol": "_triton_rope_npu",
+  "family": "rope",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_triton_rope_npu",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/backends/_ascend/ops/rope.py",
+    "line": 10,
+    "symbol": "_triton_rope_npu",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "d45ba2e4b0a4296e4cde70feb58cd0014d1e15afba73c51144394bc7854248a1",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

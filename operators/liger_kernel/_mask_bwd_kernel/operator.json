@@ -1,0 +1,26 @@
+{
+  "id": "SRC0056",
+  "definition_id": 56,
+  "name": "_mask_bwd_kernel",
+  "kernel_symbol": "_mask_bwd_kernel",
+  "family": "multi_token_attention",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_mask_bwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/multi_token_attention.py",
+    "line": 45,
+    "symbol": "_mask_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "9fa70bd1e447c892d76d324819d159201139b2b132b6c86547c074bbbbb3de60",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

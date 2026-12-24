@@ -1,0 +1,26 @@
+{
+  "id": "SRC0053",
+  "definition_id": 53,
+  "name": "_layer_norm_backward_kernel__0053",
+  "kernel_symbol": "_layer_norm_backward_kernel",
+  "family": "layer_norm",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_layer_norm_backward_kernel__0053",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/layer_norm.py",
+    "line": 90,
+    "symbol": "_layer_norm_backward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "1edf1ac016af5b192c422452c932028d37f94cd4728db86be41d57c24016fead",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

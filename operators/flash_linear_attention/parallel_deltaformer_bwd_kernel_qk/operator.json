@@ -1,0 +1,26 @@
+{
+  "id": "SRC0187",
+  "definition_id": 187,
+  "name": "parallel_deltaformer_bwd_kernel_qk",
+  "kernel_symbol": "parallel_deltaformer_bwd_kernel_qk",
+  "family": "parallel",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/parallel_deltaformer_bwd_kernel_qk",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/deltaformer/parallel.py",
+    "line": 459,
+    "symbol": "parallel_deltaformer_bwd_kernel_qk",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "f9d29cd950464bbf823d8b263d0fec4c312b3c1ab474e54b2c65a2e77216b2a3",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

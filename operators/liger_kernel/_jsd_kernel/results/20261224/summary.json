@@ -1,0 +1,14 @@
+{
+  "case": "lk049",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.6596768475390657,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "相邻 16 行展开，指数、对数、原掩码和 loss、梯度两路输出保留，两侧归约均沿原列。",
+  "mode_change": null
+}

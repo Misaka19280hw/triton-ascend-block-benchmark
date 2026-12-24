@@ -1,0 +1,14 @@
+{
+  "case": "gc072",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.9810964830315387,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "X 轴 F4。%p_v_18 相邻范围由 8 扩为 32，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+  "mode_change": null
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0428",
+  "definition_id": 428,
+  "name": "fused_qkvzba_split_reshape_cat_kernel",
+  "kernel_symbol": "fused_qkvzba_split_reshape_cat_kernel",
+  "family": "fused_qkvzba_split_reshape",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/fused_qkvzba_split_reshape_cat_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/fla/fused_qkvzba_split_reshape.py",
+    "line": 21,
+    "symbol": "fused_qkvzba_split_reshape_cat_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "d3743b4b45563baafec5c23253202b7700288860e8431b172a91b2af670f4ebc",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

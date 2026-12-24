@@ -1,0 +1,26 @@
+{
+  "id": "SRC0117",
+  "definition_id": 117,
+  "name": "rotary_embedding_kernel",
+  "kernel_symbol": "rotary_embedding_kernel",
+  "family": "rotary",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/rotary_embedding_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/rotary.py",
+    "line": 47,
+    "symbol": "rotary_embedding_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "53f8533be5473bd0c65cb3bfd29938088a2d87f177f21154cb0c73487a5a6b5f",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

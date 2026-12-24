@@ -1,0 +1,26 @@
+{
+  "id": "SRC0341",
+  "definition_id": 341,
+  "name": "parallel_simple_gla_bwd_kernel",
+  "kernel_symbol": "parallel_simple_gla_bwd_kernel",
+  "family": "parallel",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/parallel_simple_gla_bwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/simple_gla/parallel.py",
+    "line": 381,
+    "symbol": "parallel_simple_gla_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "21abce21779d868047be545c75561b35df9ac690ee61d8f1c4c03b06e3bd3dd4",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

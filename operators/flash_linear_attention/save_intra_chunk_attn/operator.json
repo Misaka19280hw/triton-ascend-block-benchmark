@@ -1,0 +1,26 @@
+{
+  "id": "SRC0180",
+  "definition_id": 180,
+  "name": "save_intra_chunk_attn",
+  "kernel_symbol": "save_intra_chunk_attn",
+  "family": "parallel",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/save_intra_chunk_attn",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/delta_rule/parallel.py",
+    "line": 134,
+    "symbol": "save_intra_chunk_attn",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "88ae91734ca8ea8a1bb972903e3896e180dcebb95b9d22d3192c449ed71a1c65",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

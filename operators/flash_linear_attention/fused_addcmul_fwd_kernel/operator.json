@@ -1,0 +1,26 @@
+{
+  "id": "SRC0331",
+  "definition_id": 331,
+  "name": "fused_addcmul_fwd_kernel",
+  "kernel_symbol": "fused_addcmul_fwd_kernel",
+  "family": "fused_addcmul",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/fused_addcmul_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/rwkv7/fused_addcmul.py",
+    "line": 55,
+    "symbol": "fused_addcmul_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "5b00f4e50c1587eea073e82b789fe0202bb93008e37ec180150d4d4e3204b2e2",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

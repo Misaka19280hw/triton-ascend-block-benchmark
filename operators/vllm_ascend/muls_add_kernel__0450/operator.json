@@ -1,0 +1,26 @@
+{
+  "id": "SRC0450",
+  "definition_id": 450,
+  "name": "muls_add_kernel__0450",
+  "kernel_symbol": "muls_add_kernel",
+  "family": "muls_add",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/muls_add_kernel__0450",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/muls_add.py",
+    "line": 8,
+    "symbol": "muls_add_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "486c777358acf2e8567072a2ed0498b5444ffba3a1e991ce5ecff471b1846e2c",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,14 @@
+{
+  "case": "sg016",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.0693608802972236,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "合并四行。组内 X、Y、Z 分别按原调用的动态行距寻址，未固定为 256。",
+  "mode_change": null
+}

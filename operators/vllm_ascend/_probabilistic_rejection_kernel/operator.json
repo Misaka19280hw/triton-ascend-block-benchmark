@@ -1,0 +1,26 @@
+{
+  "id": "SRC0474",
+  "definition_id": 474,
+  "name": "_probabilistic_rejection_kernel",
+  "kernel_symbol": "_probabilistic_rejection_kernel",
+  "family": "rejection_sampler_utils",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_probabilistic_rejection_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/worker/v2/spec_decode/rejection_sampler_utils.py",
+    "line": 188,
+    "symbol": "_probabilistic_rejection_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "9505e554d5df2d8a392721da8087509d28b3f978f67a06b529edbde94b9f8a27",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

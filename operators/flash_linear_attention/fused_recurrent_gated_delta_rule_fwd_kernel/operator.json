@@ -1,0 +1,40 @@
+{
+  "id": "fl046",
+  "definition_id": 192,
+  "name": "fused_recurrent_gated_delta_rule_fwd_kernel",
+  "kernel_symbol": "fused_recurrent_gated_delta_rule_fwd_kernel",
+  "family": "fused_recurrent",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/fused_recurrent_gated_delta_rule_fwd_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gated_delta_rule/fused_recurrent.py",
+    "line": 30,
+    "symbol": "fused_recurrent_gated_delta_rule_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "90551e4f914c9bb023392df72563fc812b4dca7dd53b9236cb5f31506ef36417",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "79f3e10c39a91ed6446e19870f707b58cfe53963bbf355e6b4d38ccb9a640bc5",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

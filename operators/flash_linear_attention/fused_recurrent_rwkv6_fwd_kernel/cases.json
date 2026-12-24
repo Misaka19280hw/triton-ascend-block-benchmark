@@ -1,0 +1,164 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc107",
+      "suite": "fp16",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "q": {
+          "dtype": "torch.float16",
+          "shape": [
+            4,
+            2048,
+            4,
+            16
+          ],
+          "storage_offset": 0,
+          "stride": [
+            131072,
+            64,
+            16,
+            1
+          ]
+        },
+        "k": {
+          "dtype": "torch.float16",
+          "shape": [
+            4,
+            2048,
+            4,
+            16
+          ],
+          "storage_offset": 0,
+          "stride": [
+            131072,
+            64,
+            16,
+            1
+          ]
+        },
+        "v": {
+          "dtype": "torch.float16",
+          "shape": [
+            4,
+            2048,
+            4,
+            256
+          ],
+          "storage_offset": 0,
+          "stride": [
+            2097152,
+            1024,
+            256,
+            1
+          ]
+        },
+        "w": {
+          "dtype": "torch.float16",
+          "shape": [
+            4,
+            2048,
+            4,
+            16
+          ],
+          "storage_offset": 0,
+          "stride": [
+            131072,
+            64,
+            16,
+            1
+          ]
+        },
+        "u": {
+          "dtype": "torch.float16",
+          "shape": [
+            4,
+            16
+          ],
+          "storage_offset": 0,
+          "stride": [
+            16,
+            1
+          ]
+        },
+        "o": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            4,
+            2048,
+            4,
+            256
+          ],
+          "storage_offset": 0,
+          "stride": [
+            8388608,
+            2097152,
+            1024,
+            256,
+            1
+          ]
+        },
+        "h0": {
+          "dtype": "torch.float16",
+          "shape": [
+            4,
+            4,
+            16,
+            256
+          ],
+          "storage_offset": 0,
+          "stride": [
+            16384,
+            4096,
+            256,
+            1
+          ]
+        },
+        "ht": {
+          "dtype": "torch.float32",
+          "shape": [
+            4,
+            4,
+            16,
+            256
+          ],
+          "storage_offset": 0,
+          "stride": [
+            16384,
+            4096,
+            256,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "ht",
+        "o"
+      ],
+      "options": {
+        "num_warps": 1,
+        "num_stages": 3,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          8,
+          1,
+          16
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          2,
+          1,
+          16
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

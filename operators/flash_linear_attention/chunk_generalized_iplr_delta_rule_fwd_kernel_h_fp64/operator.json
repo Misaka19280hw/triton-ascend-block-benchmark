@@ -1,0 +1,26 @@
+{
+  "id": "SRC0230",
+  "definition_id": 230,
+  "name": "chunk_generalized_iplr_delta_rule_fwd_kernel_h_fp64",
+  "kernel_symbol": "chunk_generalized_iplr_delta_rule_fwd_kernel_h_fp64",
+  "family": "chunk",
+  "direction": "fwd",
+  "type": "unknown",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_generalized_iplr_delta_rule_fwd_kernel_h_fp64",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/generalized_delta_rule/iplr/chunk.py",
+    "line": 125,
+    "symbol": "chunk_generalized_iplr_delta_rule_fwd_kernel_h_fp64",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "2458b7fbe686f2ca5ca631d632ae457fc4b6e381a8dadf491b697cd6b8fe76c3",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,236 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc120",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "grad_output_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            1024
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            1
+          ]
+        },
+        "o_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            1024
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            1
+          ]
+        },
+        "r_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            16,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            64,
+            1
+          ]
+        },
+        "k_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            16,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            64,
+            1
+          ]
+        },
+        "r_k_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            16,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            64,
+            1
+          ]
+        },
+        "v_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            16,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            64,
+            1
+          ]
+        },
+        "g_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            1024
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            1
+          ]
+        },
+        "grad_o_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            1024
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            1
+          ]
+        },
+        "grad_r_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            16,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            64,
+            1
+          ]
+        },
+        "grad_k_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            16,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            64,
+            1
+          ]
+        },
+        "grad_r_k_intermediate_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            16,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            64,
+            1
+          ]
+        },
+        "grad_v_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            16,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            64,
+            1
+          ]
+        },
+        "grad_g_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            2,
+            1024,
+            1024
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1048576,
+            1024,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "grad_g_ptr",
+        "grad_k_ptr",
+        "grad_o_ptr",
+        "grad_r_k_intermediate_ptr",
+        "grad_r_ptr",
+        "grad_v_ptr"
+      ],
+      "options": {
+        "num_warps": 2,
+        "num_stages": 4,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          2,
+          256,
+          16
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          2,
+          32,
+          16
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

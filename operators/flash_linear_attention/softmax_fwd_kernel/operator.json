@@ -1,0 +1,40 @@
+{
+  "id": "gc136",
+  "definition_id": 362,
+  "name": "softmax_fwd_kernel",
+  "kernel_symbol": "softmax_fwd_kernel",
+  "family": "softmax",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/softmax_fwd_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/softmax.py",
+    "line": 27,
+    "symbol": "softmax_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "d56b41d75e7531b69f1f19f107ee662b99d5c1bbcfb963c8e7096ebcd7e75b32",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "1144c238578ef7315779e3e3d4eb76d4efe0c87d28adca8d4b247458846fb1dc",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

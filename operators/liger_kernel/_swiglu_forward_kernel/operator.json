@@ -1,0 +1,40 @@
+{
+  "id": "lk071",
+  "definition_id": 71,
+  "name": "_swiglu_forward_kernel",
+  "kernel_symbol": "_swiglu_forward_kernel",
+  "family": "swiglu",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_swiglu_forward_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/swiglu.py",
+    "line": 15,
+    "symbol": "_swiglu_forward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "6d1f16e29da11e22ac7b3dcc9232c2f33b948d9be5373e70bede65dbca985464",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "3f56f91026549ae05e41daabf79063be63b2b53a2080add6618b6685a100cbcc",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

@@ -1,0 +1,134 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "fl042",
+      "suite": "fp16",
+      "spec": "spec.json",
+      "seed": 14004,
+      "tensors": {
+        "k": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            128,
+            4,
+            64
+          ],
+          "stride": [
+            32768,
+            256,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            128,
+            4,
+            256
+          ],
+          "stride": [
+            131072,
+            1024,
+            256,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "w": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            128,
+            4,
+            64
+          ],
+          "stride": [
+            32768,
+            256,
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "v_new": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            128,
+            4,
+            256
+          ],
+          "stride": [
+            131072,
+            1024,
+            256,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "g": {
+          "dtype": "torch.float32",
+          "shape": [
+            7,
+            128,
+            4
+          ],
+          "stride": [
+            512,
+            4,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "h": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            2,
+            4,
+            64,
+            256
+          ],
+          "stride": [
+            131072,
+            65536,
+            16384,
+            256,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "v_new",
+        "h"
+      ],
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          4,
+          28,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          1,
+          28,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

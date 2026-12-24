@@ -1,0 +1,26 @@
+{
+  "id": "SRC0014",
+  "definition_id": 14,
+  "name": "_triton_qwen2vl_mrope_npu",
+  "kernel_symbol": "_triton_qwen2vl_mrope_npu",
+  "family": "qwen2vl_mrope",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_triton_qwen2vl_mrope_npu",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/backends/_ascend/ops/qwen2vl_mrope.py",
+    "line": 10,
+    "symbol": "_triton_qwen2vl_mrope_npu",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "5f25efa4b3587686d0ac6f74bb69ac387064898b9733021600326e717a6d3a1e",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

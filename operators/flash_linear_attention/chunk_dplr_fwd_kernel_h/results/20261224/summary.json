@@ -1,0 +1,14 @@
+{
+  "case": "fl063",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.4021822425133728,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "V 16→128。状态和新值两次写回随 V 扩大，三次点积均保留原公共维。",
+  "mode_change": null
+}

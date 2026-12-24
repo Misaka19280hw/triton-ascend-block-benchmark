@@ -1,0 +1,14 @@
+{
+  "case": "V53-02",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5561503683601148,
+  "passed_pairs": 9,
+  "threshold": 1.5,
+  "review": "相邻两行并行执行，保留先 maximumf 再 maxnumf 归约的顺序和两轮循环。",
+  "mode_change": null
+}

@@ -1,0 +1,14 @@
+{
+  "case": "lk065",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.161594607122085,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "相邻 16 行共用行循环，原步长 3584 未改，3584 行均执行一次，最大值和指数和按行独立。",
+  "mode_change": null
+}

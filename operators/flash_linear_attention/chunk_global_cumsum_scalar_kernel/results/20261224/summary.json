@@ -1,0 +1,14 @@
+{
+  "case": "gc125",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.4601069503526,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "X 轴 F8。八头各占一列，组内批次相同，循环长度仍为 (batch*T+T)-batch*T。每个逻辑块独立归约。扫描轴与方向未变。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+  "mode_change": "mix_simd_simt → simd"
+}

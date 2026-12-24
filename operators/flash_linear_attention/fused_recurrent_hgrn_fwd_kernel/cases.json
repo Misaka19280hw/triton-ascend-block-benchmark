@@ -1,0 +1,79 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "fl096",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "x": {
+          "dtype": "torch.float32",
+          "shape": [
+            56,
+            128,
+            512
+          ],
+          "stride": [
+            65536,
+            512,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "g": {
+          "dtype": "torch.float32",
+          "shape": [
+            56,
+            128,
+            512
+          ],
+          "stride": [
+            65536,
+            512,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "o": {
+          "dtype": "torch.float32",
+          "shape": [
+            56,
+            128,
+            512
+          ],
+          "stride": [
+            65536,
+            512,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "o"
+      ],
+      "options": {
+        "num_warps": 2,
+        "num_stages": 3,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          4,
+          56,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          1,
+          56,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

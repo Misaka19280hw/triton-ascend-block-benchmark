@@ -1,0 +1,14 @@
+{
+  "case": "FLA268",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 10.570366863146642,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Y 轴 F64。相邻头各占一个新列，列步长为 1，原时间维逻辑保留。每个逻辑块独立归约。保留原计算和全部逻辑写回",
+  "mode_change": null
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0203",
+  "definition_id": 203,
+  "name": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+  "kernel_symbol": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+  "family": "chunk_kkt",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gated_oja_rule/chunk_kkt.py",
+    "line": 167,
+    "symbol": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_intra",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "6de6c3424ad8b41cb603541dd42be553a531361849c3875bf3cfa8d84128f7fc",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

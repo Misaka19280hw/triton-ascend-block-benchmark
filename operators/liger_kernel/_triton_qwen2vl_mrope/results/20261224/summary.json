@@ -1,0 +1,14 @@
+{
+  "case": "lk059",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.557333743509976,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "四个独立 PID 并行，保留三个位置分量的列掩码、Q/K 头边界及四次分半写回。",
+  "mode_change": null
+}

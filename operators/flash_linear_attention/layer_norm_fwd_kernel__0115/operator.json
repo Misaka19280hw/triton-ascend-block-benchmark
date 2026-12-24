@@ -1,0 +1,40 @@
+{
+  "id": "fl006",
+  "definition_id": 115,
+  "name": "layer_norm_fwd_kernel__0115",
+  "kernel_symbol": "layer_norm_fwd_kernel",
+  "family": "layernorm_gated",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/layer_norm_fwd_kernel__0115",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/layernorm_gated.py",
+    "line": 55,
+    "symbol": "layer_norm_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "825fbfae3cec0a0e1d204d4e7d256374ab8d8d33bf0ef0b3ce615246d9c0b000",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "d6c3c28fae54beba7fe44af5a87291888cd5ea2ce2a063f624fb4d816ed33810",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

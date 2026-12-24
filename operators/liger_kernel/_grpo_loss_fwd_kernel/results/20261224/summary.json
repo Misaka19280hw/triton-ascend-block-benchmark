@@ -1,0 +1,14 @@
+{
+  "case": "lk047",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.0009357927640843,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "按 Y 轴相邻 8 个位置独立计算，advantage 取决于 X 轴 batch，自然广播。两路裁剪比较和四次写回保留。",
+  "mode_change": "simd → mix_simd_simt"
+}

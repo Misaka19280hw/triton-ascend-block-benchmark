@@ -1,0 +1,14 @@
+{
+  "case": "gc084",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.5165965857078105,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "V 16→128。三处写回均按 V 扩大，状态初末逻辑和三次点积保留。",
+  "mode_change": null
+}

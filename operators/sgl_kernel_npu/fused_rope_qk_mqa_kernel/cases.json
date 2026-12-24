@@ -1,0 +1,102 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "sg033",
+      "suite": "fp16",
+      "spec": "spec.json",
+      "seed": 18124,
+      "tensors": {
+        "query_ptr": {
+          "shape": [
+            256,
+            1,
+            64
+          ],
+          "stride": [
+            64,
+            64,
+            1
+          ],
+          "dtype": "torch.float16",
+          "storage_offset": 0
+        },
+        "key_ptr": {
+          "shape": [
+            256,
+            1,
+            64
+          ],
+          "stride": [
+            64,
+            64,
+            1
+          ],
+          "dtype": "torch.float16",
+          "storage_offset": 0
+        },
+        "cos_sin_ptr": {
+          "shape": [
+            256,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float16",
+          "storage_offset": 0
+        },
+        "out_q_ptr": {
+          "shape": [
+            256,
+            1,
+            64
+          ],
+          "stride": [
+            64,
+            64,
+            1
+          ],
+          "dtype": "torch.float16",
+          "storage_offset": 0
+        },
+        "out_k_ptr": {
+          "shape": [
+            256,
+            1,
+            64
+          ],
+          "stride": [
+            64,
+            64,
+            1
+          ],
+          "dtype": "torch.float16",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "out_q_ptr",
+        "out_k_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          256,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

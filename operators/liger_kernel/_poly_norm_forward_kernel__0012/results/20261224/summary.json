@@ -1,0 +1,14 @@
+{
+  "case": "lk012",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.8274377650009381,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "按行并行保留三个幂次和三路归约，三个权重与偏置均不依赖行，保留三次 RSTD 和一次 Y 写回。",
+  "mode_change": null
+}

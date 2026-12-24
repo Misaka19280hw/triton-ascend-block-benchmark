@@ -1,0 +1,40 @@
+{
+  "id": "fl044",
+  "definition_id": 190,
+  "name": "chunk_fwd_kernel_o__0190",
+  "kernel_symbol": "chunk_fwd_kernel_o",
+  "family": "chunk_deltaproduct_o",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_fwd_kernel_o__0190",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gated_delta_product/chunk_deltaproduct_o.py",
+    "line": 36,
+    "symbol": "chunk_fwd_kernel_o",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "505b1760016fe3d5c08db1d5e25a6f0c4b9e44fcaa13abd277b0cdc6e3917bf5",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "23171bd13ff9baef37f636c78ccfcd8222d4fb172c29cbec910a1651b5141750",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

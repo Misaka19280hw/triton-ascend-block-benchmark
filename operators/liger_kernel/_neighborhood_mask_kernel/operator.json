@@ -1,0 +1,40 @@
+{
+  "id": "lk035",
+  "definition_id": 35,
+  "name": "_neighborhood_mask_kernel",
+  "kernel_symbol": "_neighborhood_mask_kernel",
+  "family": "fused_neighborhood_attention",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_neighborhood_mask_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/fused_neighborhood_attention.py",
+    "line": 14,
+    "symbol": "_neighborhood_mask_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "fcb8e88c931ede038ff3d9622ffbaaeac094538e94c254c21a19b575c1836003",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "e931c3374a73bbba8af73569f6da50f9517af722712935d3b14a5e113b753ce8",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

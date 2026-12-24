@@ -1,0 +1,40 @@
+{
+  "id": "lk073",
+  "definition_id": 73,
+  "name": "_tv_distance_kernel__0073",
+  "kernel_symbol": "_tv_distance_kernel",
+  "family": "tvd",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_tv_distance_kernel__0073",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/tvd.py",
+    "line": 44,
+    "symbol": "_tv_distance_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "281fd15e18b1934a13e462cd7c3811fb400407c02fd04113c977049cd7e735dc",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "a5604bfdb95baf66961c3b01d054de75982e8ac060d595232783857357ad636e",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

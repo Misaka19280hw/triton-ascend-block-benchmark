@@ -1,0 +1,14 @@
+{
+  "case": "gc135",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.6341842951700465,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "X 轴 F8。沿连续特征维扩展 tensor_ptr，原偏移、步长和边界保留。保留原计算和全部逻辑写回",
+  "mode_change": null
+}

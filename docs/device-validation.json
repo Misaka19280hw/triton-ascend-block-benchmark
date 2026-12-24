@@ -1,0 +1,520 @@
+[
+  {
+    "case": "K13-02",
+    "status": "baseline",
+    "mode": "baseline",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 9,
+    "binaries": {
+      "f1": "dd3f7a1db53f2e70ea3bddfff8cd6920a9c8ce38d8589ac9df5c125a6e02c62e"
+    },
+    "script_sha256": "9106f26b735651e5aec2021e183c8413192a12c303f7eefca96ca6069a8e7ce3",
+    "profiler_sha256": "f150dbaefff5f9d9e062d1b21bb1f61850bc0099df8111d241e901b8e09f87e2",
+    "result": {
+      "baseline_only": true,
+      "correct": true,
+      "times_us": {
+        "f1": [
+          2.538,
+          2.2590000000000003,
+          2.1870000000000003,
+          2.1525,
+          2.219,
+          2.2115,
+          2.1475,
+          2.3135000000000003,
+          2.301,
+          2.1895
+        ]
+      },
+      "status": "baseline"
+    }
+  },
+  {
+    "case": "K33-04",
+    "status": "passed",
+    "mode": "paired",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "f1": "52df6ff049ecb724d8c8bbaa26e87079df928b0c554ee4b1347f7c506081c693",
+      "noop": "52df6ff049ecb724d8c8bbaa26e87079df928b0c554ee4b1347f7c506081c693",
+      "serial8": "3c532fcfe58ce4560b0af72d3faed5c8e46bbf272418ddaa215b419e85bff2a6"
+    },
+    "script_sha256": "9106f26b735651e5aec2021e183c8413192a12c303f7eefca96ca6069a8e7ce3",
+    "profiler_sha256": "38594d43bd5774d97b9e5396aef00980d54ad1dc8c97583b2d1433df6f8c67fa",
+    "result": {
+      "speedup": 1.8529119286038445,
+      "replay_speedup": 1.8285694758322235,
+      "pairs": [
+        2.0647562337179006,
+        1.7720030349013653,
+        1.8943270300333703,
+        1.9182316118935836,
+        1.9336016096579474,
+        1.760286900717252,
+        1.7495183044315994,
+        1.8112655449890271,
+        1.8114968271743186,
+        1.9909740503948856
+      ],
+      "threshold": 1.5,
+      "passed": true,
+      "same_binary": true,
+      "times_us": {
+        "f1": [
+          2.774,
+          2.3354999999999997,
+          2.5545,
+          2.4515,
+          2.4025,
+          2.3315,
+          2.27,
+          2.476,
+          2.4265,
+          2.6470000000000002
+        ],
+        "serial8": [
+          1.3435000000000001,
+          1.318,
+          1.3485,
+          1.278,
+          1.2425000000000002,
+          1.3245,
+          1.2974999999999999,
+          1.367,
+          1.3395000000000001,
+          1.3295
+        ],
+        "noop": [
+          2.7825,
+          2.632,
+          2.238,
+          2.2205,
+          2.2895000000000003,
+          2.2835,
+          2.2885,
+          2.526,
+          2.4305,
+          2.637
+        ]
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "case": "L09-05",
+    "status": "correct",
+    "mode": "correctness_only",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "f1": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "noop": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "dynamic4": "4effbdae8cb9076ba42168ff36ca980d1777e03cfe1c259c2a9cdaf8378b6217"
+    },
+    "script_sha256": "56d02db829e0bdcbea4844ab7f49dcaedc05b11680afd365caa0b3424c71a012",
+    "profiler_sha256": null,
+    "result": {
+      "correct": true,
+      "correctness_only": true,
+      "status": "correct"
+    }
+  },
+  {
+    "case": "L09-05",
+    "status": "invalid",
+    "mode": "correctness_only",
+    "complete": true,
+    "quiet": false,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 100,
+    "binaries": {
+      "f1": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "noop": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "dynamic4": "4effbdae8cb9076ba42168ff36ca980d1777e03cfe1c259c2a9cdaf8378b6217"
+    },
+    "script_sha256": "56d02db829e0bdcbea4844ab7f49dcaedc05b11680afd365caa0b3424c71a012",
+    "profiler_sha256": null
+  },
+  {
+    "case": "L09-05",
+    "status": "invalid",
+    "mode": "paired",
+    "complete": false,
+    "quiet": false,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 100,
+    "binaries": {
+      "f1": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "noop": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "dynamic4": "4effbdae8cb9076ba42168ff36ca980d1777e03cfe1c259c2a9cdaf8378b6217"
+    },
+    "script_sha256": "56d02db829e0bdcbea4844ab7f49dcaedc05b11680afd365caa0b3424c71a012",
+    "profiler_sha256": null
+  },
+  {
+    "case": "L09-05",
+    "status": "passed",
+    "mode": "paired",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 1,
+    "binaries": {
+      "f1": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "noop": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "dynamic4": "4effbdae8cb9076ba42168ff36ca980d1777e03cfe1c259c2a9cdaf8378b6217"
+    },
+    "script_sha256": "56d02db829e0bdcbea4844ab7f49dcaedc05b11680afd365caa0b3424c71a012",
+    "profiler_sha256": "fc9732c0ae11e98be9cd893ee47b1acd2931867420c35f49082873d0cf808cb7",
+    "result": {
+      "speedup": 1.5988987448229899,
+      "replay_speedup": 1.6014572277353358,
+      "pairs": [
+        1.6028349826156727,
+        1.5988670083625574,
+        1.588894821142552,
+        1.5837549933422104,
+        1.6091984938138786,
+        1.5911409395973153,
+        1.5867768595041323,
+        1.6161290322580646,
+        1.641248303934871,
+        1.5989304812834224
+      ],
+      "threshold": 1.5,
+      "passed": true,
+      "same_binary": true,
+      "times_us": {
+        "dynamic4": [
+          1.8695,
+          1.8535,
+          1.873,
+          1.8775,
+          1.859,
+          1.8625,
+          1.8755,
+          1.86,
+          1.8425,
+          1.87
+        ],
+        "f1": [
+          2.9965,
+          2.9635,
+          2.976,
+          2.9735,
+          2.9915000000000003,
+          2.9635,
+          2.976,
+          3.0060000000000002,
+          3.024,
+          2.99
+        ],
+        "noop": [
+          2.988,
+          3.01,
+          2.9855,
+          2.9610000000000003,
+          2.983,
+          3.0025,
+          2.9835000000000003,
+          2.9655,
+          2.9865,
+          3.004
+        ]
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "case": "V04-04",
+    "status": "passed",
+    "mode": "paired",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "f1": "a6a1bb94c6403809a1ba0903a232345a4fc789a1a9b8ab51b9abcc6455764998",
+      "noop": "a6a1bb94c6403809a1ba0903a232345a4fc789a1a9b8ab51b9abcc6455764998",
+      "p16": "392231b1efbb40c0eb43ac8558dc6a708e84339bc3dc0770846afd27ebb2eac8"
+    },
+    "script_sha256": "0a15a2e72e11e9594ca251f978b8ce6c4b0276ac7e61a6c985b98576d6b0f593",
+    "profiler_sha256": "08acc79368283f0529da32028d98e822145d0ffa92d9632ad5ff57159d2de02e",
+    "result": {
+      "speedup": 7.858848269168554,
+      "replay_speedup": 7.855183486199541,
+      "pairs": [
+        7.844302490643954,
+        7.873287671232878,
+        7.871625984760429,
+        7.801156812339332,
+        7.942762041508941,
+        7.910736376066151,
+        7.858751213199612,
+        7.858945325137497,
+        7.832422000643294,
+        7.795238706365503
+      ],
+      "threshold": 1.5,
+      "passed": true,
+      "same_binary": true,
+      "times_us": {
+        "p16": [
+          7.7490000000000006,
+          7.7379999999999995,
+          7.743,
+          7.779999999999999,
+          7.661,
+          7.6795,
+          7.7275,
+          7.7275,
+          7.7725,
+          7.792
+        ],
+        "f1": [
+          60.7855,
+          60.923500000000004,
+          60.95,
+          60.693,
+          60.8495,
+          60.7505,
+          60.7285,
+          60.730000000000004,
+          60.8775,
+          60.7405
+        ],
+        "noop": [
+          60.8665,
+          60.731,
+          60.826,
+          60.8185,
+          60.702,
+          60.738,
+          60.892,
+          61.067499999999995,
+          60.637,
+          60.725
+        ]
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "case": "V53-02",
+    "status": "correct",
+    "mode": "correctness_only",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "f1": "60ce3c5a82bf35d7aafe4fa726d8b5f641c5a25262ecf11f21e56954e0eb8768",
+      "noop": "60ce3c5a82bf35d7aafe4fa726d8b5f641c5a25262ecf11f21e56954e0eb8768",
+      "rows2": "1e704ab7b4395631b4991b0822023d05a481f4b37b1b69a073a5f336ba15380e"
+    },
+    "script_sha256": "670f2e6be1b314c58c46b16e7d7c48e5dfa51441d04cce93929be6e544ec0aee",
+    "profiler_sha256": null,
+    "result": {
+      "correct": true,
+      "correctness_only": true,
+      "status": "correct"
+    }
+  },
+  {
+    "case": "fl019",
+    "status": "passed",
+    "mode": "paired",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "noop": "1a374ade03f5003508ab4f79a12740226df84c9b59be0c585a5d81d9e2abd98f",
+      "f1": "1a374ade03f5003508ab4f79a12740226df84c9b59be0c585a5d81d9e2abd98f",
+      "merge8_x": "8f4ff1a250f87d64f25ffc1b4a9cb51264855c80df7b47f8a9e9f51d608b7039"
+    },
+    "script_sha256": "8ef595c3324a89b512b920bede5641773369e36c238062114586ad411b3ef300",
+    "profiler_sha256": "ea4e099df15099264bcd92a8c1f0eadae20d5bff902c4bdba8b4eb19beb32684",
+    "result": {
+      "speedup": 3.8871003301590115,
+      "replay_speedup": 3.894173896242822,
+      "pairs": [
+        3.7864153523121247,
+        3.893934054870375,
+        4.009381146920866,
+        3.9243810952738185,
+        3.9539210219496126,
+        3.886797214091047,
+        3.8874034462269758,
+        3.860057427837389,
+        3.8501390820584147,
+        3.8358535614803024
+      ],
+      "threshold": 2.0,
+      "passed": true,
+      "same_binary": true,
+      "times_us": {
+        "merge8_x": [
+          10.2395,
+          9.932500000000001,
+          9.913499999999999,
+          9.9975,
+          9.863499999999998,
+          9.907,
+          10.097999999999999,
+          9.9255,
+          10.065999999999999,
+          10.052
+        ],
+        "f1": [
+          38.771,
+          38.676500000000004,
+          39.747,
+          39.234,
+          38.9995,
+          38.5065,
+          39.254999999999995,
+          38.313,
+          38.7555,
+          38.558
+        ],
+        "noop": [
+          39.751999999999995,
+          39.144999999999996,
+          39.131,
+          39.105999999999995,
+          39.064,
+          38.698,
+          38.596999999999994,
+          37.8965,
+          38.832499999999996,
+          38.6535
+        ]
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "case": "fl027",
+    "status": "correct",
+    "mode": "correctness_only",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "f1": "c81caa20017486ffc662076b244cd2fc39859bf2dc8ecf3fe11acfd674ae68f2",
+      "merge4_x": "0b267d498dc290a2842760c9af448f1aecdde56219af5f7f9f465a8163ca3eff"
+    },
+    "script_sha256": "8ef595c3324a89b512b920bede5641773369e36c238062114586ad411b3ef300",
+    "profiler_sha256": null,
+    "result": {
+      "correct": true,
+      "correctness_only": true,
+      "status": "correct"
+    }
+  },
+  {
+    "case": "lk012",
+    "status": "correct",
+    "mode": "correctness_only",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "f1": "e4dc29d94ebcbacb959dadf878d0965ab9cabc555ec1151847ce1daeb0f8a592",
+      "noop": "e4dc29d94ebcbacb959dadf878d0965ab9cabc555ec1151847ce1daeb0f8a592",
+      "merged": "5b69e3e29c31c5ef5912945ec8efcbf4acb8b36d77f15d753a41e6930f4c498f"
+    },
+    "script_sha256": "54e45fea534a817c5f919acfa0370a831ccda54e2c24368f6e6371a0d653adb3",
+    "profiler_sha256": null,
+    "result": {
+      "correct": true,
+      "correctness_only": true,
+      "status": "correct"
+    }
+  },
+  {
+    "case": "sg033",
+    "status": "passed",
+    "mode": "paired",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "f1": "05d123062f2b1887d63210c317832203340c49040ac6227f9d1810b08d5e3f4a",
+      "noop": "05d123062f2b1887d63210c317832203340c49040ac6227f9d1810b08d5e3f4a",
+      "merged": "3594f501f0bf2058912cbd299246e36164de73d295996ace1f03c2438bc1fdaf"
+    },
+    "script_sha256": "54e45fea534a817c5f919acfa0370a831ccda54e2c24368f6e6371a0d653adb3",
+    "profiler_sha256": "6932d7016b7e29fcb203b30dbbeb0ad6d2929e74ec89ca5c9f57cf48970fe032",
+    "result": {
+      "speedup": 1.57117100869264,
+      "replay_speedup": 1.565224042255891,
+      "pairs": [
+        1.623807706982068,
+        1.5786915887850468,
+        1.6256342792708138,
+        1.5408865112724492,
+        1.574558032282859,
+        1.5553267178431007,
+        1.4921607496846283,
+        1.620286085825748,
+        1.5677839851024211,
+        1.5600072189135534
+      ],
+      "threshold": 1.5,
+      "passed": true,
+      "same_binary": true,
+      "times_us": {
+        "f1": [
+          4.256,
+          4.223,
+          4.325,
+          4.0325,
+          4.0969999999999995,
+          4.1535,
+          4.140000000000001,
+          4.361000000000001,
+          4.2095,
+          4.322
+        ],
+        "merged": [
+          2.621,
+          2.675,
+          2.6605,
+          2.617,
+          2.6020000000000003,
+          2.6704999999999997,
+          2.7744999999999997,
+          2.6915,
+          2.6849999999999996,
+          2.7705
+        ],
+        "noop": [
+          3.851,
+          4.1685,
+          4.1915,
+          4.115,
+          4.083,
+          4.2135,
+          4.221,
+          4.2555,
+          4.0995,
+          4.3255
+        ]
+      },
+      "status": "passed"
+    }
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "id": "gc060",
+  "definition_id": 149,
+  "name": "chunk_comba_cumsum_scalar_bwd_kernel",
+  "kernel_symbol": "chunk_comba_cumsum_scalar_bwd_kernel",
+  "family": "utils",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_comba_cumsum_scalar_bwd_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/comba/utils.py",
+    "line": 108,
+    "symbol": "chunk_comba_cumsum_scalar_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "76c4a86ff8a49b30daad972649f08197886ea2f3a9d9a618ae228f9ff20ccee1",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "5694c89dbba5dc6d498801f1829e14d6b96a5b8961da13a083ceb87f5c4ffa54",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

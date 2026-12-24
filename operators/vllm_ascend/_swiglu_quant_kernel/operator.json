@@ -1,0 +1,26 @@
+{
+  "id": "SRC0415",
+  "definition_id": 415,
+  "name": "_swiglu_quant_kernel",
+  "kernel_symbol": "_swiglu_quant_kernel",
+  "family": "swiglu_quant",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_swiglu_quant_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/activation/swiglu_quant.py",
+    "line": 8,
+    "symbol": "_swiglu_quant_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "499249ef4ef24b53bebd8d3bebfe3bf06d3e137c9055f82fef053eadbf97e2b0",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

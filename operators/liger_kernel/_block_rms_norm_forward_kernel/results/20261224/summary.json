@@ -1,0 +1,14 @@
+{
+  "case": "lk062",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.0641489270732087,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "每块从 32 行扩至 128 行，行起点与行范围同步扩大，列维 128 和行列掩码的比较上界均保留。",
+  "mode_change": null
+}

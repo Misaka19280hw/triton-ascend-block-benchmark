@@ -1,0 +1,14 @@
+{
+  "case": "gc105",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.5370059955013096,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Z 轴 F16。按原头编号增设首维，输入及输出跨头步长 16 和 64，原边界轴顺移。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+  "mode_change": null
+}

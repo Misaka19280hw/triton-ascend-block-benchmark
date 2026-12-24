@@ -8,6 +8,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from statistics import median
+from opbench.catalog import build, catalog, case_path
 
 ROOT = Path(__file__).resolve().parent
 LIMIT = {"CV": 2.0, "VV": 1.5}
@@ -62,13 +63,16 @@ def verify(root=ROOT):
     eligible = {int(x["id"]): x for x in inv if x["case"]}
     require(len(records) == len(eligible) and {c["id"] for c in records} == set(eligible),
             "Inventory membership mismatch")
-    require(set(p.name for p in (root / "cases").iterdir() if p.is_dir()) ==
-            {r["case"] for r in records}, "Unexpected case directories")
+    entries = catalog(root)
+    require(entries == build(root), "Catalog does not match pinned inventory")
+    paths = {e["id"]: root / e["path"] for e in entries if e["runner"]}
+    require(set(paths) == {r["case"] for r in records}, "Unexpected case directories")
     results = []
     for rec in records:
         name = rec["case"]
         require(re.fullmatch(r"[\w-]+", name), "Invalid case name")
-        loc = root / "cases" / name
+        loc = paths[name]
+        history = loc / "results/20261224"
         source = eligible[rec["id"]]
         require(all(source[k] == rec[k] for k in ["repo", "kernel", "case", "kind"]), name)
         a, b = rec["grid"], rec["merged_grid"]
@@ -79,13 +83,13 @@ def verify(root=ROOT):
             require(fingerprint(path) == rec[arm]["sha256"], f"{name}: modified {arm} TTIR")
             require("tt.func public @" + rec["kernel"] + "(" in path.read_text("utf-8"),
                     f"{name}: wrong kernel")
-        for key in ["spec", "timings"]:
-            require(fingerprint(loc / (key + ".json")) == rec[key + "_sha256"],
+        for key, folder in [("spec", loc), ("timings", history)]:
+            require(fingerprint(folder / (key + ".json")) == rec[key + "_sha256"],
                     f"{name}: modified {key}")
         spec = read(loc / "spec.json")
         require(spec["order"] == list(spec["args"]), f"{name}: invalid argument order")
         same = rec["f1"]["binary_sha256"] == rec["recompiled_binary_sha256"]
-        stats = score(read(loc / "timings.json"), rec["kind"], same)
+        stats = score(read(history / "timings.json"), rec["kind"], same)
         require(stats["speedup"] == rec["speedup"] and stats["passed_pairs"] == rec["passed_pairs"]
                 and stats["passed"], f"{name}: paired result mismatch")
         results.append(dict(id=rec["id"], case=name, repo=rec["repo"], kind=rec["kind"],
@@ -163,13 +167,18 @@ def main():
         table = [r for r in table if r["case"] == args.value or str(r["id"]) == args.value]
         if len(table) != 1:
             parser.error("Unknown or ambiguous case")
-        print(json.dumps({**table[0], "inputs": read(ROOT / "cases" / table[0]["case"] / "spec.json")},
+        print(json.dumps({**table[0], "inputs": read(case_path(table[0]["case"]) / "spec.json")},
                          ensure_ascii=False, indent=2))
     elif args.command == "list":
         for r in table:
             print(f"{r['case']:23} {r['kind']}  {r['speedup']:7.3f}x  {r['passed_pairs']:2}/10  {r['kernel']}")
     else:
         rerun = read(Path(args.value))
+        archived = {e["id"] for e in catalog() if not e["runner"]}
+        rerun = {name: row for name, row in rerun.items()
+                 if not (name in archived and row.get("status") == "not_executable")}
+        if any(row.get("baseline_only") or row.get("correctness_only") for row in rerun.values()):
+            parser.error("Comparison requires paired measurements, not a baseline or correctness-only run")
         require(rerun and not set(rerun).difference(r["case"] for r in results), "Unknown replay cases")
         table = [r for r in table if r["case"] in rerun]
         require(table, "No matching replay results")

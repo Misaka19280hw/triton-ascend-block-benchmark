@@ -1,0 +1,26 @@
+{
+  "id": "SRC0085",
+  "definition_id": 85,
+  "name": "causal_conv1d_update_kernel",
+  "kernel_symbol": "causal_conv1d_update_kernel",
+  "family": "kernels",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/causal_conv1d_update_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/conv/triton/kernels.py",
+    "line": 348,
+    "symbol": "causal_conv1d_update_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "23e7f652aa3deb59318059da38b045591a1bb70a65f7b08208b2d287de197d2d",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

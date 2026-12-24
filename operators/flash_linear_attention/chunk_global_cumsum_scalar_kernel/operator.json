@@ -1,0 +1,40 @@
+{
+  "id": "gc125",
+  "definition_id": 353,
+  "name": "chunk_global_cumsum_scalar_kernel",
+  "kernel_symbol": "chunk_global_cumsum_scalar_kernel",
+  "family": "cumsum",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_global_cumsum_scalar_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/cumsum.py",
+    "line": 145,
+    "symbol": "chunk_global_cumsum_scalar_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "f4ca93b6e659526ede1bb4fddcb34b76ed134e3b341b1f792339d4fcfc21668d",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "75fdd6a1d757164ad8ac878f52973de6d2fdcbfcf93c030ebec5f1ab4eb11555",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

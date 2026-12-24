@@ -1,0 +1,40 @@
+{
+  "id": "V04-04",
+  "definition_id": 418,
+  "name": "mean_kernel",
+  "kernel_symbol": "mean_kernel",
+  "family": "mean",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/mean_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/batch_invariant/mean.py",
+    "line": 25,
+    "symbol": "mean_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "e4d2527e3072754db61cbf027936f9d7a7511d2fb4b382dc3a80eba768982cde",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "26389ae524da7ca7ca638e8f37630904890431f7e4a602dc35bda1d66312d899",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "bf16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

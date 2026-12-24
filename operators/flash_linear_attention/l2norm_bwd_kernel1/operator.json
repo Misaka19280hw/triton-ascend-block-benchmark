@@ -1,0 +1,40 @@
+{
+  "id": "gc032",
+  "definition_id": 104,
+  "name": "l2norm_bwd_kernel1",
+  "kernel_symbol": "l2norm_bwd_kernel1",
+  "family": "l2norm",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/l2norm_bwd_kernel1",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/l2norm.py",
+    "line": 54,
+    "symbol": "l2norm_bwd_kernel1",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "d2681a80e0fcbcb56e2a7f3fb068e35ebabdc0d3c57d05d6ade9957b8b35c4db",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "930e10f8ecd3a876b0e0ca90f0c030af45c1fbe2c6e433dcc4ec52a4f9ad027c",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

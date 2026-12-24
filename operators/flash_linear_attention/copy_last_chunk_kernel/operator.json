@@ -1,0 +1,26 @@
+{
+  "id": "SRC0277",
+  "definition_id": 277,
+  "name": "copy_last_chunk_kernel",
+  "kernel_symbol": "copy_last_chunk_kernel",
+  "family": "chunk",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/copy_last_chunk_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/log_linear_attn/chunk.py",
+    "line": 829,
+    "symbol": "copy_last_chunk_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "5965c65c3762ed7320791312bdfc6fc0b7d0caee532db321c377498f7d24bab5",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

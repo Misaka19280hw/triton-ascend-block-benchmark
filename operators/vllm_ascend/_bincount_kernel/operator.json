@@ -1,0 +1,26 @@
+{
+  "id": "SRC0472",
+  "definition_id": 472,
+  "name": "_bincount_kernel",
+  "kernel_symbol": "_bincount_kernel",
+  "family": "penalties",
+  "direction": "unspecified",
+  "type": "unknown",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_bincount_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/worker/v2/sample/penalties.py",
+    "line": 168,
+    "symbol": "_bincount_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "ec6b0ea7010b6acabd21c0455be8c1fec6a3269f084fe759ba07dc0d4890e454",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0081",
+  "definition_id": 81,
+  "name": "swiglu_fwd_kernel",
+  "kernel_symbol": "swiglu_fwd_kernel",
+  "family": "activations",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/swiglu_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/activations.py",
+    "line": 553,
+    "symbol": "swiglu_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "00caf45fe3abc928260650239877c20d8c29850253ab6b2b9375e3256a641a78",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

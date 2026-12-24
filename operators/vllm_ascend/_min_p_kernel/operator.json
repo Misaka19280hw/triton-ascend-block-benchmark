@@ -1,0 +1,26 @@
+{
+  "id": "SRC0470",
+  "definition_id": 470,
+  "name": "_min_p_kernel",
+  "kernel_symbol": "_min_p_kernel",
+  "family": "min_p",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_min_p_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/worker/v2/sample/min_p.py",
+    "line": 27,
+    "symbol": "_min_p_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "d8ed881a1dd89a7ee27cb283161b1869c00f340ccd14cf20fe1e320ef5de4739",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,14 @@
+{
+  "case": "sg025",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.593047183731409,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "只合并 Y 轴的 8 个 128 特征块，范围扩至 1024，保留特征上界和所有状态写回。两处分支依赖序列或状态槽，与特征轴无关。",
+  "mode_change": "simd → mix_simd_simt"
+}

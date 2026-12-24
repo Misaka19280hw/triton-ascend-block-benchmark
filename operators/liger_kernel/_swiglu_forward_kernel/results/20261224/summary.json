@@ -1,0 +1,14 @@
+{
+  "case": "lk071",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.5728565684073192,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "相邻 16 行并行，原两路输入、指数运算和逐元素乘法保留。",
+  "mode_change": null
+}

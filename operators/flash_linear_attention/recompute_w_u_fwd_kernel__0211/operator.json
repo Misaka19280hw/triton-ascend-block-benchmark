@@ -1,0 +1,26 @@
+{
+  "id": "SRC0211",
+  "definition_id": 211,
+  "name": "recompute_w_u_fwd_kernel__0211",
+  "kernel_symbol": "recompute_w_u_fwd_kernel",
+  "family": "wy_fast",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/recompute_w_u_fwd_kernel__0211",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gated_oja_rule/wy_fast.py",
+    "line": 30,
+    "symbol": "recompute_w_u_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "45fc0a2f450f19dc5dbf44c634fd3037f18f037c46e94204606dfa4debb8a582",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

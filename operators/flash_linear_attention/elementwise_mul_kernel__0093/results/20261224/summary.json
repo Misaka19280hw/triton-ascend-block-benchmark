@@ -1,0 +1,14 @@
+{
+  "case": "gc021",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.595101590539749,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "X 轴 F4。%o_x_2 相邻范围由 128 扩为 512，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+  "mode_change": null
+}

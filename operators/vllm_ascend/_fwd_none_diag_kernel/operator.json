@@ -1,0 +1,26 @@
+{
+  "id": "SRC0448",
+  "definition_id": 448,
+  "name": "_fwd_none_diag_kernel",
+  "kernel_symbol": "_fwd_none_diag_kernel",
+  "family": "lightning_attn",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_fwd_none_diag_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/mamba/lightning_attn.py",
+    "line": 305,
+    "symbol": "_fwd_none_diag_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "305ab12ff44b09e44c7a5bbe275c7daa6f4088df5a64d35bd9e02d2c9917e724",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

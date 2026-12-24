@@ -1,0 +1,119 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "fl065",
+      "suite": "fp16",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "A_qk": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            64,
+            4,
+            16
+          ],
+          "stride": [
+            4096,
+            64,
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "kg": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            64,
+            4,
+            128
+          ],
+          "stride": [
+            32768,
+            512,
+            128,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "do": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            64,
+            4,
+            256
+          ],
+          "stride": [
+            65536,
+            1024,
+            256,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "dv": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            64,
+            4,
+            256
+          ],
+          "stride": [
+            65536,
+            1024,
+            256,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "dh": {
+          "dtype": "torch.float16",
+          "shape": [
+            7,
+            4,
+            4,
+            128,
+            256
+          ],
+          "stride": [
+            524288,
+            131072,
+            32768,
+            256,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "dv"
+      ],
+      "options": {
+        "num_warps": 2,
+        "num_stages": 2,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          8,
+          4,
+          28
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          1,
+          4,
+          28
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

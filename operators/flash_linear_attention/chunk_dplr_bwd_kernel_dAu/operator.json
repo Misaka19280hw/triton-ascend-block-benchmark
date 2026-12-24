@@ -1,0 +1,26 @@
+{
+  "id": "SRC0220",
+  "definition_id": 220,
+  "name": "chunk_dplr_bwd_kernel_dAu",
+  "kernel_symbol": "chunk_dplr_bwd_kernel_dAu",
+  "family": "chunk_o_bwd",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_dplr_bwd_kernel_dAu",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/generalized_delta_rule/dplr/chunk_o_bwd.py",
+    "line": 35,
+    "symbol": "chunk_dplr_bwd_kernel_dAu",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "af8d27b3d012f8ed3dd1e926efd976cd8cc9cb13245b94782ed8a18382b9b736",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

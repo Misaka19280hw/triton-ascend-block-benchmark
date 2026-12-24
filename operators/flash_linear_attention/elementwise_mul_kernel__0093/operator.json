@@ -1,0 +1,40 @@
+{
+  "id": "gc021",
+  "definition_id": 93,
+  "name": "elementwise_mul_kernel__0093",
+  "kernel_symbol": "elementwise_mul_kernel",
+  "family": "fused_kl_div",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/elementwise_mul_kernel__0093",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/fused_kl_div.py",
+    "line": 91,
+    "symbol": "elementwise_mul_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "c054a5aeacd53b37a525a22ce44016dbf3fe6c0f4d4fde552f31cb3a3efd5a3c",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "53f9fcf1dd72c366e6dbd8100a6f5674e439ef13e754ad3f76f85a1dfa5e6c96",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

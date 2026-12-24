@@ -1,0 +1,26 @@
+{
+  "id": "SRC0234",
+  "definition_id": 234,
+  "name": "prepare_wy_repr_fwd_kernel_chunk32__0234",
+  "kernel_symbol": "prepare_wy_repr_fwd_kernel_chunk32",
+  "family": "wy_fast",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/prepare_wy_repr_fwd_kernel_chunk32__0234",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/generalized_delta_rule/iplr/wy_fast.py",
+    "line": 30,
+    "symbol": "prepare_wy_repr_fwd_kernel_chunk32",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "0c45860d5de03b049f62091a32327b961162092a85a405bae8217badb603a5bb",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

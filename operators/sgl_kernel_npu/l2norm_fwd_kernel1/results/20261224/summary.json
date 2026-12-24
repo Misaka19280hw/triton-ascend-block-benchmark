@@ -1,0 +1,14 @@
+{
+  "case": "l2",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.711468927517797,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "相邻四行按运行时 D 形成行偏移，保留平方和、sqrt 和原列边界。",
+  "mode_change": null
+}

@@ -1,0 +1,14 @@
+{
+  "case": "lk033",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.3233902416845367,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "残差加法、平方和、倒均方根和三次写回均保留，权重按列读取后广播。",
+  "mode_change": null
+}

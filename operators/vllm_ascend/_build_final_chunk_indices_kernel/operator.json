@@ -1,0 +1,26 @@
+{
+  "id": "SRC0438",
+  "definition_id": 438,
+  "name": "_build_final_chunk_indices_kernel",
+  "kernel_symbol": "_build_final_chunk_indices_kernel",
+  "family": "gdn_chunk_meta",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_build_final_chunk_indices_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/gdn_chunk_meta.py",
+    "line": 68,
+    "symbol": "_build_final_chunk_indices_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "b1cd05ad825524c9c95a32ffda056741018cd049c1658bb19a5a7b82750911b6",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

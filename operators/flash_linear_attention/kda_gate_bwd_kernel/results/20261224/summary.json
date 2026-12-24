@@ -1,0 +1,14 @@
+{
+  "case": "gc093",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.386129445817151,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Y 轴 F8。八头独立计算，每头步长 16，归约与边界轴随首维顺移。每个逻辑块独立归约。保留原计算和全部逻辑写回",
+  "mode_change": null
+}

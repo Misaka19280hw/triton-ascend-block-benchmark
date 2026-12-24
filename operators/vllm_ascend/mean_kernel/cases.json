@@ -1,0 +1,57 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "V04-04",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 170304,
+      "tensors": {
+        "input_ptr": {
+          "shape": [
+            8192,
+            512,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            512,
+            1,
+            1
+          ]
+        },
+        "output_ptr": {
+          "shape": [
+            8192,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "stride": [
+            1,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "output_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          8192,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          512,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

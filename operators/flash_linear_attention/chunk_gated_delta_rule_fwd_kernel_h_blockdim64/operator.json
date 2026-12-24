@@ -1,0 +1,40 @@
+{
+  "id": "fl019",
+  "definition_id": 153,
+  "name": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+  "kernel_symbol": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+  "family": "chunk_delta_h",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/common/chunk_delta_h.py",
+    "line": 41,
+    "symbol": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "926fb04d557112948a6a8182607222bc73d3e39a91441f743b59754a5e988784",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "556623ce54bbaa0224469083b29ccd08f56026778cdb03ab21cbb1e51ad4f370",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

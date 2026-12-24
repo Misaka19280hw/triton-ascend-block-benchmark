@@ -1,0 +1,26 @@
+{
+  "id": "SRC0089",
+  "definition_id": 89,
+  "name": "layer_norm_bwd_kernel__0089",
+  "kernel_symbol": "layer_norm_bwd_kernel",
+  "family": "fused_bitlinear",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/layer_norm_bwd_kernel__0089",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/fused_bitlinear.py",
+    "line": 208,
+    "symbol": "layer_norm_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "2b93b51abcfa5e75bfa2e7e21856d9947f6608899ce992b492063cd8df27a63a",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

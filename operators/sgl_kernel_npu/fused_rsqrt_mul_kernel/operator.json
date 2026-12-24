@@ -1,0 +1,26 @@
+{
+  "id": "SRC0404",
+  "definition_id": 404,
+  "name": "fused_rsqrt_mul_kernel",
+  "kernel_symbol": "fused_rsqrt_mul_kernel",
+  "family": "rmsnorm_split",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "sgl-kernel-npu",
+  "path": "operators/sgl_kernel_npu/fused_rsqrt_mul_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/sgl-kernel-npu",
+    "revision": "9b71a11897bc29322a1effd87c5d97eeac1eaa38",
+    "path": "python/sgl_kernel_npu/sgl_kernel_npu/norm/rmsnorm_split.py",
+    "line": 34,
+    "symbol": "fused_rsqrt_mul_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "903e3864407a111b5e4aea7a9e34501c9fd5f3b990377f2264e0ba433bf69855",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

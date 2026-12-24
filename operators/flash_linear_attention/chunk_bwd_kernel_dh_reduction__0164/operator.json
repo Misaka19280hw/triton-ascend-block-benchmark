@@ -1,0 +1,26 @@
+{
+  "id": "SRC0164",
+  "definition_id": 164,
+  "name": "chunk_bwd_kernel_dh_reduction__0164",
+  "kernel_symbol": "chunk_bwd_kernel_dh_reduction",
+  "family": "chunk_h_split",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_bwd_kernel_dh_reduction__0164",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/common/chunk_h_split.py",
+    "line": 359,
+    "symbol": "chunk_bwd_kernel_dh_reduction",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "bb6524608f991a7b72c3093adfb4ffb77cffde44e1bee4fcaa3bb548e31ade75",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0169",
+  "definition_id": 169,
+  "name": "chunk_scaled_dot_kkt_fwd_kernel__0169",
+  "kernel_symbol": "chunk_scaled_dot_kkt_fwd_kernel",
+  "family": "chunk_scaled_dot_kkt",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_scaled_dot_kkt_fwd_kernel__0169",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/common/chunk_scaled_dot_kkt.py",
+    "line": 32,
+    "symbol": "chunk_scaled_dot_kkt_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "0e83844bb6b0cf1b67d3b2790b99c3cbe85ad4082936e746a61fbcb4c249434f",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

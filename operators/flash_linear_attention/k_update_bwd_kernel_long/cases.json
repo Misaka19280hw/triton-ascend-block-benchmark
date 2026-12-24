@@ -1,0 +1,133 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc116",
+      "suite": "fp16",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "grad_out": {
+          "dtype": "torch.float16",
+          "shape": [
+            8,
+            4096,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            262144,
+            64,
+            1
+          ]
+        },
+        "k": {
+          "dtype": "torch.float16",
+          "shape": [
+            8,
+            4096,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            262144,
+            64,
+            1
+          ]
+        },
+        "a": {
+          "dtype": "torch.float16",
+          "shape": [
+            8,
+            4096,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            262144,
+            64,
+            1
+          ]
+        },
+        "ka": {
+          "dtype": "torch.float16",
+          "shape": [
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1
+          ]
+        },
+        "dk": {
+          "dtype": "torch.float16",
+          "shape": [
+            8,
+            4096,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            262144,
+            64,
+            1
+          ]
+        },
+        "da": {
+          "dtype": "torch.float16",
+          "shape": [
+            8,
+            4096,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            262144,
+            64,
+            1
+          ]
+        },
+        "dka": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            4096,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            262144,
+            64,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "da",
+        "dk",
+        "dka"
+      ],
+      "options": {
+        "num_warps": 8,
+        "num_stages": 2,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          1,
+          64,
+          8
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          1,
+          64,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0460",
+  "definition_id": 460,
+  "name": "_triton_rope_siso",
+  "kernel_symbol": "_triton_rope_siso",
+  "family": "rope",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_triton_rope_siso",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/rope.py",
+    "line": 181,
+    "symbol": "_triton_rope_siso",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "4d3b1851877be2e4ba56d9b6b923ae47ebb8119342ec132556cfcfca5e24dd4f",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

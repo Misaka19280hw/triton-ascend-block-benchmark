@@ -1,0 +1,40 @@
+{
+  "id": "V53-02",
+  "definition_id": 468,
+  "name": "_topk_log_softmax_kernel",
+  "kernel_symbol": "_topk_log_softmax_kernel",
+  "family": "logprob",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_topk_log_softmax_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "CORRECTNESS_VALIDATED",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/worker/v2/sample/logprob.py",
+    "line": 28,
+    "symbol": "_topk_log_softmax_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "00255b7f17d65620c07c411835023cb24974e2b35419e0b73836b8cf7e9ebefc",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "01fe6fcb9245c58a3f64bb87e1d7b4977996e518983fb49aa30b9f0fee838d39",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

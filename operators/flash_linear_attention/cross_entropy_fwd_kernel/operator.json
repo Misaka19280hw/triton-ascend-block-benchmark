@@ -1,0 +1,26 @@
+{
+  "id": "SRC0090",
+  "definition_id": 90,
+  "name": "cross_entropy_fwd_kernel",
+  "kernel_symbol": "cross_entropy_fwd_kernel",
+  "family": "fused_cross_entropy",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/cross_entropy_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/fused_cross_entropy.py",
+    "line": 31,
+    "symbol": "cross_entropy_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "0d7a3dfba3e9a6b6b9c0f66ed2ef0823251adf12face5b0a667cffabb502e5aa",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0461",
+  "definition_id": 461,
+  "name": "prepare_inputs_padded_kernel",
+  "kernel_symbol": "prepare_inputs_padded_kernel",
+  "family": "utils",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/prepare_inputs_padded_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/spec_decode/utils.py",
+    "line": 22,
+    "symbol": "prepare_inputs_padded_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "248f67eda8e386dcae1e991772553b54fa17a76ef4824c9ec481cdf41f17ea86",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

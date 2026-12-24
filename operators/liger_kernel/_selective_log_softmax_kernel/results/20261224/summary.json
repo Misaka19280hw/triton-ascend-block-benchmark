@@ -1,0 +1,14 @@
+{
+  "case": "lk046",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.0456633857622517,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "X 轴 batch 未变，Y 轴相邻 8 个位置独立归约，保留 token 索引读取与指数对数计算。",
+  "mode_change": "simd → mix_simd_simt"
+}

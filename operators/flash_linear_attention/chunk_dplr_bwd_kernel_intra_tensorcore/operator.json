@@ -1,0 +1,26 @@
+{
+  "id": "SRC0214",
+  "definition_id": 214,
+  "name": "chunk_dplr_bwd_kernel_intra_tensorcore",
+  "kernel_symbol": "chunk_dplr_bwd_kernel_intra_tensorcore",
+  "family": "chunk_A_bwd",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_dplr_bwd_kernel_intra_tensorcore",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/generalized_delta_rule/dplr/chunk_A_bwd.py",
+    "line": 252,
+    "symbol": "chunk_dplr_bwd_kernel_intra_tensorcore",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "09ea3ad23038d0f7a944b588df06eceec62a4436c344736e65654248df6dba07",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

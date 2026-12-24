@@ -1,0 +1,14 @@
+{
+  "case": "fl019",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.870518485202547,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "V 32→256。h 与 v_new 两次写回随 V 展宽，保留 W、K 及门控读取。",
+  "mode_change": null
+}

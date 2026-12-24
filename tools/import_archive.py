@@ -4,11 +4,14 @@ import csv
 import hashlib
 import json
 import re
+import sys
 from functools import lru_cache
 from pathlib import Path
 from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from opbench.catalog import catalog
 
 
 def read(path):
@@ -109,6 +112,9 @@ def run(archive, dest):
             writer.writerow([i, source["repo"], source["path"], source["line"], source["kernel"],
                              types[i]["kind"], names.get(i, "")])
     records = []
+    paths = {e["id"]: e["path"] for e in catalog() if e["runner"]}
+    save(dest / "catalog.json", read(ROOT / "catalog.json"))
+    save(dest / "docs/device-validation.json", read(ROOT / "docs/device-validation.json"))
     for row in sorted(selected, key=lambda z: int(z["定义ID"])):
         name, i = row["编号"], int(row["定义ID"])
         check(re.fullmatch(r"[a-zA-Z0-9_.-]+", name) and not name.startswith("."), name)
@@ -116,7 +122,8 @@ def run(archive, dest):
         check((row["仓库"], row["内核"]) == (src["repo"], src["kernel"]), name)
         base, merged = (archive / row[key] for key in ("原始TTIR", "合并TTIR"))
         tag, arm = base.name[:-8], merged.stem.rsplit(".", 1)[1]
-        folder, case = base.parent, dest / "cases" / name
+        folder, case = base.parent, dest / paths[name]
+        history = case / "results/20261224"
         lock = approved[str(i)]
         check(lock["review"] == "keep" and lock["name"] == name, name)
         check(digest((folder / "report.json").read_bytes()) == lock["hashes"][2], name)
@@ -148,9 +155,9 @@ def run(archive, dest):
         if spec["seed"] is None and (folder / "manifest.json").is_file():
             spec["seed"] = read(folder / "manifest.json").get("seed")
         save(case / "spec.json", spec)
-        save(case / "timings.json", times)
-        for key in ["spec", "timings"]:
-            rec[key + "_sha256"] = digest((case / (key + ".json")).read_bytes())
+        save(history / "timings.json", times)
+        for key, directory in [("spec", case), ("timings", history)]:
+            rec[key + "_sha256"] = digest((directory / (key + ".json")).read_bytes())
         rec["speedup"] = float(row["配对中位数"])
         rec["passed_pairs"] = int(row["过线组数"])
         records.append(rec)

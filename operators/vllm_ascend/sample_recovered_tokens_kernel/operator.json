@@ -1,0 +1,26 @@
+{
+  "id": "SRC0456",
+  "definition_id": 456,
+  "name": "sample_recovered_tokens_kernel",
+  "kernel_symbol": "sample_recovered_tokens_kernel",
+  "family": "reject_sample",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/sample_recovered_tokens_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/reject_sample.py",
+    "line": 274,
+    "symbol": "sample_recovered_tokens_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "24332d253f1042ada6b30f1f5d2ba933fe47edb7daa6f60e2d6d3a773c20c8d3",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

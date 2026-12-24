@@ -1,0 +1,26 @@
+{
+  "id": "SRC0465",
+  "definition_id": 465,
+  "name": "_bad_words_kernel",
+  "kernel_symbol": "_bad_words_kernel",
+  "family": "bad_words",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_bad_words_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/worker/v2/sample/bad_words.py",
+    "line": 31,
+    "symbol": "_bad_words_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "029655738e03b4bdfe0c4110137e03187221f4a3c98319cda530d318e0f6286c",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

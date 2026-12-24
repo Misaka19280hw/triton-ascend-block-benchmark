@@ -1,0 +1,40 @@
+{
+  "id": "lk049",
+  "definition_id": 49,
+  "name": "_jsd_kernel",
+  "kernel_symbol": "_jsd_kernel",
+  "family": "jsd",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_jsd_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/jsd.py",
+    "line": 12,
+    "symbol": "_jsd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "7fe9dd6a8674765824e0a0db0165d2274911a7a01a3bb350bb0f6eee01c4c338",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "dd8d35ef1e0c528b433da810033d31c1a9b188e90252a0911bae5b407150540e",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

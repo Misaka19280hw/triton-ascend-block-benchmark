@@ -1,0 +1,26 @@
+{
+  "id": "SRC0308",
+  "definition_id": 308,
+  "name": "parallel_path_fwd_kernel_prepare_k_cache",
+  "kernel_symbol": "parallel_path_fwd_kernel_prepare_k_cache",
+  "family": "prepare_k_cache",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/parallel_path_fwd_kernel_prepare_k_cache",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/path_attn/prepare_k_cache.py",
+    "line": 19,
+    "symbol": "parallel_path_fwd_kernel_prepare_k_cache",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "74756a255d0a83496b0ca37f28704f2df5bf39547970c872709eb0e5bd300b24",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,14 @@
+{
+  "case": "lk044",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 7.068371703220951,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "只并行化 batch，组循环、通道循环、两项统计和三次写回均保留，W 与 B 无 batch 索引。",
+  "mode_change": null
+}

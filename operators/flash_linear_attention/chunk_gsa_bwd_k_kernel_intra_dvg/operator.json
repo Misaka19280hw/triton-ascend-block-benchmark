@@ -1,0 +1,26 @@
+{
+  "id": "SRC0253",
+  "definition_id": 253,
+  "name": "chunk_gsa_bwd_k_kernel_intra_dvg",
+  "kernel_symbol": "chunk_gsa_bwd_k_kernel_intra_dvg",
+  "family": "chunk",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_gsa_bwd_k_kernel_intra_dvg",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gsa/chunk.py",
+    "line": 427,
+    "symbol": "chunk_gsa_bwd_k_kernel_intra_dvg",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "85c3e513fd130cbd7deeb404e55229d8abef5e264f9a8cfc2c8c7ce74a7797ee",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

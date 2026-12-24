@@ -1,0 +1,40 @@
+{
+  "id": "gc094",
+  "definition_id": 272,
+  "name": "kda_gate_chunk_cumsum_vector_kernel",
+  "kernel_symbol": "kda_gate_chunk_cumsum_vector_kernel",
+  "family": "gate",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/kda_gate_chunk_cumsum_vector_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/kda/gate.py",
+    "line": 451,
+    "symbol": "kda_gate_chunk_cumsum_vector_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "1694c5cf40982c2120d1e83f57a6bc56f9b49dc1c4109b29bc90db5d675b817c",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "a2dd3842766c87385638ee18be73935e5e05ca81faba09342c465d75f336bbdc",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

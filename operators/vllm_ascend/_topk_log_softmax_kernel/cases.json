@@ -1,0 +1,68 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "V53-02",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 170905,
+      "tensors": {
+        "output_ptr": {
+          "shape": [
+            96,
+            1
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1,
+            1
+          ]
+        },
+        "logits_ptr": {
+          "shape": [
+            96,
+            1024
+          ],
+          "dtype": "torch.float32",
+          "stride": [
+            1024,
+            1
+          ]
+        },
+        "topk_ids_ptr": {
+          "shape": [
+            96,
+            1
+          ],
+          "dtype": "torch.int64",
+          "stride": [
+            1,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "output_ptr"
+      ],
+      "options": {
+        "multibuffer": false
+      },
+      "baseline": {
+        "grid": [
+          96,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          48,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

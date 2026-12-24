@@ -1,0 +1,26 @@
+{
+  "id": "SRC0283",
+  "definition_id": 283,
+  "name": "chunk_fwd_mesa_cg_dim64_kernel__0283",
+  "kernel_symbol": "chunk_fwd_mesa_cg_dim64_kernel",
+  "family": "chunk_cg_solver_bwd",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_fwd_mesa_cg_dim64_kernel__0283",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/mesa_net/chunk_cg_solver_bwd.py",
+    "line": 37,
+    "symbol": "chunk_fwd_mesa_cg_dim64_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "e08a0beeff90f11b021a54f538547f633bb4eea20cc2f70e4cd6b5e4d1846855",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

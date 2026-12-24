@@ -1,0 +1,14 @@
+{
+  "case": "fl064",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.7846262682909746,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "K 32→256。K 为输出列，四次点积的公共维仍为 32，三次归约仍沿第 0 轴且长度不变，五处写回全保留。",
+  "mode_change": null
+}

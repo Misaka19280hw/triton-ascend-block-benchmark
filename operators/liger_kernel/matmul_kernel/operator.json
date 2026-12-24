@@ -1,0 +1,26 @@
+{
+  "id": "SRC0032",
+  "definition_id": 32,
+  "name": "matmul_kernel",
+  "kernel_symbol": "matmul_kernel",
+  "family": "mm_int8int2",
+  "direction": "unspecified",
+  "type": "cv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/matmul_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/experimental/mm_int8int2.py",
+    "line": 232,
+    "symbol": "matmul_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "12fb728901e49225d65fb6cf4c743233703001db038cbb0493a65c0b0d0659c9",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

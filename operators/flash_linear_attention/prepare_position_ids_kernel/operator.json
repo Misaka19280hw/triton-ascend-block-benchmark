@@ -1,0 +1,26 @@
+{
+  "id": "SRC0355",
+  "definition_id": 355,
+  "name": "prepare_position_ids_kernel",
+  "kernel_symbol": "prepare_position_ids_kernel",
+  "family": "index",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/prepare_position_ids_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/index.py",
+    "line": 25,
+    "symbol": "prepare_position_ids_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "9361c8263f1a0f633c7ff637aa365a19aeff57c3c9aee770771cefaca8f3ae84",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

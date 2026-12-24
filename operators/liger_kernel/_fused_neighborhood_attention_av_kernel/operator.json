@@ -1,0 +1,26 @@
+{
+  "id": "SRC0037",
+  "definition_id": 37,
+  "name": "_fused_neighborhood_attention_av_kernel",
+  "kernel_symbol": "_fused_neighborhood_attention_av_kernel",
+  "family": "fused_neighborhood_attention",
+  "direction": "unspecified",
+  "type": "cv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_fused_neighborhood_attention_av_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/fused_neighborhood_attention.py",
+    "line": 199,
+    "symbol": "_fused_neighborhood_attention_av_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "c0ab57f1f4ed815fb9d755be56ad84611c80859cd7f4af6dd248b6a2ea2d6d85",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

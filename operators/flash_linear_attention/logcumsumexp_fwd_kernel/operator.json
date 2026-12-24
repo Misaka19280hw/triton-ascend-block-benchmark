@@ -1,0 +1,26 @@
+{
+  "id": "SRC0356",
+  "definition_id": 356,
+  "name": "logcumsumexp_fwd_kernel",
+  "kernel_symbol": "logcumsumexp_fwd_kernel",
+  "family": "logcumsumexp",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/logcumsumexp_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/logcumsumexp.py",
+    "line": 25,
+    "symbol": "logcumsumexp_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a213703adcee323b94e2399d55165b80e38c31e51f01c9a2f22ebdc2da48b29e",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

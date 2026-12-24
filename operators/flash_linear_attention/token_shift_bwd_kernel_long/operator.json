@@ -1,0 +1,26 @@
+{
+  "id": "SRC0121",
+  "definition_id": 121,
+  "name": "token_shift_bwd_kernel_long",
+  "kernel_symbol": "token_shift_bwd_kernel_long",
+  "family": "token_shift",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/token_shift_bwd_kernel_long",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/token_shift.py",
+    "line": 314,
+    "symbol": "token_shift_bwd_kernel_long",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "7f08698cdd5b3bce4a469e93d99e80b32b10929ee41335ab0f700e5ceb3de662",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

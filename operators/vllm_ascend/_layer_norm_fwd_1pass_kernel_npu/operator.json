@@ -1,0 +1,26 @@
+{
+  "id": "SRC0439",
+  "definition_id": 439,
+  "name": "_layer_norm_fwd_1pass_kernel_npu",
+  "kernel_symbol": "_layer_norm_fwd_1pass_kernel_npu",
+  "family": "layernorm_gated",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_layer_norm_fwd_1pass_kernel_npu",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/layernorm_gated.py",
+    "line": 16,
+    "symbol": "_layer_norm_fwd_1pass_kernel_npu",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "94c8d7f8f4cd45171569216f3db7ab59c058011cdab40aca283fef752374f1a3",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

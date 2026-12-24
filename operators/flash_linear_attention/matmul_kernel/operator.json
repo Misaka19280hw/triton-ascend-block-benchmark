@@ -1,0 +1,26 @@
+{
+  "id": "SRC0358",
+  "definition_id": 358,
+  "name": "matmul_kernel",
+  "kernel_symbol": "matmul_kernel",
+  "family": "matmul",
+  "direction": "unspecified",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/matmul_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/matmul.py",
+    "line": 53,
+    "symbol": "matmul_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "cb87bfecda641ff4b969007b5f8a16fbdecf427095b3808403a683fbc81b10d1",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

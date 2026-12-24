@@ -1,0 +1,14 @@
+{
+  "case": "sg002",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.178259221128968,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "Q头 16→64。同一 KV 头内合并 Q 头，保留 K/V 读取、三个点积及两次长度 128 的逐头归约。",
+  "mode_change": null
+}

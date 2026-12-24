@@ -1,0 +1,14 @@
+{
+  "case": "qk4096",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 5.455670067343103,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "八行并行，输入、归一化输出、位置分量分别按 1088、512、64 偏移。两路归约与三次写回均保留，权重偏置按列广播。",
+  "mode_change": null
+}

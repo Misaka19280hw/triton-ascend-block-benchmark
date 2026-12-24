@@ -1,0 +1,40 @@
+{
+  "id": "gc120",
+  "definition_id": 339,
+  "name": "gate_output_correction_bwd_kernel",
+  "kernel_symbol": "gate_output_correction_bwd_kernel",
+  "family": "gate_output_correction",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/gate_output_correction_bwd_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/rwkv7/gate_output_correction.py",
+    "line": 126,
+    "symbol": "gate_output_correction_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "5bd8fca840944d67e30a797e54b0d2d1b1f2b7fb8a892fc1d76e176be2dcfcb9",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "4239965cadcabb509aafe39047e00c4d65646593c5ab6ba910203e5cc81c41d5",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

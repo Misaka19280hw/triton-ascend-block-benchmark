@@ -1,0 +1,26 @@
+{
+  "id": "SRC0054",
+  "definition_id": 54,
+  "name": "_llama4_rope_kernel",
+  "kernel_symbol": "_llama4_rope_kernel",
+  "family": "llama4_rope",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_llama4_rope_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/llama4_rope.py",
+    "line": 20,
+    "symbol": "_llama4_rope_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "2a7b3d7b42f9a77aa1757e94348b376d5cfb844bf102b75cc4b1e1900ff0d550",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

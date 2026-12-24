@@ -1,0 +1,106 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "sg011",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "g": {
+          "shape": [
+            1,
+            56,
+            64
+          ],
+          "stride": [
+            3584,
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "beta_output": {
+          "shape": [
+            1,
+            56,
+            64
+          ],
+          "stride": [
+            3584,
+            64,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "A_log": {
+          "shape": [
+            64
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "a": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "b": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "dt_bias": {
+          "shape": [
+            64
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "g",
+        "beta_output"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          7,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

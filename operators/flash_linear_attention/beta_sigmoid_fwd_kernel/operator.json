@@ -1,0 +1,26 @@
+{
+  "id": "SRC0270",
+  "definition_id": 270,
+  "name": "beta_sigmoid_fwd_kernel",
+  "kernel_symbol": "beta_sigmoid_fwd_kernel",
+  "family": "gate",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/beta_sigmoid_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/kda/gate.py",
+    "line": 348,
+    "symbol": "beta_sigmoid_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "c1a932453115cc185145309538b94d94523f44c83f4adfd1d243531257721e51",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

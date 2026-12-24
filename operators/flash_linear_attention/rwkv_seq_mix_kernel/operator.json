@@ -1,0 +1,26 @@
+{
+  "id": "SRC0327",
+  "definition_id": 327,
+  "name": "rwkv_seq_mix_kernel",
+  "kernel_symbol": "rwkv_seq_mix_kernel",
+  "family": "channel_mixing",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/rwkv_seq_mix_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/rwkv7/channel_mixing.py",
+    "line": 39,
+    "symbol": "rwkv_seq_mix_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "b6b2b8f3ee2eb3286d059e433a37774168e63a8dbf8f5533e759082db82fc44a",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

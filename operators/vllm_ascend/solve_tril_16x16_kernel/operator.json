@@ -1,0 +1,26 @@
+{
+  "id": "SRC0432",
+  "definition_id": 432,
+  "name": "solve_tril_16x16_kernel",
+  "kernel_symbol": "solve_tril_16x16_kernel",
+  "family": "solve_tril",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/solve_tril_16x16_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/fla/solve_tril.py",
+    "line": 22,
+    "symbol": "solve_tril_16x16_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a5bcaabc9681116cf8a791edd235c144e3664d1af68a45191a908d373fa7761c",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

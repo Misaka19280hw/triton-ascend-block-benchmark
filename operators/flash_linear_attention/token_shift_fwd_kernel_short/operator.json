@@ -1,0 +1,40 @@
+{
+  "id": "gc042",
+  "definition_id": 118,
+  "name": "token_shift_fwd_kernel_short",
+  "kernel_symbol": "token_shift_fwd_kernel_short",
+  "family": "token_shift",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/token_shift_fwd_kernel_short",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/token_shift.py",
+    "line": 68,
+    "symbol": "token_shift_fwd_kernel_short",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "d34352b537c40d7d093bdfc4bcc9e23266f056467514e14af930dc63315f131b",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "d2a480c5c219b0187ee8b17e36d30f893dbb75956530f38d4b8f622beba366c2",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0004",
+  "definition_id": 4,
+  "name": "_fused_add_rms_norm_forward_kernel_npu",
+  "kernel_symbol": "_fused_add_rms_norm_forward_kernel_npu",
+  "family": "fused_add_rms_norm",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_fused_add_rms_norm_forward_kernel_npu",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/backends/_ascend/ops/fused_add_rms_norm.py",
+    "line": 137,
+    "symbol": "_fused_add_rms_norm_forward_kernel_npu",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "81a23197a27b0d78701381c5dd76e06e069db3dbd5fb3e6d120f5e433e834480",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

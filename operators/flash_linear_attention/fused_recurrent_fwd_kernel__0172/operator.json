@@ -1,0 +1,26 @@
+{
+  "id": "SRC0172",
+  "definition_id": 172,
+  "name": "fused_recurrent_fwd_kernel__0172",
+  "kernel_symbol": "fused_recurrent_fwd_kernel",
+  "family": "fused_recurrent",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/fused_recurrent_fwd_kernel__0172",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/common/fused_recurrent.py",
+    "line": 30,
+    "symbol": "fused_recurrent_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "24257625b63972f0f3b98a466a33998bd3580e850fc83e3b4f201209689c50a1",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

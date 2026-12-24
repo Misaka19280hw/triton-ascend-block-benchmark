@@ -1,0 +1,26 @@
+{
+  "id": "SRC0254",
+  "definition_id": 254,
+  "name": "fused_recurrent_gsa_inference_kernel",
+  "kernel_symbol": "fused_recurrent_gsa_inference_kernel",
+  "family": "fused_recurrent",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/fused_recurrent_gsa_inference_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gsa/fused_recurrent.py",
+    "line": 18,
+    "symbol": "fused_recurrent_gsa_inference_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "fcd34cd9748fdfe25daa3c22eae569300ec72dc5d57cb6a23a73a41ef07ad3f2",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

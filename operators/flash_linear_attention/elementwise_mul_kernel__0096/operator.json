@@ -1,0 +1,40 @@
+{
+  "id": "gc022",
+  "definition_id": 96,
+  "name": "elementwise_mul_kernel__0096",
+  "kernel_symbol": "elementwise_mul_kernel",
+  "family": "fused_linear_cross_entropy",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/elementwise_mul_kernel__0096",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/fused_linear_cross_entropy.py",
+    "line": 243,
+    "symbol": "elementwise_mul_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a5cbb63cd5c03a3ea6e3e5c6fb91c82b44acd57a07b454f0df61267c2daee0aa",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "f823c86835c42a0f19209728d258c2ed360a4b6b6574cc2cffabb5907471088c",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

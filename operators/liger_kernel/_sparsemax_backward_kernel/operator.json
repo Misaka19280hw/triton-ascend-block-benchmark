@@ -1,0 +1,40 @@
+{
+  "id": "lk070",
+  "definition_id": 70,
+  "name": "_sparsemax_backward_kernel",
+  "kernel_symbol": "_sparsemax_backward_kernel",
+  "family": "sparsemax",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_sparsemax_backward_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/sparsemax.py",
+    "line": 85,
+    "symbol": "_sparsemax_backward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "7270ed6c0073d80d3c18360a3a2368fc156bb0ec58c060d1fd5f45d2032f4afb",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "c3501a703189b131d4a4d04b4116a20350a1175f607dc505a0a58e41e46408ae",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

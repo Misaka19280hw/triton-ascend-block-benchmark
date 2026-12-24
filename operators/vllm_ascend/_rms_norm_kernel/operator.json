@@ -1,0 +1,26 @@
+{
+  "id": "SRC0419",
+  "definition_id": 419,
+  "name": "_rms_norm_kernel",
+  "kernel_symbol": "_rms_norm_kernel",
+  "family": "rmsnorm",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_rms_norm_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/batch_invariant/rmsnorm.py",
+    "line": 25,
+    "symbol": "_rms_norm_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "65243fa92d7a27c425f6a3e3233f1b20d10db1507405480bdd09733ae8c1b724",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

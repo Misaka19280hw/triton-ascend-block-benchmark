@@ -16,3 +16,7 @@ out/
 bundle/
 private-bundle/
 *.so
+runs/
+environment.local.json
+.pytest_cache/
+.ruff_cache/

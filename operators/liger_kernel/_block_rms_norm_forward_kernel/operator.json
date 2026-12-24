@@ -1,0 +1,40 @@
+{
+  "id": "lk062",
+  "definition_id": 62,
+  "name": "_block_rms_norm_forward_kernel",
+  "kernel_symbol": "_block_rms_norm_forward_kernel",
+  "family": "rms_norm",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_block_rms_norm_forward_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/rms_norm.py",
+    "line": 216,
+    "symbol": "_block_rms_norm_forward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "725871cf1b5bf4abafa2fd0a8c6babc18eea87a75c210f245baee0a8b6d31f86",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "11381619daf205df9a8117aae20e0eaeb94a9665b651ce021327ecdcd7164123",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

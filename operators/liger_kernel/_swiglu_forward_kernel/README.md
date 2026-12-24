@@ -1,0 +1,19 @@
+# lk071 · _swiglu_forward_kernel
+
+定义 71 · LigerKernel · VV
+
+[原始函数](upstream/kernel.py) · [来源与元数据](operator.json) · [仓库许可](../LICENSE)
+
+版本 `4f3092a0d783e9536a546b5271749484443fc0b5`，源文件 `src/liger_kernel/ops/swiglu.py` 第 15 行。
+
+[固定配置的 Triton 函数](kernels.py) · [输入与分块](spec.json) · [F1 TTIR](f1.ttir) · [手改 TTIR](merged.ttir)
+
+逻辑网格 [3584, 1, 1] → [224, 1, 1]。相邻 16 行并行，原两路输入、指数运算和逐元素乘法保留。
+
+[历史配对中位数](results/20261224/summary.json) **2.573×**，10/10 组过线。[设备计时](results/20261224/timings.json)
+
+在仓库根目录查看本例的执行计划。
+
+~~~bash
+python tools/run.py plan --operator lk071
+~~~

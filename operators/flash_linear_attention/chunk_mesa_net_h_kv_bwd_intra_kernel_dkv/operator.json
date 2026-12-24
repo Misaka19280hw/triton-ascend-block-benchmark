@@ -1,0 +1,26 @@
+{
+  "id": "SRC0288",
+  "definition_id": 288,
+  "name": "chunk_mesa_net_h_kv_bwd_intra_kernel_dkv",
+  "kernel_symbol": "chunk_mesa_net_h_kv_bwd_intra_kernel_dkv",
+  "family": "chunk_h_kv_intra_bwd_separate",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_mesa_net_h_kv_bwd_intra_kernel_dkv",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/mesa_net/chunk_h_kv_intra_bwd_separate.py",
+    "line": 32,
+    "symbol": "chunk_mesa_net_h_kv_bwd_intra_kernel_dkv",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "ee00b7dfc7a9fe49b96fc2f7a41a7cb5a8d8f3ae612ad8a703b5f1e4cc3882fa",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

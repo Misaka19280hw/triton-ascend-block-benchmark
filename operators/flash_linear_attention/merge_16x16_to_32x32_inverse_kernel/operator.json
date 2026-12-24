@@ -1,0 +1,26 @@
+{
+  "id": "SRC0365",
+  "definition_id": 365,
+  "name": "merge_16x16_to_32x32_inverse_kernel",
+  "kernel_symbol": "merge_16x16_to_32x32_inverse_kernel",
+  "family": "solve_tril",
+  "direction": "unspecified",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/merge_16x16_to_32x32_inverse_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/solve_tril.py",
+    "line": 105,
+    "symbol": "merge_16x16_to_32x32_inverse_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "67acdeda6fb9330673fcd500c3f120fea602f493296067f2221f470ae74369e1",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

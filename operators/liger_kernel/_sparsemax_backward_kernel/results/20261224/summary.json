@@ -1,0 +1,14 @@
+{
+  "case": "lk070",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5291535209685874,
+  "passed_pairs": 8,
+  "threshold": 1.5,
+  "review": "两行独立计算支持集与梯度，梯度和、计数归约及第二遍筛选未改。",
+  "mode_change": null
+}

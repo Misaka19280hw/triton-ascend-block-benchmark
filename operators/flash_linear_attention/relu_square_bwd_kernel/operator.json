@@ -1,0 +1,26 @@
+{
+  "id": "SRC0329",
+  "definition_id": 329,
+  "name": "relu_square_bwd_kernel",
+  "kernel_symbol": "relu_square_bwd_kernel",
+  "family": "channel_mixing",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/relu_square_bwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/rwkv7/channel_mixing.py",
+    "line": 174,
+    "symbol": "relu_square_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "79d10a44d49030d264a0ee20ba2b3ab7ad6f4463b42c94b0b5121bb0834f7c99",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

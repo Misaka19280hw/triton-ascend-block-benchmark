@@ -1,0 +1,26 @@
+{
+  "id": "SRC0087",
+  "definition_id": 87,
+  "name": "causal_conv1d_states_fwd_kernel",
+  "kernel_symbol": "causal_conv1d_states_fwd_kernel",
+  "family": "kernels",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/causal_conv1d_states_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/conv/triton/kernels.py",
+    "line": 510,
+    "symbol": "causal_conv1d_states_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "d248ca06690f35295864070cbce208f583ded7811693cb46f66d02832d9bdb3c",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

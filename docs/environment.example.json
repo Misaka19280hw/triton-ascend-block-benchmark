@@ -1,0 +1,5 @@
+{
+  "python": "/path/to/venv/bin/python",
+  "pythonpath": "/path/to/isolated/site",
+  "physical_card": 1
+}

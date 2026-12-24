@@ -1,0 +1,40 @@
+{
+  "id": "fl097",
+  "definition_id": 260,
+  "name": "fused_recurrent_hgrn_bwd_kernel",
+  "kernel_symbol": "fused_recurrent_hgrn_bwd_kernel",
+  "family": "fused_recurrent",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/fused_recurrent_hgrn_bwd_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/hgrn/fused_recurrent.py",
+    "line": 93,
+    "symbol": "fused_recurrent_hgrn_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "c6034587e190fc6238d919322b5f7185a630f056f73b337b6d91b1e48346fa0a",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "2ad39d3d7ec167de46025ec7719e178eed3d732134c90a1c2f77feb271fd9e7f",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

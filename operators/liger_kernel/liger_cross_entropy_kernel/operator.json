@@ -1,0 +1,26 @@
+{
+  "id": "SRC0027",
+  "definition_id": 27,
+  "name": "liger_cross_entropy_kernel",
+  "kernel_symbol": "liger_cross_entropy_kernel",
+  "family": "cross_entropy",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/liger_cross_entropy_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/cross_entropy.py",
+    "line": 28,
+    "symbol": "liger_cross_entropy_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "593db7d597c9a326b800c7edeb4283dcea0ebd8191f445be1e9b1fa039d03032",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

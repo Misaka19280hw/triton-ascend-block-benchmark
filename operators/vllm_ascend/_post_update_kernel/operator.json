@@ -1,0 +1,26 @@
+{
+  "id": "SRC0464",
+  "definition_id": 464,
+  "name": "_post_update_kernel",
+  "kernel_symbol": "_post_update_kernel",
+  "family": "input_batch",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_post_update_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/worker/v2/input_batch.py",
+    "line": 110,
+    "symbol": "_post_update_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "420de740d22909077d8407157a285d50064847bfdb8c4d16a1d82ae04a6735f2",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

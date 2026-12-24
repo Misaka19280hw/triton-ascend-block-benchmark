@@ -1,0 +1,26 @@
+{
+  "id": "SRC0447",
+  "definition_id": 447,
+  "name": "_fwd_kv_reduce",
+  "kernel_symbol": "_fwd_kv_reduce",
+  "family": "lightning_attn",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_fwd_kv_reduce",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/mamba/lightning_attn.py",
+    "line": 241,
+    "symbol": "_fwd_kv_reduce",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "0c1b0b1d0e2cd43af7d6c4ecc09c6ae9bc0df9cb28852a7e2b6b2b74ff1fbc6e",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

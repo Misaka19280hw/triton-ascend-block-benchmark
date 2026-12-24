@@ -1,0 +1,26 @@
+{
+  "id": "SRC0109",
+  "definition_id": 109,
+  "name": "layer_norm_bwd_kernel__0109",
+  "kernel_symbol": "layer_norm_bwd_kernel",
+  "family": "layernorm",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/layer_norm_bwd_kernel__0109",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/modules/layernorm.py",
+    "line": 341,
+    "symbol": "layer_norm_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "5ace7f977acc09fa4742c27fb2202af6ce85cb1a745bad48d1c9bbf209e94ee0",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

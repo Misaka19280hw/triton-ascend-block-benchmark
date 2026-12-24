@@ -1,0 +1,40 @@
+{
+  "id": "gc131",
+  "definition_id": 357,
+  "name": "logsumexp_fwd_kernel__0357",
+  "kernel_symbol": "logsumexp_fwd_kernel",
+  "family": "logsumexp",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/logsumexp_fwd_kernel__0357",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/logsumexp.py",
+    "line": 28,
+    "symbol": "logsumexp_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "2d722be10510cc80de81844290d6aed783f7d825a60b1eaf1bc8803d476a394b",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "2734c7804280610d281880c667e6aaff05cbda255ebb0f2325df6d9ad0b3aca2",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "bf16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

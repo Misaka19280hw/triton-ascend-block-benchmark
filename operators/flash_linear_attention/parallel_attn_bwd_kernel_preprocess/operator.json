@@ -1,0 +1,40 @@
+{
+  "id": "gc057",
+  "definition_id": 137,
+  "name": "parallel_attn_bwd_kernel_preprocess",
+  "kernel_symbol": "parallel_attn_bwd_kernel_preprocess",
+  "family": "parallel",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/parallel_attn_bwd_kernel_preprocess",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/attn/parallel.py",
+    "line": 184,
+    "symbol": "parallel_attn_bwd_kernel_preprocess",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "bce1cfb455ce5fe381e3cd8e6cbb00b6fdc805ee95eb3b692c139f0ee19395d3",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "f9704bf8b1c3b0de1ceb18c5f0df30e8e95b9fab47f2d1f7884f749c4e942f4a",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

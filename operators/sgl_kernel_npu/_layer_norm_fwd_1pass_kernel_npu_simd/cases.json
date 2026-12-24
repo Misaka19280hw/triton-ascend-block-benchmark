@@ -1,0 +1,113 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "sg016",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "X": {
+          "shape": [
+            1536,
+            256
+          ],
+          "stride": [
+            256,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "Y": {
+          "shape": [
+            1536,
+            256
+          ],
+          "stride": [
+            256,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "W": {
+          "shape": [
+            256
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "B": {
+          "shape": [
+            256
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "Z": {
+          "shape": [
+            1536,
+            256
+          ],
+          "stride": [
+            256,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "Mean": {
+          "shape": [
+            1536
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "Rstd": {
+          "shape": [
+            1536
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "Mean",
+        "Rstd",
+        "Y"
+      ],
+      "options": {
+        "multibuffer": true
+      },
+      "baseline": {
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          14,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

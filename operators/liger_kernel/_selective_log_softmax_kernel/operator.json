@@ -1,0 +1,40 @@
+{
+  "id": "lk046",
+  "definition_id": 46,
+  "name": "_selective_log_softmax_kernel",
+  "kernel_symbol": "_selective_log_softmax_kernel",
+  "family": "grpo_loss",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_selective_log_softmax_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/grpo_loss.py",
+    "line": 22,
+    "symbol": "_selective_log_softmax_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "a2a6d6223acf452305f840b699f1dfcaa8fe84436d3957f504a7e5e1b4e5c707",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "86c63e14f70919d62e67e2ac43d2920c59e50cfabfecd9127a2066e3e282ac97",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

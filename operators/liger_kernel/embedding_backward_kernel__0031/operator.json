@@ -1,0 +1,26 @@
+{
+  "id": "SRC0031",
+  "definition_id": 31,
+  "name": "embedding_backward_kernel__0031",
+  "kernel_symbol": "embedding_backward_kernel",
+  "family": "embedding",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/embedding_backward_kernel__0031",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/experimental/embedding.py",
+    "line": 41,
+    "symbol": "embedding_backward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "2ee519fd49c883ea166367262fdf6706bc4db61f41c22ef35a7f091b210c9628",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,14 @@
+{
+  "case": "lk042",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.816061198459079,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 16 行增加维度，两路输入与原逐元素 tanh 前向运算保留。",
+  "mode_change": null
+}

@@ -1,0 +1,14 @@
+{
+  "case": "sg011",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.762818205961152,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "聚合 8 个 batch，逐个逻辑 PID 比较 56，保留 64 个头的列循环和两路输出。A_log 与偏置只依赖头索引。",
+  "mode_change": null
+}

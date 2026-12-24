@@ -1,0 +1,26 @@
+{
+  "id": "SRC0420",
+  "definition_id": 420,
+  "name": "batch_memcpy_kernel",
+  "kernel_symbol": "batch_memcpy_kernel",
+  "family": "batch_memcpy",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/batch_memcpy_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/batch_memcpy.py",
+    "line": 10,
+    "symbol": "batch_memcpy_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "e77d86b81f510978346f5209a858c3ddd18c9931e4888e51891e36f091c95632",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

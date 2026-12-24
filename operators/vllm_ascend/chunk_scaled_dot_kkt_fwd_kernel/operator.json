@@ -1,0 +1,26 @@
+{
+  "id": "SRC0426",
+  "definition_id": 426,
+  "name": "chunk_scaled_dot_kkt_fwd_kernel",
+  "kernel_symbol": "chunk_scaled_dot_kkt_fwd_kernel",
+  "family": "chunk_scaled_dot_kkt",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/chunk_scaled_dot_kkt_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/fla/chunk_scaled_dot_kkt.py",
+    "line": 25,
+    "symbol": "chunk_scaled_dot_kkt_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "36a8cc710d6dce2e14b74e5d8abd2b021f96653d90650f1ae4856d25c0320dee",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

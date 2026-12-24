@@ -1,0 +1,26 @@
+{
+  "id": "SRC0191",
+  "definition_id": 191,
+  "name": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+  "kernel_symbol": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+  "family": "chunk_fwd",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gated_delta_rule/chunk_fwd.py",
+    "line": 38,
+    "symbol": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "74fdf8043bb30a4bf7a284164718cd3e6c6a220087897fb361e45176e0996a55",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

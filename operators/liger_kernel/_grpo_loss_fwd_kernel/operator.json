@@ -1,0 +1,40 @@
+{
+  "id": "lk047",
+  "definition_id": 47,
+  "name": "_grpo_loss_fwd_kernel",
+  "kernel_symbol": "_grpo_loss_fwd_kernel",
+  "family": "grpo_loss",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_grpo_loss_fwd_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/grpo_loss.py",
+    "line": 86,
+    "symbol": "_grpo_loss_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "769312a3204185f267352888ffe98ac12b7811234056d0c6fbebb834e45ef4cf",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "96fb0afb3810ee88e7e2902d635b4f57cd332a11bdddc4b369b92ab479f29253",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

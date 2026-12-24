@@ -1,0 +1,147 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "lk047",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "LOGITS": {
+          "shape": [
+            8,
+            225,
+            256
+          ],
+          "stride": [
+            57600,
+            256,
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.float32"
+        },
+        "OLD_LOGP": {
+          "shape": [
+            8,
+            224
+          ],
+          "stride": [
+            224,
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.float32"
+        },
+        "REF_LOGP": {
+          "shape": [
+            8,
+            224
+          ],
+          "stride": [
+            224,
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.float32"
+        },
+        "INPUT_IDS": {
+          "shape": [
+            8,
+            224
+          ],
+          "stride": [
+            224,
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.int64"
+        },
+        "ADVANTAGES": {
+          "shape": [
+            8
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.float32"
+        },
+        "LOSS": {
+          "shape": [
+            8,
+            224
+          ],
+          "stride": [
+            224,
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.float32"
+        },
+        "LSE": {
+          "shape": [
+            8,
+            224
+          ],
+          "stride": [
+            224,
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.float32"
+        },
+        "KL": {
+          "shape": [
+            8,
+            224
+          ],
+          "stride": [
+            224,
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.float32"
+        },
+        "IS_CLIPPED": {
+          "shape": [
+            8,
+            224
+          ],
+          "stride": [
+            224,
+            1
+          ],
+          "storage_offset": 0,
+          "dtype": "torch.float32"
+        }
+      },
+      "outputs": [
+        "IS_CLIPPED",
+        "KL",
+        "LOSS",
+        "LSE"
+      ],
+      "options": {
+        "num_stages": 2,
+        "num_warps": 1
+      },
+      "baseline": {
+        "grid": [
+          8,
+          224,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          8,
+          28,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

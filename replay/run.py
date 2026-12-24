@@ -24,24 +24,29 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def summarize(root, spec):
+def summarize(root, spec, *, baseline_only=False, correctness_only=False):
     out = root / "trace"
     report = json.loads((out / "report.json").read_bytes())
     require(report["complete"] and report["quiet"], "Incomplete or busy measurement")
     require(not any(report.get("bundle_calls", {}).values()), "Automatic merge attempted")
     require(report["script"] == sha(root / "device.py"), "Device script changed")
-    require(report["csv"] == sha(out / "kernel_details.csv"), "Profiler file changed")
     tag, arm = spec["tag"], spec["arm"]
     case = report["cases"][tag]
     arms = set(case["arms"])
-    require(arms in ({"f1", arm}, {"f1", "noop", arm}), "Unexpected execution variants")
+    require(arms == {"f1"} if baseline_only else arms in ({"f1", arm}, {"f1", "noop", arm}),
+            "Unexpected execution variants")
     require(not case.get("failures") and not case.get("error"), "Device checks failed")
     require(bool(case.get("outputs") or case.get("checks") or case.get("validation")),
             "No correctness record")
-    for key, grid in [("f1", spec["grid"]), (arm, spec["merged_grid"])]:
+    for key, grid in [("f1", spec["grid"])] + ([] if baseline_only else [(arm, spec["merged_grid"])]):
         obj = case["compiled"][key]
         require(obj["grid"] == grid and obj["mask"] == 262647, "Unexpected grid or mask")
-    require(case["compiled"][arm]["input"] == spec["merged_sha256"], "Merged IR changed")
+    if not baseline_only:
+        require(case["compiled"][arm]["input"] == spec["merged_sha256"], "Merged IR changed")
+    if correctness_only:
+        require(report.get("correctness_only") and not report.get("order"), "Unexpected timing")
+        return {"correct": True, "correctness_only": True}
+    require(report["csv"] == sha(out / "kernel_details.csv"), "Profiler file changed")
     with (out / "kernel_details.csv").open(encoding="utf-8-sig", newline="") as f:
         data = [row for row in csv.DictReader(f)
                 if row["Name"] not in report.get("reset_kinds", [])]
@@ -56,6 +61,8 @@ def summarize(root, spec):
     require(all(len(g) == 16 for v in groups.values() for g in v), "Expected 10 x 16 per arm")
     times = {k: list(map(median, batches)) for k, batches in groups.items()}
     require(times == case["times"], "Raw durations disagree with report")
+    if baseline_only:
+        return dict(baseline_only=True, correct=True, times_us=times)
     def ratios(base):
         return [x / y for x, y in zip(times[base], times[arm])]
     speed = median(ratios("f1"))
@@ -71,12 +78,13 @@ def summarize(root, spec):
                 passed=passed, same_binary=same_binary, times_us=times)
 
 
-def run(name, spec, card, session):
+def run(name, spec, card, session, *, bundle=HOME, python=None, extra_env=None,
+        baseline_only=False, correctness_only=False):
     root = session / name
     root.mkdir()
     for file, expected in spec["files"].items():
         require(Path(file).name == file, "Bad file name")
-        src = HOME / "inputs" / name / file
+        src = bundle / "inputs" / name / file
         require(sha(src) == expected, f"Input changed: {name}/{file}")
         shutil.copyfile(src, root / file)
     temp = root / "tmp"
@@ -85,10 +93,12 @@ def run(name, spec, card, session):
                OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                TRITON_CACHE_DIR=str(root / "cache"), TMPDIR=str(temp),
                TORCH_DEVICE_BACKEND_AUTOLOAD="0", PYTHONOPTIMIZE="0")
-    cmd = [sys.executable, "-B", "-u", "device.py", "trace", str(spec["seed"]), spec["tag"]]
+    if extra_env:
+        env.update(extra_env)
+    cmd = [python or sys.executable, "-B", "-u", "device.py", "trace", str(spec["seed"]), spec["tag"]]
     with (root / "run.log").open("wb") as log:
         subprocess.run(cmd, env=env, cwd=root, stdout=log, stderr=subprocess.STDOUT, check=True)
-    return summarize(root, spec)
+    return summarize(root, spec, baseline_only=baseline_only, correctness_only=correctness_only)
 
 
 def main():

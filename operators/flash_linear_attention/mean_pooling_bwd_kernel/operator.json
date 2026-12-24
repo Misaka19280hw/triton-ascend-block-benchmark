@@ -1,0 +1,40 @@
+{
+  "id": "gc135",
+  "definition_id": 361,
+  "name": "mean_pooling_bwd_kernel",
+  "kernel_symbol": "mean_pooling_bwd_kernel",
+  "family": "pooling",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/mean_pooling_bwd_kernel",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/pooling.py",
+    "line": 76,
+    "symbol": "mean_pooling_bwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "d4e0f557616a0e8221d887b03c4daa747978c28508f69ec18d5c44da58d654b7",
+    "repository_license": "MIT"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "a5306899a0d857b6bf4a4332e900b4257a9a56c8a02a90e328ea2044dd3df792",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

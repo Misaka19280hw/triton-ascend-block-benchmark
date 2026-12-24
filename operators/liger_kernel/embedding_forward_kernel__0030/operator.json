@@ -1,0 +1,26 @@
+{
+  "id": "SRC0030",
+  "definition_id": 30,
+  "name": "embedding_forward_kernel__0030",
+  "kernel_symbol": "embedding_forward_kernel",
+  "family": "embedding",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/embedding_forward_kernel__0030",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/experimental/embedding.py",
+    "line": 9,
+    "symbol": "embedding_forward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "c02d6f9ff53fe42e4d3b0092a0806c4119823e737c02cd282df8adf261238f80",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

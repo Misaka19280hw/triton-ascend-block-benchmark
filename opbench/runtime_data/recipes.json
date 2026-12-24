@@ -1,0 +1,1199 @@
+{
+  "L09-05": {
+    "arm": "dynamic4",
+    "fixture": "liger",
+    "order": "reverse",
+    "input_order": [
+      "Y_row_stride",
+      "X_row_stride",
+      "Mean_row_stride",
+      "RSTD_row_stride",
+      "n_rows",
+      "n_cols",
+      "eps",
+      "BLOCK_TILE_A",
+      "BLOCK_A",
+      "BLOCK_R",
+      "Y_ptr",
+      "X_ptr",
+      "W_ptr",
+      "B_ptr",
+      "Mean_ptr",
+      "RSTD_ptr"
+    ]
+  },
+  "lk012": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk016": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "DyT_1024_beta1": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk033": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk035": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk042": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk043": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk044": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk046": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk047": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk049": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk050": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk051": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk052": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk057": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk059": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk060": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk062": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk064": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk065": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk067": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk069": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk070": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk071": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk072": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk073": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk074": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "gc015": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "BD",
+      "D",
+      "IS_VARLEN",
+      "T",
+      "USE_ACTIVATION",
+      "W",
+      "cu_seqlens",
+      "dh0",
+      "dy",
+      "stride_dy_n",
+      "stride_dy_t",
+      "weight",
+      "y"
+    ]
+  },
+  "gc021": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "B",
+      "N",
+      "g",
+      "x"
+    ]
+  },
+  "fl001": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "gc022": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "B",
+      "N",
+      "g",
+      "x"
+    ]
+  },
+  "gc024": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "ACTIVATION",
+      "BD",
+      "D",
+      "HAS_BIAS",
+      "HAS_RESIDUAL",
+      "HAS_WEIGHT",
+      "IS_RMS_NORM",
+      "STORE_RESIDUAL_OUT",
+      "b",
+      "eps",
+      "g",
+      "mean",
+      "residual",
+      "residual_out",
+      "rstd",
+      "w",
+      "x",
+      "y"
+    ]
+  },
+  "gc031": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "BD",
+      "D",
+      "eps",
+      "rstd",
+      "x",
+      "y"
+    ]
+  },
+  "gc032": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "input_order": [
+      "BD",
+      "D",
+      "dx",
+      "dy",
+      "eps",
+      "rstd",
+      "y"
+    ]
+  },
+  "gc035": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "BD",
+      "D",
+      "G",
+      "HAS_BIAS",
+      "HAS_RESIDUAL",
+      "HAS_WEIGHT",
+      "IS_RMS_NORM",
+      "STORE_RESIDUAL_OUT",
+      "b",
+      "eps",
+      "mean",
+      "res",
+      "res_out",
+      "rstd",
+      "w",
+      "x",
+      "y"
+    ]
+  },
+  "fl006": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "gc042": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "BD",
+      "D",
+      "IS_DECODE",
+      "IS_VARLEN",
+      "STORE_FINAL_STATE",
+      "T",
+      "USE_INITIAL_STATE",
+      "cache",
+      "cache_out",
+      "cu_seqlens",
+      "x",
+      "y"
+    ]
+  },
+  "gc040": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "BD",
+      "D",
+      "HAS_DCACHE",
+      "IS_VARLEN",
+      "T",
+      "USE_INITIAL_STATE",
+      "cu_seqlens",
+      "dx",
+      "dy",
+      "grad_cache_in",
+      "grad_cache_out"
+    ]
+  },
+  "gc057": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "B",
+      "V",
+      "delta",
+      "do",
+      "o"
+    ]
+  },
+  "fl016": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "FLA244": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true
+  },
+  "gc060": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "B",
+      "BT",
+      "H",
+      "IS_VARLEN",
+      "T",
+      "chunk_indices",
+      "cu_seqlens",
+      "dg0",
+      "dgr"
+    ]
+  },
+  "fl019": {
+    "arm": "merge8_x",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": true
+  },
+  "fl020": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": true
+  },
+  "fl021": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "fl022": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "fl024": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "gc067": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "input_order": [
+      "BK",
+      "BT",
+      "BV",
+      "H",
+      "HQ",
+      "IS_VARLEN",
+      "K",
+      "NG",
+      "S",
+      "STORE_INITIAL_STATE_GRADIENT",
+      "T",
+      "USE_FINAL_STATE_GRADIENT",
+      "USE_G",
+      "USE_GK",
+      "USE_GV",
+      "V",
+      "cu_seqlens",
+      "dh0",
+      "dhr",
+      "dhs",
+      "dht",
+      "do",
+      "g",
+      "gk",
+      "gv",
+      "q",
+      "scale",
+      "split_indices"
+    ]
+  },
+  "fl027": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": false
+  },
+  "gc072": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "B",
+      "BK",
+      "BV",
+      "H",
+      "IS_BETA_HEADWISE",
+      "IS_VARLEN",
+      "K",
+      "STORE_FINAL_STATE",
+      "T",
+      "USE_INITIAL_STATE",
+      "V",
+      "beta",
+      "cu_seqlens",
+      "h0",
+      "ht",
+      "k",
+      "o",
+      "q",
+      "scale",
+      "u",
+      "v"
+    ]
+  },
+  "fl042": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": true
+  },
+  "fl044": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "fl046": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "FLA046": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true
+  },
+  "FLA268": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true
+  },
+  "gc076": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "input_order": [
+      "A_log",
+      "BT",
+      "H",
+      "HAS_BIAS",
+      "T",
+      "dt_bias",
+      "g",
+      "yg"
+    ]
+  },
+  "fl051": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": false
+  },
+  "gc084": {
+    "arm": "merge8_y",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": false,
+    "input_order": [
+      "BC",
+      "BK",
+      "BT",
+      "BV",
+      "H",
+      "IS_VARLEN",
+      "K",
+      "T",
+      "USE_FINAL_STATE_GRADIENT",
+      "USE_INITIAL_STATE",
+      "V",
+      "bg",
+      "chunk_offsets",
+      "cu_seqlens",
+      "dh",
+      "dh0",
+      "dht",
+      "do",
+      "dv",
+      "dv2",
+      "gk",
+      "qg",
+      "w"
+    ]
+  },
+  "fl063": {
+    "arm": "merge8_y",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": false
+  },
+  "fl064": {
+    "arm": "merge8_x",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": false
+  },
+  "fl065": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "fl066": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "fl070": {
+    "arm": "merge8_y",
+    "fixture": "cv",
+    "order": "rotate",
+    "time_noop": false
+  },
+  "gc090": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "A",
+      "A2",
+      "B",
+      "BC",
+      "BT",
+      "H",
+      "IS_VARLEN",
+      "NK",
+      "T",
+      "chunk_indices",
+      "cu_seqlens"
+    ]
+  },
+  "fl085": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "fl092": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "fl094": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "fl096": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "fl097": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "gc093": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "A_log",
+      "BD",
+      "BT",
+      "D",
+      "H",
+      "HAS_BETA",
+      "HAS_BIAS",
+      "T",
+      "USE_LOWER_BOUND",
+      "beta",
+      "dA",
+      "dbeta",
+      "dg",
+      "dt_bias",
+      "dyb",
+      "dyg",
+      "g",
+      "lower_bound"
+    ]
+  },
+  "gc094": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "A_log",
+      "BS",
+      "BT",
+      "H",
+      "HAS_BIAS",
+      "HAS_SCALE",
+      "IS_VARLEN",
+      "REVERSE",
+      "S",
+      "T",
+      "USE_LOWER_BOUND",
+      "chunk_indices",
+      "cu_seqlens",
+      "dt_bias",
+      "lower_bound",
+      "o",
+      "s",
+      "scale"
+    ]
+  },
+  "gc105": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "A",
+      "A2",
+      "B",
+      "BC",
+      "BT",
+      "H",
+      "IS_VARLEN",
+      "NK",
+      "T",
+      "chunk_indices",
+      "cu_seqlens"
+    ]
+  },
+  "fl142": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "gc107": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "B",
+      "BK",
+      "BV",
+      "H",
+      "IS_VARLEN",
+      "K",
+      "REVERSE",
+      "STORE_FINAL_STATE",
+      "T",
+      "USE_INITIAL_STATE",
+      "V",
+      "cu_seqlens",
+      "h0",
+      "ht",
+      "k",
+      "o",
+      "q",
+      "scale",
+      "u",
+      "v",
+      "w"
+    ]
+  },
+  "gc106": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "B",
+      "BK",
+      "BV",
+      "H",
+      "IS_VARLEN",
+      "K",
+      "REVERSE",
+      "T",
+      "USE_INITIAL_STATE",
+      "V",
+      "cu_seqlens",
+      "do",
+      "dq",
+      "dq1",
+      "h0",
+      "k",
+      "scale",
+      "u",
+      "v",
+      "w"
+    ]
+  },
+  "gc117": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "BD",
+      "D",
+      "IS_VARLEN",
+      "T",
+      "a",
+      "cu_seqlens",
+      "k",
+      "ka",
+      "out"
+    ]
+  },
+  "gc118": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "IS_VARLEN",
+      "T",
+      "a",
+      "chunk_indices",
+      "cu_seqlens",
+      "k",
+      "ka",
+      "out"
+    ]
+  },
+  "gc115": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "IS_VARLEN",
+      "T",
+      "a",
+      "cu_seqlens",
+      "da",
+      "dk",
+      "dka",
+      "grad_out",
+      "k",
+      "ka"
+    ]
+  },
+  "gc116": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "IS_VARLEN",
+      "T",
+      "a",
+      "chunk_indices",
+      "cu_seqlens",
+      "da",
+      "dk",
+      "dka",
+      "grad_out",
+      "k",
+      "ka"
+    ]
+  },
+  "gc121": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "input_order": [
+      "BLOCK_SIZE_D",
+      "BT",
+      "T",
+      "T_OFFSET",
+      "g_ptr",
+      "head_dim",
+      "k_ptr",
+      "num_heads",
+      "o_b_stride",
+      "o_ptr",
+      "o_t_stride",
+      "output_ptr",
+      "r_b_stride",
+      "r_h_stride",
+      "r_k_h_stride",
+      "r_k_ptr",
+      "r_ptr",
+      "r_t_stride",
+      "v_b_stride",
+      "v_h_stride",
+      "v_ptr",
+      "v_t_stride"
+    ]
+  },
+  "gc120": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "input_order": [
+      "BLOCK_SIZE_D",
+      "BT",
+      "T",
+      "T_OFFSET",
+      "g_ptr",
+      "grad_g_ptr",
+      "grad_k_ptr",
+      "grad_o_ptr",
+      "grad_output_ptr",
+      "grad_r_k_intermediate_ptr",
+      "grad_r_ptr",
+      "grad_v_ptr",
+      "head_dim",
+      "k_ptr",
+      "num_heads",
+      "o_b_stride",
+      "o_ptr",
+      "o_t_stride",
+      "r_b_stride",
+      "r_h_stride",
+      "r_k_h_stride",
+      "r_k_ptr",
+      "r_ptr",
+      "r_t_stride",
+      "v_ptr"
+    ]
+  },
+  "gc127": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "B",
+      "BT",
+      "H",
+      "HAS_SCALE",
+      "HEAD_FIRST",
+      "IS_VARLEN",
+      "REVERSE",
+      "T",
+      "chunk_indices",
+      "cu_seqlens",
+      "o",
+      "s",
+      "scale"
+    ]
+  },
+  "gc128": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "B",
+      "BS",
+      "BT",
+      "H",
+      "HAS_SCALE",
+      "HEAD_FIRST",
+      "IS_VARLEN",
+      "REVERSE",
+      "S",
+      "T",
+      "chunk_indices",
+      "cu_seqlens",
+      "o",
+      "s",
+      "scale"
+    ]
+  },
+  "gc125": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "B",
+      "BT",
+      "H",
+      "HAS_SCALE",
+      "HEAD_FIRST",
+      "IS_VARLEN",
+      "REVERSE",
+      "T",
+      "cu_seqlens",
+      "o",
+      "s",
+      "scale"
+    ]
+  },
+  "gc126": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "B",
+      "BS",
+      "BT",
+      "H",
+      "HAS_SCALE",
+      "HEAD_FIRST",
+      "IS_VARLEN",
+      "REVERSE",
+      "S",
+      "T",
+      "cu_seqlens",
+      "o",
+      "s",
+      "scale"
+    ]
+  },
+  "gc131": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "B",
+      "D",
+      "HAS_SCALE",
+      "scale",
+      "x",
+      "z"
+    ]
+  },
+  "gc134": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "cache": true,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "H",
+      "IS_VARLEN",
+      "T",
+      "chunk_indices",
+      "cu_seqlens",
+      "o",
+      "x"
+    ]
+  },
+  "gc135": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true,
+    "cache": true,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "H",
+      "IS_VARLEN",
+      "T",
+      "chunk_indices",
+      "cu_seqlens",
+      "do",
+      "dx"
+    ]
+  },
+  "gc136": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "B",
+      "D",
+      "p",
+      "x"
+    ]
+  },
+  "gc137": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "input_order": [
+      "B",
+      "D",
+      "dp",
+      "ds",
+      "p"
+    ]
+  },
+  "sg002": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "sg011": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "K13-02": {
+    "arm": "vector8",
+    "fixture": "sg",
+    "order": "reverse",
+    "input_order": [
+      "batch",
+      "seq_len",
+      "NUM_HEADS",
+      "beta",
+      "threshold",
+      "BLK_BATCHES",
+      "BLK_HEADS",
+      "g",
+      "A_log",
+      "a",
+      "dt_bias"
+    ]
+  },
+  "l2": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "sg016": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "reverse"
+  },
+  "sg025": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "sg031": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "K33-04": {
+    "arm": "serial8",
+    "fixture": "sg",
+    "order": "reverse",
+    "input_order": [
+      "hidden_state_stride_bs",
+      "variance_epsilon",
+      "batch",
+      "dim",
+      "BLOCK_M",
+      "hidden_state_ptr",
+      "weight_ptr",
+      "residual_ptr",
+      "add_output_ptr",
+      "norm_output_ptr"
+    ]
+  },
+  "sg033": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": true
+  },
+  "qk4096": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "sg036": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate"
+  },
+  "V04-04": {
+    "arm": "p16",
+    "fixture": "v04",
+    "order": "reverse"
+  },
+  "V53-02": {
+    "arm": "rows2",
+    "fixture": "v53",
+    "order": "pairs"
+  }
+}

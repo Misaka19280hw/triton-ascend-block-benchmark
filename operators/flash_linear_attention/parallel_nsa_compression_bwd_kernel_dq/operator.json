@@ -1,0 +1,26 @@
+{
+  "id": "SRC0292",
+  "definition_id": 292,
+  "name": "parallel_nsa_compression_bwd_kernel_dq",
+  "kernel_symbol": "parallel_nsa_compression_bwd_kernel_dq",
+  "family": "compression",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/parallel_nsa_compression_bwd_kernel_dq",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/nsa/compression.py",
+    "line": 133,
+    "symbol": "parallel_nsa_compression_bwd_kernel_dq",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "69bc985cbd4c2fef3679290602a2b99d9fc90b52f322763eb206019d85d5a3de",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "SRC0061",
+  "definition_id": 61,
+  "name": "_rms_norm_backward_kernel",
+  "kernel_symbol": "_rms_norm_backward_kernel",
+  "family": "rms_norm",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_rms_norm_backward_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/rms_norm.py",
+    "line": 123,
+    "symbol": "_rms_norm_backward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "1c53a3f5fddb8c2495f574de1be52e894860868b368842aea51ee3e20d5d20ad",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

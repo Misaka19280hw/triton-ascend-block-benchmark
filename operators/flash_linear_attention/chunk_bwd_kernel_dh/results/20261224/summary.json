@@ -1,0 +1,14 @@
+{
+  "case": "fl022",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 11.67594114392167,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "K 32→128、V 32→128。按梯度矩阵行列同时扩展，门控读取仍在原位置，点积沿 64 个时间步累加。",
+  "mode_change": null
+}

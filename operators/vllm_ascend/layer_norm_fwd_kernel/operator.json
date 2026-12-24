@@ -1,0 +1,26 @@
+{
+  "id": "SRC0430",
+  "definition_id": 430,
+  "name": "layer_norm_fwd_kernel",
+  "kernel_symbol": "layer_norm_fwd_kernel",
+  "family": "layernorm_guard",
+  "direction": "fwd",
+  "type": "vv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/layer_norm_fwd_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/fla/layernorm_guard.py",
+    "line": 22,
+    "symbol": "layer_norm_fwd_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "89014b1dbfb25fb5e52f13c8bbb069e4fc7ac5a75346ea86b86e238b92349139",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

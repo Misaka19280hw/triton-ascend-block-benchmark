@@ -1,0 +1,14 @@
+{
+  "case": "fl097",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.2693673684019426,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "X 轴 F4。%o_d_2 相邻范围由 128 扩为 512，沿用原逻辑块偏移。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+  "mode_change": null
+}

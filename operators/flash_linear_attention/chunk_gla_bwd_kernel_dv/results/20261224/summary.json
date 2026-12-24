@@ -1,0 +1,14 @@
+{
+  "case": "fl085",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.3758209698172923,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "V 32→256。扩展 dv 列，门控、掩码和两次点积保留。",
+  "mode_change": null
+}

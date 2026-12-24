@@ -1,0 +1,40 @@
+{
+  "id": "lk059",
+  "definition_id": 59,
+  "name": "_triton_qwen2vl_mrope",
+  "kernel_symbol": "_triton_qwen2vl_mrope",
+  "family": "qwen2vl_mrope",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_triton_qwen2vl_mrope",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "HISTORICAL_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/qwen2vl_mrope.py",
+    "line": 7,
+    "symbol": "_triton_qwen2vl_mrope",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "85f00bafb0b93d27df53e301beb4e88449cf6a79baca80f11f18b65bb31f7542",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "8df9b7f2bb5bc0ea8b3320f8c88460cab29b9d53108cfa71194ed179219b0341",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
+}

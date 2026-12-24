@@ -1,0 +1,26 @@
+{
+  "id": "SRC0186",
+  "definition_id": 186,
+  "name": "parallel_deltaformer_bwd_kernel_row_sum",
+  "kernel_symbol": "parallel_deltaformer_bwd_kernel_row_sum",
+  "family": "parallel",
+  "direction": "bwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/parallel_deltaformer_bwd_kernel_row_sum",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/deltaformer/parallel.py",
+    "line": 365,
+    "symbol": "parallel_deltaformer_bwd_kernel_row_sum",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "9078444611ddbc519fa80e58adc00cec8ad88ee52086af30ef4ad2606860b911",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

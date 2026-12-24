@@ -1,0 +1,26 @@
+{
+  "id": "SRC0068",
+  "definition_id": 68,
+  "name": "_softmax_multi_block_backward_kernel__0068",
+  "kernel_symbol": "_softmax_multi_block_backward_kernel",
+  "family": "softmax",
+  "direction": "bwd",
+  "type": "vv",
+  "repo": "LigerKernel",
+  "path": "operators/liger_kernel/_softmax_multi_block_backward_kernel__0068",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/LigerKernel",
+    "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "path": "src/liger_kernel/ops/softmax.py",
+    "line": 107,
+    "symbol": "_softmax_multi_block_backward_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "e417f03e70420a9f0b01be5d52b7f34ee8212e1394c9d83ebf2cbf734be32e70",
+    "repository_license": "BSD-2-Clause"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

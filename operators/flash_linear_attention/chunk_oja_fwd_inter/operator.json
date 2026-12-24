@@ -1,0 +1,26 @@
+{
+  "id": "SRC0205",
+  "definition_id": 205,
+  "name": "chunk_oja_fwd_inter",
+  "kernel_symbol": "chunk_oja_fwd_inter",
+  "family": "chunk_o",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/chunk_oja_fwd_inter",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/gated_oja_rule/chunk_o.py",
+    "line": 34,
+    "symbol": "chunk_oja_fwd_inter",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "637a8cbb4e5460d76f89a3a6919170c563c091f36d5525e9a5362fa69c380bd9",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

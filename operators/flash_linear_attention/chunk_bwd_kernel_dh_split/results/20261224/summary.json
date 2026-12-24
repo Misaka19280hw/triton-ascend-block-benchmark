@@ -1,0 +1,14 @@
+{
+  "case": "gc067",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.829586813812166,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "K 64→128、V 64→128。两处梯度写回均按二维网格同步展宽，保留分片起止逻辑。",
+  "mode_change": null
+}

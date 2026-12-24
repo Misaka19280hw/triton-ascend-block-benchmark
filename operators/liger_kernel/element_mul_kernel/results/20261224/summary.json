@@ -1,0 +1,14 @@
+{
+  "case": "lk074",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.6595292951911675,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "四行展开，标量 grad_output 本就无行索引，保留原列循环、乘法和掩码写回。",
+  "mode_change": null
+}

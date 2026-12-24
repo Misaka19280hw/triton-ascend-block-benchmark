@@ -1,0 +1,14 @@
+{
+  "case": "lk043",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 5.164006766326539,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "每组 16 行携带原反向输入和两路输出，tanh 与导数运算未代换。",
+  "mode_change": null
+}

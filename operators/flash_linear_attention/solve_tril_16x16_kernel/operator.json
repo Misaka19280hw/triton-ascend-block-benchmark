@@ -1,0 +1,26 @@
+{
+  "id": "SRC0364",
+  "definition_id": 364,
+  "name": "solve_tril_16x16_kernel",
+  "kernel_symbol": "solve_tril_16x16_kernel",
+  "family": "solve_tril",
+  "direction": "unspecified",
+  "type": "vv",
+  "repo": "flash-linear-attention",
+  "path": "operators/flash_linear_attention/solve_tril_16x16_kernel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/flash-linear-attention",
+    "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "path": "fla/ops/utils/solve_tril.py",
+    "line": 37,
+    "symbol": "solve_tril_16x16_kernel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "2b1b620ce1a3d193d0ef1d973d22bc9efc200237a67b210c73279d934d1db456",
+    "repository_license": "MIT"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

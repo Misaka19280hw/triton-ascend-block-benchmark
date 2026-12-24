@@ -1,0 +1,26 @@
+{
+  "id": "SRC0446",
+  "definition_id": 446,
+  "name": "_fwd_kv_parallel",
+  "kernel_symbol": "_fwd_kv_parallel",
+  "family": "lightning_attn",
+  "direction": "fwd",
+  "type": "cv",
+  "repo": "vllm-ascend",
+  "path": "operators/vllm_ascend/_fwd_kv_parallel",
+  "implementation": "source_archive",
+  "runner": null,
+  "validation": "SOURCE_ONLY",
+  "source": {
+    "repository": "TritonAscendTest/vllm-ascend",
+    "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
+    "path": "vllm_ascend/ops/triton/mamba/lightning_attn.py",
+    "line": 135,
+    "symbol": "_fwd_kv_parallel",
+    "snapshot": "upstream/kernel.py",
+    "sha256": "afe74d0d48f9f1f11c5a023dbed834c35f2a3e25ef69a78b0bb0a3a37ad88f72",
+    "repository_license": "Apache-2.0"
+  },
+  "case_count": 0,
+  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+}

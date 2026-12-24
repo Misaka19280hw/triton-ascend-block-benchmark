@@ -1,0 +1,14 @@
+{
+  "case": "gc118",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 7.066409753941178,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Z 轴 F8。逐个恢复组内 PID，并行扩展各自的数据与地址。未扩展的载入与合并轴无关，原值自然广播。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+  "mode_change": null
+}

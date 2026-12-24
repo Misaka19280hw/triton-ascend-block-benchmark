@@ -1,0 +1,90 @@
+{
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "DyT_1024_beta1",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "X": {
+          "dtype": "torch.bfloat16",
+          "shape": [
+            4096,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "Y": {
+          "dtype": "torch.bfloat16",
+          "shape": [
+            4096,
+            1024
+          ],
+          "stride": [
+            1024,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "Alpha": {
+          "dtype": "torch.float32",
+          "shape": [
+            1
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "Gamma": {
+          "dtype": "torch.float32",
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "Beta": {
+          "dtype": "torch.float32",
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "Y"
+      ],
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "baseline": {
+        "grid": [
+          1,
+          4096,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          1,
+          1024,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
+}

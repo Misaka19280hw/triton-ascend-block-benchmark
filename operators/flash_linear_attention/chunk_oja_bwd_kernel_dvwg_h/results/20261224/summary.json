@@ -1,0 +1,14 @@
+{
+  "case": "fl051",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.2166335372580823,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "V 32→128。dv、dw、dgv_last 三处写回随 V 展宽，两次归约均保留第 0 轴和原长度。",
+  "mode_change": null
+}
