@@ -1,0 +1,183 @@
+#loc = loc("V53v0x2.py":14:0)
+#loc2 = loc(unknown)
+#loc16 = loc("V53v0x2.py":31:25)
+#loc28 = loc("V53v0x2.py":40:21)
+#loc43 = loc("output_ptr"(#loc))
+#loc44 = loc("logits_ptr"(#loc))
+#loc45 = loc("logits_stride"(#loc))
+#loc46 = loc("topk_ids_ptr"(#loc))
+#loc47 = loc("vocab_size"(#loc))
+#loc61 = loc("max_val"(#loc16))
+#loc70 = loc("se"(#loc28))
+#loc80 = loc(callsite(#loc2 at #loc61))
+#loc82 = loc(callsite(#loc2 at #loc70))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @_topk_log_softmax_kernel(%output_ptr: !tt.ptr<f32> loc("output_ptr"(#loc)), %logits_ptr: !tt.ptr<f32> loc("logits_ptr"(#loc)), %logits_stride: i32 loc("logits_stride"(#loc)), %topk_ids_ptr: !tt.ptr<i64> loc("topk_ids_ptr"(#loc)), %vocab_size: i32 loc("vocab_size"(#loc))) attributes {noinline = false} {
+    %topk_ids = arith.constant dense<0> : tensor<2x2xi64> loc(#loc48)
+    %c12944_i32 = arith.constant 12944 : i32 loc(#loc2)
+    %c0_i32 = arith.constant 0 : i32 loc(#loc2)
+    %logits = arith.constant dense<0.000000e+00> : tensor<2x2xf32> loc(#loc49)
+    %k_mask = arith.constant dense<1> : tensor<2x2xi32> loc(#loc50)
+    %cst = arith.constant dense<0.000000e+00> : tensor<2xf32>
+    %cst_0 = arith.constant dense<0xFF800000> : tensor<2x12944xf32> loc(#loc2)
+    %cst_1 = arith.constant dense<0xFF800000> : tensor<2xf32>
+    %physical = tt.get_program_id x : i32
+    %merge_f = arith.constant 2 : i32
+    %first = arith.muli %physical, %merge_f : i32
+    %firsts = tt.splat %first : i32 -> tensor<2xi32>
+    %lanes = tt.make_range {end = 2 : i32, start = 0 : i32} : tensor<2xi32>
+    %req_idx = arith.addi %firsts, %lanes : tensor<2xi32>
+    %row_ptr_strides = tt.splat %logits_stride : i32 -> tensor<2xi32>
+    %row_ptr = arith.muli %req_idx, %row_ptr_strides : tensor<2xi32>
+    %bcast_row_ptr_2 = tt.splat %logits_ptr : !tt.ptr<f32> -> tensor<2x!tt.ptr<f32>>
+    %row_ptr_2 = tt.addptr %bcast_row_ptr_2, %row_ptr : tensor<2x!tt.ptr<f32>>, tensor<2xi32>
+    %block_vec = tt.make_range {end = 12944 : i32, start = 0 : i32} : tensor<12944xi32>
+    %block_expand = tt.expand_dims %block_vec {axis = 0 : i32} : tensor<12944xi32> -> tensor<1x12944xi32>
+    %block = tt.broadcast %block_expand : tensor<1x12944xi32> -> tensor<2x12944xi32>
+    %logits_3 = tt.splat %vocab_size : i32 -> tensor<2x12944xi32> loc(#loc55)
+    %expand_logits_4 = tt.expand_dims %row_ptr_2 {axis = 1 : i32} : tensor<2x!tt.ptr<f32>> -> tensor<2x1x!tt.ptr<f32>>
+    %logits_4 = tt.broadcast %expand_logits_4 : tensor<2x1x!tt.ptr<f32>> -> tensor<2x12944x!tt.ptr<f32>>
+    %max_val = scf.for %i = %c0_i32 to %vocab_size step %c12944_i32 iter_args(%max_val_19 = %cst_1) -> (tensor<2xf32>)  : i32 {
+      %block_20 = tt.splat %i : i32 -> tensor<2x12944xi32> loc(#loc58)
+      %block_21 = arith.addi %block_20, %block : tensor<2x12944xi32> loc(#loc58)
+      %logits_22 = arith.cmpi slt, %block_21, %logits_3 : tensor<2x12944xi32> loc(#loc55)
+      %logits_23 = tt.addptr %logits_4, %block_21 : tensor<2x12944x!tt.ptr<f32>>, tensor<2x12944xi32> loc(#loc56)
+      %logits_24 = tt.load %logits_23, %logits_22, %cst_0 : tensor<2x12944x!tt.ptr<f32>> loc(#loc59)
+    %expand_max_val_25 = tt.expand_dims %max_val_19 {axis = 1 : i32} : tensor<2xf32> -> tensor<2x1xf32>
+    %max_val_25 = tt.broadcast %expand_max_val_25 : tensor<2x1xf32> -> tensor<2x12944xf32>
+      %max_val_26 = arith.maximumf %logits_24, %max_val_25 : tensor<2x12944xf32> loc(#loc60)
+      %max_val_27 = tt.reshape %max_val_26 allow_reorder : tensor<2x12944xf32> -> tensor<2x12944xf32> loc(#loc79)
+      %max_val_28 = "tt.reduce"(%max_val_27) <{axis = 1 : i32}> ({
+      ^bb0(%max_val_29: f32 loc(callsite(#loc2 at #loc61)), %max_val_30: f32 loc(callsite(#loc2 at #loc61))):
+        %max_val_31 = arith.maxnumf %max_val_29, %max_val_30 : f32 loc(#loc83)
+        tt.reduce.return %max_val_31 : f32 loc(#loc79)
+      }) : (tensor<2x12944xf32>) -> tensor<2xf32> loc(#loc79)
+      scf.yield %max_val_28 : tensor<2xf32> loc(#loc18)
+    } loc(#loc57)
+    %block_5_vec = tt.make_range {end = 12944 : i32, start = 0 : i32} : tensor<12944xi32>
+    %block_5_expand = tt.expand_dims %block_5_vec {axis = 0 : i32} : tensor<12944xi32> -> tensor<1x12944xi32>
+    %block_5 = tt.broadcast %block_5_expand : tensor<1x12944xi32> -> tensor<2x12944xi32>
+    %logits_6 = tt.splat %vocab_size : i32 -> tensor<2x12944xi32> loc(#loc63)
+    %expand_logits_7 = tt.expand_dims %row_ptr_2 {axis = 1 : i32} : tensor<2x!tt.ptr<f32>> -> tensor<2x1x!tt.ptr<f32>>
+    %logits_7 = tt.broadcast %expand_logits_7 : tensor<2x1x!tt.ptr<f32>> -> tensor<2x12944x!tt.ptr<f32>>
+    %expand_e = tt.expand_dims %max_val {axis = 1 : i32} : tensor<2xf32> -> tensor<2x1xf32>
+    %e = tt.broadcast %expand_e : tensor<2x1xf32> -> tensor<2x12944xf32>
+    %se = scf.for %i = %c0_i32 to %vocab_size step %c12944_i32 iter_args(%se_19 = %cst) -> (tensor<2xf32>)  : i32 {
+      %block_20 = tt.splat %i : i32 -> tensor<2x12944xi32> loc(#loc67)
+      %block_21 = arith.addi %block_20, %block_5 : tensor<2x12944xi32> loc(#loc67)
+      %logits_22 = arith.cmpi slt, %block_21, %logits_6 : tensor<2x12944xi32> loc(#loc63)
+      %logits_23 = tt.addptr %logits_7, %block_21 : tensor<2x12944x!tt.ptr<f32>>, tensor<2x12944xi32> loc(#loc64)
+      %logits_24 = tt.load %logits_23, %logits_22, %cst_0 : tensor<2x12944x!tt.ptr<f32>> loc(#loc68)
+      %e_25 = arith.subf %logits_24, %e : tensor<2x12944xf32> loc(#loc65)
+      %e_26 = math.exp %e_25 : tensor<2x12944xf32> loc(#loc69)
+      %se_27 = tt.reshape %e_26 allow_reorder : tensor<2x12944xf32> -> tensor<2x12944xf32> loc(#loc81)
+      %se_28 = "tt.reduce"(%se_27) <{axis = 1 : i32}> ({
+      ^bb0(%se_30: f32 loc(callsite(#loc2 at #loc70)), %se_31: f32 loc(callsite(#loc2 at #loc70))):
+        %se_32 = arith.addf %se_30, %se_31 : f32 loc(#loc84)
+        tt.reduce.return %se_32 : f32 loc(#loc81)
+      }) : (tensor<2x12944xf32>) -> tensor<2xf32> loc(#loc81)
+      %se_29 = arith.addf %se_19, %se_28 : tensor<2xf32> loc(#loc71)
+      scf.yield %se_29 : tensor<2xf32> loc(#loc31)
+    } loc(#loc66)
+    %lse = math.log %se : tensor<2xf32> loc(#loc72)
+    %k_offset_vec = tt.make_range {end = 2 : i32, start = 0 : i32} : tensor<2xi32>
+    %k_offset_expand = tt.expand_dims %k_offset_vec {axis = 0 : i32} : tensor<2xi32> -> tensor<1x2xi32>
+    %k_offset = tt.broadcast %k_offset_expand : tensor<1x2xi32> -> tensor<2x2xi32>
+    %k_mask_8 = arith.cmpi slt, %k_offset, %k_mask : tensor<2x2xi32> loc(#loc50)
+    %bcast_topk_ids_9 = tt.splat %topk_ids_ptr : !tt.ptr<i64> -> tensor<2x!tt.ptr<i64>>
+    %topk_ids_9 = tt.addptr %bcast_topk_ids_9, %req_idx : tensor<2x!tt.ptr<i64>>, tensor<2xi32>
+    %expand_topk_ids_10 = tt.expand_dims %topk_ids_9 {axis = 1 : i32} : tensor<2x!tt.ptr<i64>> -> tensor<2x1x!tt.ptr<i64>>
+    %topk_ids_10 = tt.broadcast %expand_topk_ids_10 : tensor<2x1x!tt.ptr<i64>> -> tensor<2x2x!tt.ptr<i64>>
+    %topk_ids_11 = tt.addptr %topk_ids_10, %k_offset : tensor<2x2x!tt.ptr<i64>>, tensor<2x2xi32> loc(#loc75)
+    %topk_ids_12 = tt.load %topk_ids_11, %k_mask_8, %topk_ids : tensor<2x2x!tt.ptr<i64>> loc(#loc48)
+    %expand_logits_13 = tt.expand_dims %row_ptr_2 {axis = 1 : i32} : tensor<2x!tt.ptr<f32>> -> tensor<2x1x!tt.ptr<f32>>
+    %logits_13 = tt.broadcast %expand_logits_13 : tensor<2x1x!tt.ptr<f32>> -> tensor<2x2x!tt.ptr<f32>>
+    %logits_14 = tt.addptr %logits_13, %topk_ids_12 : tensor<2x2x!tt.ptr<f32>>, tensor<2x2xi64> loc(#loc76)
+    %logits_15 = tt.load %logits_14, %k_mask_8, %logits : tensor<2x2x!tt.ptr<f32>> loc(#loc49)
+    %expand_o = tt.expand_dims %lse {axis = 1 : i32} : tensor<2xf32> -> tensor<2x1xf32>
+    %o = tt.broadcast %expand_o : tensor<2x1xf32> -> tensor<2x2xf32>
+    %o_16 = arith.subf %logits_15, %o : tensor<2x2xf32> loc(#loc77)
+    %expand_o_17 = tt.expand_dims %max_val {axis = 1 : i32} : tensor<2xf32> -> tensor<2x1xf32>
+    %o_17 = tt.broadcast %expand_o_17 : tensor<2x1xf32> -> tensor<2x2xf32>
+    %o_18 = arith.subf %o_16, %o_17 : tensor<2x2xf32> loc(#loc78)
+    %bcast_0 = tt.splat %output_ptr : !tt.ptr<f32> -> tensor<2x!tt.ptr<f32>>
+    %0 = tt.addptr %bcast_0, %req_idx : tensor<2x!tt.ptr<f32>>, tensor<2xi32>
+    %expand_1 = tt.expand_dims %0 {axis = 1 : i32} : tensor<2x!tt.ptr<f32>> -> tensor<2x1x!tt.ptr<f32>>
+    %1 = tt.broadcast %expand_1 : tensor<2x1x!tt.ptr<f32>> -> tensor<2x2x!tt.ptr<f32>>
+    %2 = tt.addptr %1, %k_offset : tensor<2x2x!tt.ptr<f32>>, tensor<2x2xi32> loc(#loc40)
+    tt.store %2, %o_18, %k_mask_8 : tensor<2x2x!tt.ptr<f32>> loc(#loc41)
+    tt.return loc(#loc42)
+  } loc(#loc)
+} loc(#loc)
+#loc1 = loc("V53v0x2.py":45:23)
+#loc3 = loc("V53v0x2.py":47:21)
+#loc4 = loc("V53v0x2.py":44:24)
+#loc5 = loc("V53v0x2.py":24:28)
+#loc6 = loc("V53v0x2.py":25:37)
+#loc7 = loc("V53v0x2.py":25:27)
+#loc8 = loc("V53v0x2.py":29:33)
+#loc9 = loc("V53v0x2.py":30:55)
+#loc10 = loc("V53v0x2.py":30:35)
+#loc11 = loc("V53v0x2.py":28:34)
+#loc12 = loc("V53v0x2.py":29:20)
+#loc13 = loc("V53v0x2.py":30:25)
+#loc14 = loc("V53v0x2.py":31:44)
+#loc15 = loc("standard.py":198:44)
+#loc17 = loc("standard.py":170:27)
+#loc18 = loc("V53v0x2.py":31:8)
+#loc19 = loc("V53v0x2.py":36:33)
+#loc20 = loc("V53v0x2.py":37:55)
+#loc21 = loc("V53v0x2.py":37:35)
+#loc22 = loc("V53v0x2.py":39:28)
+#loc23 = loc("V53v0x2.py":35:34)
+#loc24 = loc("V53v0x2.py":36:20)
+#loc25 = loc("V53v0x2.py":37:25)
+#loc26 = loc("V53v0x2.py":39:19)
+#loc27 = loc("standard.py":302:36)
+#loc29 = loc("standard.py":272:15)
+#loc30 = loc("V53v0x2.py":40:14)
+#loc31 = loc("V53v0x2.py":40:8)
+#loc32 = loc("V53v0x2.py":41:17)
+#loc33 = loc("V53v0x2.py":43:28)
+#loc34 = loc("V53v0x2.py":45:38)
+#loc35 = loc("V53v0x2.py":45:55)
+#loc36 = loc("V53v0x2.py":47:31)
+#loc37 = loc("V53v0x2.py":49:17)
+#loc38 = loc("V53v0x2.py":49:23)
+#loc39 = loc("V53v0x2.py":50:26)
+#loc40 = loc("V53v0x2.py":50:43)
+#loc41 = loc("V53v0x2.py":50:53)
+#loc42 = loc("V53v0x2.py":50:4)
+#loc48 = loc("topk_ids"(#loc1))
+#loc49 = loc("logits"(#loc3))
+#loc50 = loc("k_mask"(#loc4))
+#loc51 = loc("req_idx"(#loc5))
+#loc52 = loc("row_ptr"(#loc6))
+#loc53 = loc("row_ptr"(#loc7))
+#loc54 = loc("block"(#loc8))
+#loc55 = loc("logits"(#loc9))
+#loc56 = loc("logits"(#loc10))
+#loc57 = loc("max_val"(#loc11))
+#loc58 = loc("block"(#loc12))
+#loc59 = loc("logits"(#loc13))
+#loc60 = loc("max_val"(#loc14))
+#loc62 = loc("block"(#loc19))
+#loc63 = loc("logits"(#loc20))
+#loc64 = loc("logits"(#loc21))
+#loc65 = loc("e"(#loc22))
+#loc66 = loc("se"(#loc23))
+#loc67 = loc("block"(#loc24))
+#loc68 = loc("logits"(#loc25))
+#loc69 = loc("e"(#loc26))
+#loc71 = loc("se"(#loc30))
+#loc72 = loc("lse"(#loc32))
+#loc73 = loc("k_offset"(#loc33))
+#loc74 = loc("topk_ids"(#loc34))
+#loc75 = loc("topk_ids"(#loc35))
+#loc76 = loc("logits"(#loc36))
+#loc77 = loc("o"(#loc37))
+#loc78 = loc("o"(#loc38))
+#loc79 = loc(callsite(#loc15 at #loc61))
+#loc81 = loc(callsite(#loc27 at #loc70))
+#loc83 = loc(callsite(#loc17 at #loc79))
+#loc84 = loc(callsite(#loc29 at #loc81))

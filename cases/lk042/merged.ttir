@@ -1,0 +1,128 @@
+#loc = loc("lk042.py":5:0)
+#loc27 = loc("a"(#loc))
+#loc28 = loc("b"(#loc))
+#loc29 = loc("c"(#loc))
+#loc30 = loc("stride"(#loc))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @_geglu_tanh_forward_kernel(%a: !tt.ptr<f32> loc("a"(#loc)), %b: !tt.ptr<f32> loc("b"(#loc)), %c: !tt.ptr<f32> loc("c"(#loc)), %stride: i32 loc("stride"(#loc))) attributes {noinline = false} {
+    %cst = arith.constant dense<0.000000e+00> : tensor<128xf32> loc(#loc1)
+    %geglu_a = arith.constant dense<1.000000e+00> : tensor<128xf32> loc(#loc31)
+    %geglu_a_0 = arith.constant dense<5.000000e-01> : tensor<128xf32> loc(#loc32)
+    %tanh_arg = arith.constant dense<0.797884583> : tensor<128xf32> loc(#loc33)
+    %tanh_arg_1 = arith.constant dense<4.471500e-02> : tensor<128xf32> loc(#loc34)
+    %mask = arith.constant dense<128> : tensor<128xi32> loc(#loc35)
+    %lpPid = tt.get_program_id x : i32 loc(#loc36)
+    %lpFactor = arith.constant 16 : i32
+    %lpBase = arith.muli %lpPid, %lpFactor : i32
+    %lpOffsets = tt.make_range {end = 16 : i32, start = 0 : i32} : tensor<16xi32>
+    %lp1 = tt.splat %lpBase : i32 -> tensor<16xi32>
+    %program_id = arith.addi %lp1, %lpOffsets : tensor<16xi32>
+    %program_id_2 = arith.extsi %program_id : tensor<16xi32> to tensor<16xi64> loc(#loc37)
+    %a_3 = arith.extsi %stride : i32 to i64 loc(#loc38)
+    %lp2 = tt.splat %a_3 : i64 -> tensor<16xi64>
+    %a_4 = arith.muli %program_id_2, %lp2 : tensor<16xi64> loc(#loc38)
+    %lp3 = tt.splat %a : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %a_5 = tt.addptr %lp3, %a_4 : tensor<16x!tt.ptr<f32>>, tensor<16xi64> loc(#loc39)
+    %lp4 = tt.splat %b : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %b_6 = tt.addptr %lp4, %a_4 : tensor<16x!tt.ptr<f32>>, tensor<16xi64> loc(#loc40)
+    %lp5 = tt.splat %c : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %c_7 = tt.addptr %lp5, %a_4 : tensor<16x!tt.ptr<f32>>, tensor<16xi64> loc(#loc41)
+    %col_offsets = tt.make_range {end = 128 : i32, start = 0 : i32} : tensor<128xi32> loc(#loc42)
+    %mask_8 = arith.cmpi slt, %col_offsets, %mask : tensor<128xi32> loc(#loc35)
+    %lp6 = tt.expand_dims %a_5 {axis = 1 : i32} : tensor<16x!tt.ptr<f32>> -> tensor<16x1x!tt.ptr<f32>>
+    %a_row = tt.broadcast %lp6 : tensor<16x1x!tt.ptr<f32>> -> tensor<16x128x!tt.ptr<f32>> loc(#loc43)
+    %lp8 = tt.expand_dims %col_offsets {axis = 0 : i32} : tensor<128xi32> -> tensor<1x128xi32>
+    %lp7 = tt.broadcast %lp8 : tensor<1x128xi32> -> tensor<16x128xi32>
+    %a_row_9 = tt.addptr %a_row, %lp7 : tensor<16x128x!tt.ptr<f32>>, tensor<16x128xi32> loc(#loc43)
+    %lp10 = tt.expand_dims %mask_8 {axis = 0 : i32} : tensor<128xi1> -> tensor<1x128xi1>
+    %lp9 = tt.broadcast %lp10 : tensor<1x128xi1> -> tensor<16x128xi1>
+    %lp12 = tt.expand_dims %cst {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp11 = tt.broadcast %lp12 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %a_row_10 = tt.load %a_row_9, %lp9, %lp11 : tensor<16x128x!tt.ptr<f32>> loc(#loc44)
+    %lp13 = tt.expand_dims %b_6 {axis = 1 : i32} : tensor<16x!tt.ptr<f32>> -> tensor<16x1x!tt.ptr<f32>>
+    %b_row = tt.broadcast %lp13 : tensor<16x1x!tt.ptr<f32>> -> tensor<16x128x!tt.ptr<f32>> loc(#loc45)
+    %lp15 = tt.expand_dims %col_offsets {axis = 0 : i32} : tensor<128xi32> -> tensor<1x128xi32>
+    %lp14 = tt.broadcast %lp15 : tensor<1x128xi32> -> tensor<16x128xi32>
+    %b_row_11 = tt.addptr %b_row, %lp14 : tensor<16x128x!tt.ptr<f32>>, tensor<16x128xi32> loc(#loc45)
+    %lp17 = tt.expand_dims %mask_8 {axis = 0 : i32} : tensor<128xi1> -> tensor<1x128xi1>
+    %lp16 = tt.broadcast %lp17 : tensor<1x128xi1> -> tensor<16x128xi1>
+    %lp19 = tt.expand_dims %cst {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp18 = tt.broadcast %lp19 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %b_row_12 = tt.load %b_row_11, %lp16, %lp18 : tensor<16x128x!tt.ptr<f32>> loc(#loc46)
+    %a_cubed = arith.mulf %a_row_10, %a_row_10 : tensor<16x128xf32> loc(#loc47)
+    %a_cubed_13 = arith.mulf %a_cubed, %a_row_10 : tensor<16x128xf32> loc(#loc48)
+    %lp21 = tt.expand_dims %tanh_arg_1 {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp20 = tt.broadcast %lp21 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %tanh_arg_14 = arith.mulf %a_cubed_13, %lp20 : tensor<16x128xf32> loc(#loc34)
+    %tanh_arg_15 = arith.addf %a_row_10, %tanh_arg_14 : tensor<16x128xf32> loc(#loc49)
+    %lp23 = tt.expand_dims %tanh_arg {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp22 = tt.broadcast %lp23 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %tanh_arg_16 = arith.mulf %tanh_arg_15, %lp22 : tensor<16x128xf32> loc(#loc33)
+    %tanh_result = tt.extern_elementwise %tanh_arg_16 {libname = "", libpath = "", pure = true, symbol = "__hmf_fast_tanh_fp32"} : (tensor<16x128xf32>) -> tensor<16x128xf32> loc(#loc50)
+    %lp25 = tt.expand_dims %geglu_a_0 {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp24 = tt.broadcast %lp25 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %geglu_a_17 = arith.mulf %a_row_10, %lp24 : tensor<16x128xf32> loc(#loc32)
+    %lp27 = tt.expand_dims %geglu_a {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp26 = tt.broadcast %lp27 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %geglu_a_18 = arith.addf %tanh_result, %lp26 : tensor<16x128xf32> loc(#loc31)
+    %geglu_a_19 = arith.mulf %geglu_a_17, %geglu_a_18 : tensor<16x128xf32> loc(#loc51)
+    %c_row = arith.mulf %geglu_a_19, %b_row_12 : tensor<16x128xf32> loc(#loc52)
+    %lp28 = tt.expand_dims %c_7 {axis = 1 : i32} : tensor<16x!tt.ptr<f32>> -> tensor<16x1x!tt.ptr<f32>>
+    %0 = tt.broadcast %lp28 : tensor<16x1x!tt.ptr<f32>> -> tensor<16x128x!tt.ptr<f32>> loc(#loc24)
+    %lp30 = tt.expand_dims %col_offsets {axis = 0 : i32} : tensor<128xi32> -> tensor<1x128xi32>
+    %lp29 = tt.broadcast %lp30 : tensor<1x128xi32> -> tensor<16x128xi32>
+    %1 = tt.addptr %0, %lp29 : tensor<16x128x!tt.ptr<f32>>, tensor<16x128xi32> loc(#loc24)
+    %lp32 = tt.expand_dims %mask_8 {axis = 0 : i32} : tensor<128xi1> -> tensor<1x128xi1>
+    %lp31 = tt.broadcast %lp32 : tensor<1x128xi1> -> tensor<16x128xi1>
+    tt.store %1, %c_row, %lp31 : tensor<16x128x!tt.ptr<f32>> loc(#loc25)
+    tt.return loc(#loc26)
+  } loc(#loc)
+} loc(#loc)
+#loc1 = loc(unknown)
+#loc2 = loc("lk042.py":24:33)
+#loc3 = loc("lk042.py":24:20)
+#loc4 = loc("lk042.py":22:33)
+#loc5 = loc("lk042.py":22:52)
+#loc6 = loc("lk042.py":14:25)
+#loc7 = loc("lk042.py":6:31)
+#loc8 = loc("lk042.py":6:37)
+#loc9 = loc("lk042.py":9:22)
+#loc10 = loc("lk042.py":9:9)
+#loc11 = loc("lk042.py":10:9)
+#loc12 = loc("lk042.py":11:9)
+#loc13 = loc("lk042.py":13:31)
+#loc14 = loc("lk042.py":15:24)
+#loc15 = loc("lk042.py":15:20)
+#loc16 = loc("lk042.py":16:24)
+#loc17 = loc("lk042.py":16:20)
+#loc18 = loc("lk042.py":21:22)
+#loc19 = loc("lk042.py":21:30)
+#loc20 = loc("lk042.py":22:41)
+#loc21 = loc("lk042.py":23:23)
+#loc22 = loc("lk042.py":24:29)
+#loc23 = loc("lk042.py":25:40)
+#loc24 = loc("lk042.py":26:17)
+#loc25 = loc("lk042.py":26:30)
+#loc26 = loc("lk042.py":26:4)
+#loc31 = loc("geglu_a"(#loc2))
+#loc32 = loc("geglu_a"(#loc3))
+#loc33 = loc("tanh_arg"(#loc4))
+#loc34 = loc("tanh_arg"(#loc5))
+#loc35 = loc("mask"(#loc6))
+#loc36 = loc("program_id"(#loc7))
+#loc37 = loc("program_id"(#loc8))
+#loc38 = loc("a"(#loc9))
+#loc39 = loc("a"(#loc10))
+#loc40 = loc("b"(#loc11))
+#loc41 = loc("c"(#loc12))
+#loc42 = loc("col_offsets"(#loc13))
+#loc43 = loc("a_row"(#loc14))
+#loc44 = loc("a_row"(#loc15))
+#loc45 = loc("b_row"(#loc16))
+#loc46 = loc("b_row"(#loc17))
+#loc47 = loc("a_cubed"(#loc18))
+#loc48 = loc("a_cubed"(#loc19))
+#loc49 = loc("tanh_arg"(#loc20))
+#loc50 = loc("tanh_result"(#loc21))
+#loc51 = loc("geglu_a"(#loc22))
+#loc52 = loc("c_row"(#loc23))

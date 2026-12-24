@@ -1,0 +1,135 @@
+{
+  "order": [
+    "q",
+    "g",
+    "g_gamma",
+    "gk",
+    "gv",
+    "do",
+    "dh",
+    "dht",
+    "dh0",
+    "cu_seqlens",
+    "split_offsets",
+    "scale",
+    "T",
+    "HQ",
+    "H",
+    "K",
+    "V",
+    "BT",
+    "BS",
+    "BK",
+    "BV",
+    "NG",
+    "USE_G",
+    "USE_G_GAMMA",
+    "USE_GK",
+    "USE_GV",
+    "STORE_INITIAL_STATE_GRADIENT",
+    "USE_FINAL_STATE_GRADIENT",
+    "IS_VARLEN",
+    "STATE_V_FIRST"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        8,
+        256,
+        4,
+        128
+      ],
+      "stride": [
+        131072,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        256,
+        4
+      ],
+      "stride": [
+        1024,
+        4,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g_gamma": null,
+    "gk": null,
+    "gv": null,
+    "do": {
+      "dtype": "torch.float16",
+      "shape": [
+        8,
+        256,
+        4,
+        128
+      ],
+      "stride": [
+        131072,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dh": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        4,
+        4,
+        128,
+        128
+      ],
+      "stride": [
+        262144,
+        65536,
+        16384,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dht": null,
+    "dh0": null,
+    "cu_seqlens": null,
+    "split_offsets": null,
+    "scale": 0.08838834764831845,
+    "T": 256,
+    "HQ": 4,
+    "H": 4,
+    "K": 128,
+    "V": 128,
+    "BT": 64,
+    "BS": 64,
+    "BK": 32,
+    "BV": 32,
+    "NG": 1,
+    "USE_G": true,
+    "USE_G_GAMMA": false,
+    "USE_GK": false,
+    "USE_GV": false,
+    "STORE_INITIAL_STATE_GRADIENT": false,
+    "USE_FINAL_STATE_GRADIENT": false,
+    "IS_VARLEN": false,
+    "STATE_V_FIRST": false
+  },
+  "options": {
+    "num_warps": 2,
+    "num_stages": 4,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dh"
+  ],
+  "seed": 14316
+}

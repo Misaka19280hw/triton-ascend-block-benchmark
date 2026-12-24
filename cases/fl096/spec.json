@@ -1,0 +1,78 @@
+{
+  "order": [
+    "x",
+    "g",
+    "o",
+    "h0",
+    "ht",
+    "cu_seqlens",
+    "T",
+    "D",
+    "BD",
+    "USE_INITIAL_STATE",
+    "STORE_FINAL_STATE",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "x": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        128,
+        512
+      ],
+      "stride": [
+        65536,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        128,
+        512
+      ],
+      "stride": [
+        65536,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "o": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        128,
+        512
+      ],
+      "stride": [
+        65536,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "h0": null,
+    "ht": null,
+    "cu_seqlens": null,
+    "T": 128,
+    "D": 512,
+    "BD": 128,
+    "USE_INITIAL_STATE": false,
+    "STORE_FINAL_STATE": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 2,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "o"
+  ],
+  "seed": 14316
+}

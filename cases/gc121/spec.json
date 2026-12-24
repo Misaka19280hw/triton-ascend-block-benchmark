@@ -1,0 +1,154 @@
+{
+  "order": [
+    "o_ptr",
+    "r_ptr",
+    "k_ptr",
+    "r_k_ptr",
+    "v_ptr",
+    "g_ptr",
+    "output_ptr",
+    "o_b_stride",
+    "o_t_stride",
+    "r_b_stride",
+    "r_t_stride",
+    "r_h_stride",
+    "v_b_stride",
+    "v_t_stride",
+    "v_h_stride",
+    "r_k_h_stride",
+    "T",
+    "T_OFFSET",
+    "num_heads",
+    "head_dim",
+    "BLOCK_SIZE_D",
+    "BT"
+  ],
+  "args": {
+    "o_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        1024,
+        1024
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1048576,
+        1024,
+        1
+      ]
+    },
+    "r_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        1024,
+        16,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1048576,
+        1024,
+        64,
+        1
+      ]
+    },
+    "k_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        1024,
+        16,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1048576,
+        1024,
+        64,
+        1
+      ]
+    },
+    "r_k_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        16,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        1
+      ]
+    },
+    "v_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        1024,
+        16,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1048576,
+        1024,
+        64,
+        1
+      ]
+    },
+    "g_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        1024,
+        1024
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1048576,
+        1024,
+        1
+      ]
+    },
+    "output_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        1024,
+        1024
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1048576,
+        1024,
+        1
+      ]
+    },
+    "o_b_stride": 1048576,
+    "o_t_stride": 1024,
+    "r_b_stride": 1048576,
+    "r_t_stride": 1024,
+    "r_h_stride": 64,
+    "v_b_stride": 1048576,
+    "v_t_stride": 1024,
+    "v_h_stride": 64,
+    "r_k_h_stride": 64,
+    "T": 1024,
+    "T_OFFSET": 0,
+    "num_heads": 16,
+    "head_dim": 64,
+    "BLOCK_SIZE_D": 64,
+    "BT": 4
+  },
+  "options": {
+    "num_warps": 4,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "output_ptr"
+  ],
+  "seed": 14316
+}

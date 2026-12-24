@@ -1,0 +1,145 @@
+{
+  "order": [
+    "q",
+    "g",
+    "gk",
+    "gv",
+    "do",
+    "dht",
+    "dhs",
+    "dhr",
+    "dh0",
+    "cu_seqlens",
+    "split_indices",
+    "scale",
+    "T",
+    "S",
+    "HQ",
+    "H",
+    "K",
+    "V",
+    "BT",
+    "BK",
+    "BV",
+    "NG",
+    "USE_G",
+    "USE_GK",
+    "USE_GV",
+    "USE_FINAL_STATE_GRADIENT",
+    "STORE_INITIAL_STATE_GRADIENT",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        2,
+        512,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        524288,
+        1024,
+        128,
+        1
+      ]
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        512,
+        8
+      ],
+      "stride": [
+        4096,
+        8,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "gk": null,
+    "gv": null,
+    "do": {
+      "dtype": "torch.float16",
+      "shape": [
+        2,
+        512,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        524288,
+        1024,
+        128,
+        1
+      ]
+    },
+    "dht": null,
+    "dhs": {
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        8,
+        128,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        131072,
+        16384,
+        128,
+        1
+      ]
+    },
+    "dhr": {
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        8,
+        128,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        131072,
+        16384,
+        128,
+        1
+      ]
+    },
+    "dh0": null,
+    "cu_seqlens": null,
+    "split_indices": null,
+    "scale": 0.08838834764831845,
+    "T": 512,
+    "S": 256,
+    "HQ": 8,
+    "H": 8,
+    "K": 128,
+    "V": 128,
+    "BT": 64,
+    "BK": 64,
+    "BV": 64,
+    "NG": 1,
+    "USE_G": true,
+    "USE_GK": false,
+    "USE_GV": false,
+    "USE_FINAL_STATE_GRADIENT": false,
+    "STORE_INITIAL_STATE_GRADIENT": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 8,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dhr",
+    "dhs"
+  ],
+  "seed": 14316
+}

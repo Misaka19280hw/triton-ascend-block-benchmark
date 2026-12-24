@@ -1,0 +1,42 @@
+{
+  "order": [
+    "x",
+    "g",
+    "N",
+    "B"
+  ],
+  "args": {
+    "x": {
+      "dtype": "torch.float32",
+      "shape": [
+        2048,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        128,
+        1
+      ]
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [],
+      "storage_offset": 0,
+      "stride": []
+    },
+    "N": 262144,
+    "B": 128
+  },
+  "options": {
+    "num_warps": 32,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "writes": [
+    "x"
+  ],
+  "restore": [
+    "x"
+  ],
+  "seed": 14316
+}

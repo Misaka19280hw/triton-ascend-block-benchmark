@@ -1,0 +1,49 @@
+{
+  "order": [
+    "x",
+    "z",
+    "scale",
+    "D",
+    "B",
+    "HAS_SCALE"
+  ],
+  "args": {
+    "x": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        2048,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        128,
+        1
+      ]
+    },
+    "z": {
+      "dtype": "torch.float32",
+      "shape": [
+        2048,
+        1
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1,
+        1
+      ]
+    },
+    "scale": 0.5,
+    "D": 128,
+    "B": 128,
+    "HAS_SCALE": true
+  },
+  "options": {
+    "num_warps": 16,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "z"
+  ],
+  "seed": 14316
+}

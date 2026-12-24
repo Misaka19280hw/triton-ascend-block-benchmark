@@ -1,0 +1,63 @@
+{
+  "order": [
+    "dx",
+    "dy",
+    "cu_seqlens",
+    "grad_cache_in",
+    "grad_cache_out",
+    "T",
+    "D",
+    "BD",
+    "IS_VARLEN",
+    "USE_INITIAL_STATE",
+    "HAS_DCACHE"
+  ],
+  "args": {
+    "dx": {
+      "dtype": "torch.float32",
+      "shape": [
+        32,
+        512,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        32768,
+        64,
+        1
+      ]
+    },
+    "dy": {
+      "dtype": "torch.float32",
+      "shape": [
+        32,
+        512,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        32768,
+        64,
+        1
+      ]
+    },
+    "cu_seqlens": null,
+    "grad_cache_in": null,
+    "grad_cache_out": null,
+    "T": 512,
+    "D": 64,
+    "BD": 64,
+    "IS_VARLEN": false,
+    "USE_INITIAL_STATE": false,
+    "HAS_DCACHE": false
+  },
+  "options": {
+    "num_warps": 16,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dx"
+  ],
+  "seed": 14316
+}

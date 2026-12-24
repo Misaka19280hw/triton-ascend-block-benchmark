@@ -1,0 +1,63 @@
+{
+  "order": [
+    "dc",
+    "a",
+    "b",
+    "stride",
+    "n_cols",
+    "BLOCK_SIZE"
+  ],
+  "args": {
+    "dc": {
+      "shape": [
+        3584,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "a": {
+      "shape": [
+        3584,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "b": {
+      "shape": [
+        3584,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "stride": 128,
+    "n_cols": 128,
+    "BLOCK_SIZE": 128
+  },
+  "options": {
+    "num_warps": 4
+  },
+  "writes": [
+    "a",
+    "b"
+  ],
+  "restore": [
+    "a",
+    "b"
+  ],
+  "seed": 14316
+}

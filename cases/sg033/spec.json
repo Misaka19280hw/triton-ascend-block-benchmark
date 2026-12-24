@@ -1,0 +1,121 @@
+{
+  "order": [
+    "query_ptr",
+    "key_ptr",
+    "cos_sin_ptr",
+    "out_q_ptr",
+    "out_k_ptr",
+    "stride_qt",
+    "stride_qh",
+    "stride_qd",
+    "stride_kt",
+    "stride_kh",
+    "stride_kd",
+    "stride_ct",
+    "stride_cd",
+    "stride_oqt",
+    "stride_oqh",
+    "stride_oqd",
+    "stride_okt",
+    "stride_okh",
+    "stride_okd",
+    "Hk",
+    "D_HEAD",
+    "D_ROPE",
+    "IS_NEOX_STYLE"
+  ],
+  "args": {
+    "query_ptr": {
+      "shape": [
+        256,
+        1,
+        64
+      ],
+      "stride": [
+        64,
+        64,
+        1
+      ],
+      "dtype": "torch.float16",
+      "storage_offset": 0
+    },
+    "key_ptr": {
+      "shape": [
+        256,
+        1,
+        64
+      ],
+      "stride": [
+        64,
+        64,
+        1
+      ],
+      "dtype": "torch.float16",
+      "storage_offset": 0
+    },
+    "cos_sin_ptr": {
+      "shape": [
+        256,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float16",
+      "storage_offset": 0
+    },
+    "out_q_ptr": {
+      "shape": [
+        256,
+        1,
+        64
+      ],
+      "stride": [
+        64,
+        64,
+        1
+      ],
+      "dtype": "torch.float16",
+      "storage_offset": 0
+    },
+    "out_k_ptr": {
+      "shape": [
+        256,
+        1,
+        64
+      ],
+      "stride": [
+        64,
+        64,
+        1
+      ],
+      "dtype": "torch.float16",
+      "storage_offset": 0
+    },
+    "stride_qt": 64,
+    "stride_qh": 64,
+    "stride_qd": 1,
+    "stride_kt": 64,
+    "stride_kh": 64,
+    "stride_kd": 1,
+    "stride_ct": 64,
+    "stride_cd": 1,
+    "stride_oqt": 64,
+    "stride_oqh": 64,
+    "stride_oqd": 1,
+    "stride_okt": 64,
+    "stride_okh": 64,
+    "stride_okd": 1,
+    "Hk": 1,
+    "D_HEAD": 64,
+    "D_ROPE": 64,
+    "IS_NEOX_STYLE": true
+  },
+  "options": {},
+  "writes": [
+    "out_q_ptr",
+    "out_k_ptr"
+  ],
+  "seed": 18124
+}

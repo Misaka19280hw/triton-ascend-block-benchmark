@@ -1,0 +1,122 @@
+{
+  "order": [
+    "x",
+    "g",
+    "y",
+    "w",
+    "b",
+    "residual",
+    "residual_out",
+    "mean",
+    "rstd",
+    "eps",
+    "D",
+    "BD",
+    "ACTIVATION",
+    "IS_RMS_NORM",
+    "STORE_RESIDUAL_OUT",
+    "HAS_RESIDUAL",
+    "HAS_WEIGHT",
+    "HAS_BIAS"
+  ],
+  "args": {
+    "x": {
+      "dtype": "torch.float32",
+      "shape": [
+        8192,
+        1200
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1200,
+        1
+      ]
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        8192,
+        1200
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1200,
+        1
+      ]
+    },
+    "y": {
+      "dtype": "torch.float32",
+      "shape": [
+        8192,
+        1200
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1200,
+        1
+      ]
+    },
+    "w": {
+      "dtype": "torch.float32",
+      "shape": [
+        1200
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "b": {
+      "dtype": "torch.float32",
+      "shape": [
+        1200
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "residual": null,
+    "residual_out": null,
+    "mean": {
+      "dtype": "torch.float32",
+      "shape": [
+        8192
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "rstd": {
+      "dtype": "torch.float32",
+      "shape": [
+        8192
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "eps": 1e-05,
+    "D": 1200,
+    "BD": 2048,
+    "ACTIVATION": "silu",
+    "IS_RMS_NORM": false,
+    "STORE_RESIDUAL_OUT": false,
+    "HAS_RESIDUAL": false,
+    "HAS_WEIGHT": true,
+    "HAS_BIAS": true
+  },
+  "options": {
+    "num_warps": 4,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "mean",
+    "rstd",
+    "y"
+  ],
+  "seed": 14316
+}

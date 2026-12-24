@@ -1,0 +1,156 @@
+{
+  "order": [
+    "LOGITS",
+    "OLD_LOGP",
+    "REF_LOGP",
+    "INPUT_IDS",
+    "COMPLETION_MASK",
+    "ADVANTAGES",
+    "LOSS",
+    "LSE",
+    "KL",
+    "IS_CLIPPED",
+    "TEMPERATURE",
+    "BETA",
+    "EPS_LOW",
+    "EPS_HIGH",
+    "LOSS_TYPE",
+    "SAPO_TEMP_POS",
+    "SAPO_TEMP_NEG",
+    "L",
+    "N",
+    "BLOCK_N"
+  ],
+  "args": {
+    "LOGITS": {
+      "shape": [
+        8,
+        225,
+        256
+      ],
+      "stride": [
+        57600,
+        256,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "OLD_LOGP": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "REF_LOGP": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "INPUT_IDS": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.int64"
+    },
+    "COMPLETION_MASK": null,
+    "ADVANTAGES": {
+      "shape": [
+        8
+      ],
+      "stride": [
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "LOSS": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "LSE": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "KL": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "IS_CLIPPED": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "TEMPERATURE": 0.9,
+    "BETA": 0.1,
+    "EPS_LOW": 0.2,
+    "EPS_HIGH": 0.2,
+    "LOSS_TYPE": 0,
+    "SAPO_TEMP_POS": 1.0,
+    "SAPO_TEMP_NEG": 1.05,
+    "L": 224,
+    "N": 256,
+    "BLOCK_N": 2048
+  },
+  "options": {
+    "num_stages": 2,
+    "num_warps": 1
+  },
+  "writes": [
+    "IS_CLIPPED",
+    "KL",
+    "LOSS",
+    "LSE"
+  ],
+  "seed": 14316
+}

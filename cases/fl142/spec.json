@@ -1,0 +1,136 @@
+{
+  "order": [
+    "q",
+    "gi",
+    "ge",
+    "do",
+    "dh",
+    "dht",
+    "dh0",
+    "cu_seqlens",
+    "chunk_offsets",
+    "scale",
+    "T",
+    "HQ",
+    "H",
+    "K",
+    "V",
+    "BT",
+    "BK",
+    "BV",
+    "NG",
+    "STORE_INITIAL_STATE_GRADIENT",
+    "USE_FINAL_STATE_GRADIENT",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        8,
+        256,
+        4,
+        128
+      ],
+      "stride": [
+        131072,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "gi": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        256,
+        4,
+        128
+      ],
+      "stride": [
+        131072,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "ge": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        256,
+        4,
+        128
+      ],
+      "stride": [
+        131072,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "do": {
+      "dtype": "torch.float16",
+      "shape": [
+        8,
+        256,
+        4,
+        128
+      ],
+      "stride": [
+        131072,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dh": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        4,
+        4,
+        128,
+        128
+      ],
+      "stride": [
+        262144,
+        65536,
+        16384,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dht": null,
+    "dh0": null,
+    "cu_seqlens": null,
+    "chunk_offsets": null,
+    "scale": 0.08838834764831845,
+    "T": 256,
+    "HQ": 4,
+    "H": 4,
+    "K": 128,
+    "V": 128,
+    "BT": 64,
+    "BK": 32,
+    "BV": 32,
+    "NG": 1,
+    "STORE_INITIAL_STATE_GRADIENT": false,
+    "USE_FINAL_STATE_GRADIENT": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 2,
+    "num_stages": 4,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dh"
+  ],
+  "seed": 14316
+}

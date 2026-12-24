@@ -1,0 +1,111 @@
+{
+  "order": [
+    "g",
+    "o",
+    "h0",
+    "dx",
+    "dg",
+    "do",
+    "dht",
+    "dh0",
+    "cu_seqlens",
+    "T",
+    "D",
+    "BD",
+    "USE_INITIAL_STATE",
+    "USE_FINAL_STATE_GRADIENT",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        128,
+        512
+      ],
+      "stride": [
+        65536,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "o": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        128,
+        512
+      ],
+      "stride": [
+        65536,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "h0": null,
+    "dx": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        128,
+        512
+      ],
+      "stride": [
+        65536,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dg": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        128,
+        512
+      ],
+      "stride": [
+        65536,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "do": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        128,
+        512
+      ],
+      "stride": [
+        65536,
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dht": null,
+    "dh0": null,
+    "cu_seqlens": null,
+    "T": 128,
+    "D": 512,
+    "BD": 128,
+    "USE_INITIAL_STATE": false,
+    "USE_FINAL_STATE_GRADIENT": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 4,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dg",
+    "dx"
+  ],
+  "seed": 14316
+}

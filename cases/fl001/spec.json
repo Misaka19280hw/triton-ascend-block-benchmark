@@ -1,0 +1,53 @@
+{
+  "order": [
+    "x",
+    "z",
+    "scale",
+    "softcapping",
+    "D",
+    "B",
+    "HAS_SCALE",
+    "HAS_SOFTCAPPING"
+  ],
+  "args": {
+    "x": {
+      "dtype": "torch.float16",
+      "shape": [
+        1024,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "z": {
+      "dtype": "torch.float32",
+      "shape": [
+        1024,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "scale": 0.125,
+    "softcapping": null,
+    "D": 128,
+    "B": 128,
+    "HAS_SCALE": true,
+    "HAS_SOFTCAPPING": false
+  },
+  "options": {
+    "num_warps": 32,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "writes": [
+    "z"
+  ],
+  "seed": 14316
+}

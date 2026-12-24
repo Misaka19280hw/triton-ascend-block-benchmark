@@ -1,0 +1,46 @@
+{
+  "order": [
+    "x",
+    "y",
+    "D",
+    "BD",
+    "eps"
+  ],
+  "args": {
+    "x": {
+      "shape": [
+        4096,
+        1024
+      ],
+      "stride": [
+        1024,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "y": {
+      "shape": [
+        4096,
+        1024
+      ],
+      "stride": [
+        1024,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "D": 1024,
+    "BD": 1024,
+    "eps": 1e-06
+  },
+  "options": {
+    "num_warps": 8,
+    "num_stages": 3
+  },
+  "writes": [
+    "y"
+  ],
+  "seed": 14316
+}

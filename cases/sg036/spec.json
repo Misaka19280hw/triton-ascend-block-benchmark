@@ -1,0 +1,75 @@
+{
+  "order": [
+    "input_ptr",
+    "norm_weight_ptr",
+    "norm_bias_ptr",
+    "quant_scale_ptr",
+    "quant_offset_ptr",
+    "output_ptr",
+    "batch_size",
+    "hidden_size",
+    "eps",
+    "BLOCK_SIZE",
+    "COL_BLOCK_SIZE",
+    "SCALE"
+  ],
+  "args": {
+    "input_ptr": {
+      "shape": [
+        56,
+        1024
+      ],
+      "stride": [
+        1024,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "norm_weight_ptr": {
+      "shape": [
+        1024
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "norm_bias_ptr": {
+      "shape": [
+        1024
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "quant_scale_ptr": null,
+    "quant_offset_ptr": null,
+    "output_ptr": {
+      "shape": [
+        56,
+        1024
+      ],
+      "stride": [
+        1024,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "batch_size": 56,
+    "hidden_size": 1024,
+    "eps": 1e-06,
+    "BLOCK_SIZE": 1024,
+    "COL_BLOCK_SIZE": 1024,
+    "SCALE": false
+  },
+  "options": {},
+  "writes": [
+    "output_ptr"
+  ],
+  "seed": 14316
+}

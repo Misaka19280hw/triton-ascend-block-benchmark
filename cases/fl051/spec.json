@@ -1,0 +1,200 @@
+{
+  "order": [
+    "k",
+    "v",
+    "gv",
+    "h",
+    "dh",
+    "dk",
+    "dw",
+    "dv",
+    "dgv_last",
+    "dgk",
+    "cu_seqlens",
+    "chunk_indices",
+    "T",
+    "H",
+    "K",
+    "V",
+    "BT",
+    "BK",
+    "BV",
+    "USE_GV",
+    "HAVE_GK",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        64,
+        4,
+        128
+      ],
+      "stride": [
+        32768,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "v": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        64,
+        4,
+        256
+      ],
+      "stride": [
+        65536,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "gv": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        64,
+        4,
+        256
+      ],
+      "stride": [
+        65536,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "h": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        1,
+        4,
+        128,
+        256
+      ],
+      "stride": [
+        131072,
+        131072,
+        32768,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dh": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        1,
+        4,
+        128,
+        256
+      ],
+      "stride": [
+        131072,
+        131072,
+        32768,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dk": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        64,
+        4,
+        128
+      ],
+      "stride": [
+        32768,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dw": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        64,
+        4,
+        256
+      ],
+      "stride": [
+        65536,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dv": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        64,
+        4,
+        256
+      ],
+      "stride": [
+        65536,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dgv_last": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        64,
+        4,
+        256
+      ],
+      "stride": [
+        65536,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dgk": null,
+    "cu_seqlens": null,
+    "chunk_indices": null,
+    "T": 64,
+    "H": 4,
+    "K": 128,
+    "V": 256,
+    "BT": 64,
+    "BK": 32,
+    "BV": 32,
+    "USE_GV": true,
+    "HAVE_GK": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 16,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dw",
+    "dv",
+    "dgv_last"
+  ],
+  "seed": 14001
+}

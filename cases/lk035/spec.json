@@ -1,0 +1,36 @@
+{
+  "order": [
+    "mask_ptr",
+    "seq_len",
+    "kernel_size",
+    "dilation",
+    "BLOCK_SIZE",
+    "num_stages",
+    "num_warps"
+  ],
+  "args": {
+    "mask_ptr": {
+      "shape": [
+        128,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "seq_len": 128,
+    "kernel_size": 7,
+    "dilation": 1,
+    "BLOCK_SIZE": 128,
+    "num_stages": 2,
+    "num_warps": 4
+  },
+  "options": {},
+  "writes": [
+    "mask_ptr"
+  ],
+  "seed": 14316
+}

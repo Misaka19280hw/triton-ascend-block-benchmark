@@ -1,0 +1,258 @@
+#loc = loc("qk4096.py":7:0)
+#loc3 = loc(unknown)
+#loc14 = loc("qk4096.py":38:19)
+#loc36 = loc("qk4096.py":62:19)
+#loc59 = loc("fused_ptr"(#loc))
+#loc60 = loc("q_lora_ptr"(#loc))
+#loc61 = loc("k_nope_ptr"(#loc))
+#loc62 = loc("k_pe_ptr"(#loc))
+#loc63 = loc("q_rms_w_ptr"(#loc))
+#loc64 = loc("q_rms_b_ptr"(#loc))
+#loc65 = loc("k_rms_w_ptr"(#loc))
+#loc66 = loc("k_rms_b_ptr"(#loc))
+#loc78 = loc("q_var"(#loc14))
+#loc95 = loc("k_var"(#loc36))
+#loc111 = loc(callsite(#loc3 at #loc78))
+#loc113 = loc(callsite(#loc3 at #loc95))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @fused_split_qk_norm_kernel(%fused_ptr: !tt.ptr<bf16> loc("fused_ptr"(#loc)), %q_lora_ptr: !tt.ptr<bf16> loc("q_lora_ptr"(#loc)), %k_nope_ptr: !tt.ptr<bf16> loc("k_nope_ptr"(#loc)), %k_pe_ptr: !tt.ptr<bf16> loc("k_pe_ptr"(#loc)), %q_rms_w_ptr: !tt.ptr<bf16> loc("q_rms_w_ptr"(#loc)), %q_rms_b_ptr: !tt.ptr<bf16> loc("q_rms_b_ptr"(#loc)), %k_rms_w_ptr: !tt.ptr<bf16> loc("k_rms_w_ptr"(#loc)), %k_rms_b_ptr: !tt.ptr<bf16> loc("k_rms_b_ptr"(#loc))) attributes {noinline = false} {
+    %k_pe = arith.constant dense<0.000000e+00> : tensor<64xbf16> loc(#loc67)
+    %pe_base = arith.constant 1024 : i32 loc(#loc68)
+    %cst = arith.constant dense<0.000000e+00> : tensor<512xbf16> loc(#loc3)
+    %cst_0 = arith.constant dense<64> : tensor<64xi32> loc(#loc3)
+    %c64_i32 = arith.constant 64 : i32 loc(#loc3)
+    %cst_1 = arith.constant 9.99999997E-7 : f32 loc(#loc3)
+    %cst_2 = arith.constant 5.120000e+02 : f32 loc(#loc3)
+    %cst_3 = arith.constant dense<512> : tensor<512xi32> loc(#loc3)
+    %c512_i32 = arith.constant 512 : i32 loc(#loc3)
+    %c1088_i32 = arith.constant 1088 : i32 loc(#loc3)
+    %group = tt.get_program_id x : i32
+    %factor = arith.constant 8 : i32
+    %pid = arith.muli %group, %factor : i32
+    %lane = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32>
+    %x_stride = tt.splat %c1088_i32 : i32 -> tensor<8xi32>
+    %x_offsets = arith.muli %lane, %x_stride : tensor<8xi32>
+    %x_offsets_expanded = tt.expand_dims %x_offsets {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
+    %x_offsets_wide = tt.broadcast %x_offsets_expanded : tensor<8x1xi32> -> tensor<8x512xi32>
+    %y_stride = tt.splat %c512_i32 : i32 -> tensor<8xi32>
+    %y_offsets = arith.muli %lane, %y_stride : tensor<8xi32>
+    %y_offsets_expanded = tt.expand_dims %y_offsets {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
+    %y_offsets_wide = tt.broadcast %y_offsets_expanded : tensor<8x1xi32> -> tensor<8x512xi32>
+    %p_stride = tt.splat %c1088_i32 : i32 -> tensor<8xi32>
+    %p_offsets = arith.muli %lane, %p_stride : tensor<8xi32>
+    %p_offsets_expanded = tt.expand_dims %p_offsets {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
+    %p_offsets_wide = tt.broadcast %p_offsets_expanded : tensor<8x1xi32> -> tensor<8x64xi32>
+    %z_stride = tt.splat %c64_i32 : i32 -> tensor<8xi32>
+    %z_offsets = arith.muli %lane, %z_stride : tensor<8xi32>
+    %z_offsets_expanded = tt.expand_dims %z_offsets {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
+    %z_offsets_wide = tt.broadcast %z_offsets_expanded : tensor<8x1xi32> -> tensor<8x64xi32> loc(#loc69)
+    %base = arith.muli %pid, %c1088_i32 : i32 loc(#loc70)
+    %q_offs = tt.make_range {end = 512 : i32, start = 0 : i32} : tensor<512xi32> loc(#loc71)
+    %q = arith.cmpi slt, %q_offs, %cst_3 : tensor<512xi32> loc(#loc72)
+    %q_offs_expanded = tt.expand_dims %q_offs {axis = 0 : i32} : tensor<512xi32> -> tensor<1x512xi32>
+    %q_offs_wide = tt.broadcast %q_offs_expanded : tensor<1x512xi32> -> tensor<8x512xi32>
+    %q_expanded = tt.expand_dims %q {axis = 0 : i32} : tensor<512xi1> -> tensor<1x512xi1>
+    %q_wide = tt.broadcast %q_expanded : tensor<1x512xi1> -> tensor<8x512xi1>
+    %cst_expanded = tt.expand_dims %cst {axis = 0 : i32} : tensor<512xbf16> -> tensor<1x512xbf16>
+    %cst_wide = tt.broadcast %cst_expanded : tensor<1x512xbf16> -> tensor<8x512xbf16>
+    %den = tt.splat %cst_2 : f32 -> tensor<8xf32>
+    %eps = tt.splat %cst_1 : f32 -> tensor<8xf32>
+    %x_idx = arith.addi %x_offsets_wide, %q_offs_wide : tensor<8x512xi32>
+    %y_idx = arith.addi %y_offsets_wide, %q_offs_wide : tensor<8x512xi32>
+    %q_4 = tt.addptr %fused_ptr, %base : !tt.ptr<bf16>, i32 loc(#loc73)
+    %q_5 = tt.splat %q_4 : !tt.ptr<bf16> -> tensor<8x512x!tt.ptr<bf16>> loc(#loc74)
+    %q_6 = tt.addptr %q_5, %x_idx : tensor<8x512x!tt.ptr<bf16>>, tensor<8x512xi32> loc(#loc74)
+    %q_7 = tt.load %q_6, %q_wide, %cst_wide : tensor<8x512x!tt.ptr<bf16>> loc(#loc75)
+    %q_8 = arith.extf %q_7 : tensor<8x512xbf16> to tensor<8x512xf32> loc(#loc76)
+    %q_var = arith.mulf %q_8, %q_8 : tensor<8x512xf32> loc(#loc77)
+    %q_var_9 = "tt.reduce"(%q_var) <{axis = 1 : i32}> ({
+    ^bb0(%q_var_45: f32 loc(callsite(#loc3 at #loc78)), %q_var_46: f32 loc(callsite(#loc3 at #loc78))):
+      %q_var_47 = arith.addf %q_var_45, %q_var_46 : f32 loc(#loc114)
+      tt.reduce.return %q_var_47 : f32 loc(#loc110)
+    }) : (tensor<8x512xf32>) -> tensor<8xf32> loc(#loc110)
+    %q_var_10 = arith.divf %q_var_9, %den : tensor<8xf32> loc(#loc79)
+    %q_rstd = arith.addf %q_var_10, %eps : tensor<8xf32> loc(#loc80)
+    %q_rstd_11 = math.rsqrt %q_rstd : tensor<8xf32> loc(#loc81)
+    %qw = tt.splat %q_rms_w_ptr : !tt.ptr<bf16> -> tensor<512x!tt.ptr<bf16>> loc(#loc82)
+    %qw_12 = tt.addptr %qw, %q_offs : tensor<512x!tt.ptr<bf16>>, tensor<512xi32> loc(#loc82)
+    %qw_13 = tt.load %qw_12, %q, %cst : tensor<512x!tt.ptr<bf16>> loc(#loc83)
+    %q_rstd_11_expanded = tt.expand_dims %q_rstd_11 {axis = 1 : i32} : tensor<8xf32> -> tensor<8x1xf32>
+    %q_14 = tt.broadcast %q_rstd_11_expanded : tensor<8x1xf32> -> tensor<8x512xf32>
+    %q_15 = arith.mulf %q_8, %q_14 : tensor<8x512xf32> loc(#loc84)
+    %q_16 = arith.extf %qw_13 : tensor<512xbf16> to tensor<512xf32> loc(#loc85)
+    %q_16_expanded = tt.expand_dims %q_16 {axis = 0 : i32} : tensor<512xf32> -> tensor<1x512xf32>
+    %q_16_wide = tt.broadcast %q_16_expanded : tensor<1x512xf32> -> tensor<8x512xf32>
+    %q_17 = arith.mulf %q_15, %q_16_wide : tensor<8x512xf32> loc(#loc85)
+    %qb = tt.splat %q_rms_b_ptr : !tt.ptr<bf16> -> tensor<512x!tt.ptr<bf16>> loc(#loc86)
+    %qb_18 = tt.addptr %qb, %q_offs : tensor<512x!tt.ptr<bf16>>, tensor<512xi32> loc(#loc86)
+    %qb_19 = tt.load %qb_18, %q, %cst : tensor<512x!tt.ptr<bf16>> loc(#loc87)
+    %q_20 = arith.extf %qb_19 : tensor<512xbf16> to tensor<512xf32> loc(#loc88)
+    %q_20_expanded = tt.expand_dims %q_20 {axis = 0 : i32} : tensor<512xf32> -> tensor<1x512xf32>
+    %q_20_wide = tt.broadcast %q_20_expanded : tensor<1x512xf32> -> tensor<8x512xf32>
+    %q_21 = arith.addf %q_17, %q_20_wide : tensor<8x512xf32> loc(#loc88)
+    %0 = arith.muli %pid, %c512_i32 : i32 loc(#loc26)
+    %1 = tt.addptr %q_lora_ptr, %0 : !tt.ptr<bf16>, i32 loc(#loc27)
+    %2 = tt.splat %1 : !tt.ptr<bf16> -> tensor<8x512x!tt.ptr<bf16>> loc(#loc28)
+    %3 = tt.addptr %2, %y_idx : tensor<8x512x!tt.ptr<bf16>>, tensor<8x512xi32> loc(#loc28)
+    %4 = arith.truncf %q_21 : tensor<8x512xf32> to tensor<8x512xbf16> loc(#loc29)
+    tt.store %3, %4, %q_wide : tensor<8x512x!tt.ptr<bf16>> loc(#loc29)
+    %k_base = arith.addi %base, %c512_i32 : i32 loc(#loc89)
+    %k = tt.addptr %fused_ptr, %k_base : !tt.ptr<bf16>, i32 loc(#loc90)
+    %k_22 = tt.splat %k : !tt.ptr<bf16> -> tensor<8x512x!tt.ptr<bf16>> loc(#loc91)
+    %k_23 = tt.addptr %k_22, %x_idx : tensor<8x512x!tt.ptr<bf16>>, tensor<8x512xi32> loc(#loc91)
+    %k_24 = tt.load %k_23, %q_wide, %cst_wide : tensor<8x512x!tt.ptr<bf16>> loc(#loc92)
+    %k_25 = arith.extf %k_24 : tensor<8x512xbf16> to tensor<8x512xf32> loc(#loc93)
+    %k_var = arith.mulf %k_25, %k_25 : tensor<8x512xf32> loc(#loc94)
+    %k_var_26 = "tt.reduce"(%k_var) <{axis = 1 : i32}> ({
+    ^bb0(%k_var_45: f32 loc(callsite(#loc3 at #loc95)), %k_var_46: f32 loc(callsite(#loc3 at #loc95))):
+      %k_var_47 = arith.addf %k_var_45, %k_var_46 : f32 loc(#loc115)
+      tt.reduce.return %k_var_47 : f32 loc(#loc112)
+    }) : (tensor<8x512xf32>) -> tensor<8xf32> loc(#loc112)
+    %k_var_27 = arith.divf %k_var_26, %den : tensor<8xf32> loc(#loc96)
+    %k_rstd = arith.addf %k_var_27, %eps : tensor<8xf32> loc(#loc97)
+    %k_rstd_28 = math.rsqrt %k_rstd : tensor<8xf32> loc(#loc98)
+    %kw = tt.splat %k_rms_w_ptr : !tt.ptr<bf16> -> tensor<512x!tt.ptr<bf16>> loc(#loc99)
+    %kw_29 = tt.addptr %kw, %q_offs : tensor<512x!tt.ptr<bf16>>, tensor<512xi32> loc(#loc99)
+    %kw_30 = tt.load %kw_29, %q, %cst : tensor<512x!tt.ptr<bf16>> loc(#loc100)
+    %k_rstd_28_expanded = tt.expand_dims %k_rstd_28 {axis = 1 : i32} : tensor<8xf32> -> tensor<8x1xf32>
+    %k_31 = tt.broadcast %k_rstd_28_expanded : tensor<8x1xf32> -> tensor<8x512xf32>
+    %k_32 = arith.mulf %k_25, %k_31 : tensor<8x512xf32> loc(#loc101)
+    %k_33 = arith.extf %kw_30 : tensor<512xbf16> to tensor<512xf32> loc(#loc102)
+    %k_33_expanded = tt.expand_dims %k_33 {axis = 0 : i32} : tensor<512xf32> -> tensor<1x512xf32>
+    %k_33_wide = tt.broadcast %k_33_expanded : tensor<1x512xf32> -> tensor<8x512xf32>
+    %k_34 = arith.mulf %k_32, %k_33_wide : tensor<8x512xf32> loc(#loc102)
+    %kb = tt.splat %k_rms_b_ptr : !tt.ptr<bf16> -> tensor<512x!tt.ptr<bf16>> loc(#loc103)
+    %kb_35 = tt.addptr %kb, %q_offs : tensor<512x!tt.ptr<bf16>>, tensor<512xi32> loc(#loc103)
+    %kb_36 = tt.load %kb_35, %q, %cst : tensor<512x!tt.ptr<bf16>> loc(#loc104)
+    %k_37 = arith.extf %kb_36 : tensor<512xbf16> to tensor<512xf32> loc(#loc105)
+    %k_37_expanded = tt.expand_dims %k_37 {axis = 0 : i32} : tensor<512xf32> -> tensor<1x512xf32>
+    %k_37_wide = tt.broadcast %k_37_expanded : tensor<1x512xf32> -> tensor<8x512xf32>
+    %k_38 = arith.addf %k_34, %k_37_wide : tensor<8x512xf32> loc(#loc105)
+    %5 = tt.addptr %k_nope_ptr, %0 : !tt.ptr<bf16>, i32 loc(#loc47)
+    %6 = tt.splat %5 : !tt.ptr<bf16> -> tensor<8x512x!tt.ptr<bf16>> loc(#loc48)
+    %7 = tt.addptr %6, %y_idx : tensor<8x512x!tt.ptr<bf16>>, tensor<8x512xi32> loc(#loc48)
+    %8 = arith.truncf %k_38 : tensor<8x512xf32> to tensor<8x512xbf16> loc(#loc49)
+    tt.store %7, %8, %q_wide : tensor<8x512x!tt.ptr<bf16>> loc(#loc49)
+    %pe_offs = tt.make_range {end = 64 : i32, start = 0 : i32} : tensor<64xi32> loc(#loc106)
+    %pe_base_39 = arith.addi %base, %pe_base : i32 loc(#loc68)
+    %k_pe_40 = arith.cmpi slt, %pe_offs, %cst_0 : tensor<64xi32> loc(#loc107)
+    %pe_offs_expanded = tt.expand_dims %pe_offs {axis = 0 : i32} : tensor<64xi32> -> tensor<1x64xi32>
+    %pe_offs_wide = tt.broadcast %pe_offs_expanded : tensor<1x64xi32> -> tensor<8x64xi32>
+    %k_pe_40_expanded = tt.expand_dims %k_pe_40 {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
+    %k_pe_40_wide = tt.broadcast %k_pe_40_expanded : tensor<1x64xi1> -> tensor<8x64xi1>
+    %k_pe_expanded = tt.expand_dims %k_pe {axis = 0 : i32} : tensor<64xbf16> -> tensor<1x64xbf16>
+    %k_pe_wide = tt.broadcast %k_pe_expanded : tensor<1x64xbf16> -> tensor<8x64xbf16>
+    %p_idx = arith.addi %p_offsets_wide, %pe_offs_wide : tensor<8x64xi32>
+    %z_idx = arith.addi %z_offsets_wide, %pe_offs_wide : tensor<8x64xi32>
+    %k_pe_41 = tt.addptr %fused_ptr, %pe_base_39 : !tt.ptr<bf16>, i32 loc(#loc108)
+    %k_pe_42 = tt.splat %k_pe_41 : !tt.ptr<bf16> -> tensor<8x64x!tt.ptr<bf16>> loc(#loc109)
+    %k_pe_43 = tt.addptr %k_pe_42, %p_idx : tensor<8x64x!tt.ptr<bf16>>, tensor<8x64xi32> loc(#loc109)
+    %k_pe_44 = tt.load %k_pe_43, %k_pe_40_wide, %k_pe_wide : tensor<8x64x!tt.ptr<bf16>> loc(#loc67)
+    %9 = arith.muli %pid, %c64_i32 : i32 loc(#loc54)
+    %10 = tt.addptr %k_pe_ptr, %9 : !tt.ptr<bf16>, i32 loc(#loc55)
+    %11 = tt.splat %10 : !tt.ptr<bf16> -> tensor<8x64x!tt.ptr<bf16>> loc(#loc56)
+    %12 = tt.addptr %11, %z_idx : tensor<8x64x!tt.ptr<bf16>>, tensor<8x64xi32> loc(#loc56)
+    tt.store %12, %k_pe_44, %k_pe_40_wide : tensor<8x64x!tt.ptr<bf16>> loc(#loc57)
+    tt.return loc(#loc58)
+  } loc(#loc)
+} loc(#loc)
+#loc1 = loc("qk4096.py":81:8)
+#loc2 = loc("qk4096.py":78:23)
+#loc4 = loc("qk4096.py":24:24)
+#loc5 = loc("qk4096.py":26:17)
+#loc6 = loc("qk4096.py":31:26)
+#loc7 = loc("qk4096.py":34:22)
+#loc8 = loc("qk4096.py":33:20)
+#loc9 = loc("qk4096.py":33:27)
+#loc10 = loc("qk4096.py":33:8)
+#loc11 = loc("qk4096.py":36:9)
+#loc12 = loc("qk4096.py":38:23)
+#loc13 = loc("standard.py":302:36)
+#loc15 = loc("standard.py":272:15)
+#loc16 = loc("qk4096.py":38:36)
+#loc17 = loc("qk4096.py":39:30)
+#loc18 = loc("qk4096.py":39:22)
+#loc19 = loc("qk4096.py":41:31)
+#loc20 = loc("qk4096.py":41:17)
+#loc21 = loc("qk4096.py":42:12)
+#loc22 = loc("qk4096.py":42:21)
+#loc23 = loc("qk4096.py":45:35)
+#loc24 = loc("qk4096.py":45:21)
+#loc25 = loc("qk4096.py":46:13)
+#loc26 = loc("qk4096.py":48:32)
+#loc27 = loc("qk4096.py":48:26)
+#loc28 = loc("qk4096.py":48:46)
+#loc29 = loc("qk4096.py":48:54)
+#loc30 = loc("qk4096.py":53:20)
+#loc31 = loc("qk4096.py":57:20)
+#loc32 = loc("qk4096.py":57:29)
+#loc33 = loc("qk4096.py":57:8)
+#loc34 = loc("qk4096.py":60:9)
+#loc35 = loc("qk4096.py":62:23)
+#loc37 = loc("qk4096.py":62:36)
+#loc38 = loc("qk4096.py":63:30)
+#loc39 = loc("qk4096.py":63:22)
+#loc40 = loc("qk4096.py":65:31)
+#loc41 = loc("qk4096.py":65:17)
+#loc42 = loc("qk4096.py":66:12)
+#loc43 = loc("qk4096.py":66:21)
+#loc44 = loc("qk4096.py":69:35)
+#loc45 = loc("qk4096.py":69:21)
+#loc46 = loc("qk4096.py":70:13)
+#loc47 = loc("qk4096.py":72:26)
+#loc48 = loc("qk4096.py":72:47)
+#loc49 = loc("qk4096.py":72:55)
+#loc50 = loc("qk4096.py":77:27)
+#loc51 = loc("qk4096.py":82:23)
+#loc52 = loc("qk4096.py":81:20)
+#loc53 = loc("qk4096.py":81:30)
+#loc54 = loc("qk4096.py":86:25)
+#loc55 = loc("qk4096.py":86:19)
+#loc56 = loc("qk4096.py":86:39)
+#loc57 = loc("qk4096.py":87:8)
+#loc58 = loc("qk4096.py":85:4)
+#loc67 = loc("k_pe"(#loc1))
+#loc68 = loc("pe_base"(#loc2))
+#loc69 = loc("pid"(#loc4))
+#loc70 = loc("base"(#loc5))
+#loc71 = loc("q_offs"(#loc6))
+#loc72 = loc("q"(#loc7))
+#loc73 = loc("q"(#loc8))
+#loc74 = loc("q"(#loc9))
+#loc75 = loc("q"(#loc10))
+#loc76 = loc("q"(#loc11))
+#loc77 = loc("q_var"(#loc12))
+#loc79 = loc("q_var"(#loc16))
+#loc80 = loc("q_rstd"(#loc17))
+#loc81 = loc("q_rstd"(#loc18))
+#loc82 = loc("qw"(#loc19))
+#loc83 = loc("qw"(#loc20))
+#loc84 = loc("q"(#loc21))
+#loc85 = loc("q"(#loc22))
+#loc86 = loc("qb"(#loc23))
+#loc87 = loc("qb"(#loc24))
+#loc88 = loc("q"(#loc25))
+#loc89 = loc("k_base"(#loc30))
+#loc90 = loc("k"(#loc31))
+#loc91 = loc("k"(#loc32))
+#loc92 = loc("k"(#loc33))
+#loc93 = loc("k"(#loc34))
+#loc94 = loc("k_var"(#loc35))
+#loc96 = loc("k_var"(#loc37))
+#loc97 = loc("k_rstd"(#loc38))
+#loc98 = loc("k_rstd"(#loc39))
+#loc99 = loc("kw"(#loc40))
+#loc100 = loc("kw"(#loc41))
+#loc101 = loc("k"(#loc42))
+#loc102 = loc("k"(#loc43))
+#loc103 = loc("kb"(#loc44))
+#loc104 = loc("kb"(#loc45))
+#loc105 = loc("k"(#loc46))
+#loc106 = loc("pe_offs"(#loc50))
+#loc107 = loc("k_pe"(#loc51))
+#loc108 = loc("k_pe"(#loc52))
+#loc109 = loc("k_pe"(#loc53))
+#loc110 = loc(callsite(#loc13 at #loc78))
+#loc112 = loc(callsite(#loc13 at #loc95))
+#loc114 = loc(callsite(#loc15 at #loc110))
+#loc115 = loc(callsite(#loc15 at #loc112))

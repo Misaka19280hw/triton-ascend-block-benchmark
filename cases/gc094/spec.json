@@ -1,0 +1,99 @@
+{
+  "order": [
+    "s",
+    "A_log",
+    "dt_bias",
+    "o",
+    "scale",
+    "cu_seqlens",
+    "chunk_indices",
+    "lower_bound",
+    "T",
+    "H",
+    "S",
+    "BT",
+    "BS",
+    "REVERSE",
+    "HAS_BIAS",
+    "HAS_SCALE",
+    "IS_VARLEN",
+    "USE_LOWER_BOUND"
+  ],
+  "args": {
+    "s": {
+      "dtype": "torch.float16",
+      "shape": [
+        2,
+        256,
+        8,
+        512
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1048576,
+        4096,
+        512,
+        1
+      ]
+    },
+    "A_log": {
+      "dtype": "torch.float16",
+      "shape": [
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "dt_bias": {
+      "dtype": "torch.float16",
+      "shape": [
+        4096
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "o": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        256,
+        8,
+        512
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1048576,
+        4096,
+        512,
+        1
+      ]
+    },
+    "scale": null,
+    "cu_seqlens": null,
+    "chunk_indices": null,
+    "lower_bound": null,
+    "T": 256,
+    "H": 8,
+    "S": 512,
+    "BT": 8,
+    "BS": 32,
+    "REVERSE": false,
+    "HAS_BIAS": true,
+    "HAS_SCALE": false,
+    "IS_VARLEN": false,
+    "USE_LOWER_BOUND": false
+  },
+  "options": {
+    "num_warps": 8,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "o"
+  ],
+  "seed": 14316
+}

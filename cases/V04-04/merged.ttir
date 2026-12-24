@@ -1,0 +1,98 @@
+#loc = loc("V04-01.py":24:0)
+#loc1 = loc(unknown)
+#loc15 = loc("V04-01.py":61:22)
+#loc23 = loc("input_ptr"(#loc))
+#loc24 = loc("output_ptr"(#loc))
+#loc25 = loc("input_stride0"(#loc))
+#loc26 = loc("M"(#loc))
+#loc27 = loc("N"(#loc))
+#loc37 = loc("acc"(#loc15))
+#loc41 = loc(callsite(#loc1 at #loc37))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @mean_kernel(%input_ptr: !tt.ptr<bf16> loc("input_ptr"(#loc)), %output_ptr: !tt.ptr<bf16> loc("output_ptr"(#loc)), %input_stride0: i32 loc("input_stride0"(#loc)), %M: i32 loc("M"(#loc)), %N: i32 loc("N"(#loc))) attributes {noinline = false} {
+    %cst = arith.constant dense<0.000000e+00> : tensor<16x1024xbf16> loc(#loc1)
+    %c1024_i32 = arith.constant 1024 : i32 loc(#loc1)
+    %c0_i32 = arith.constant 0 : i32 loc(#loc1)
+    %cst_0 = arith.constant dense<0.000000e+00> : tensor<16xf32> loc(#loc1)
+    %q = tt.get_program_id x : i32 loc(#loc28)
+    %width = arith.constant 16 : i32
+    %pid = arith.muli %q, %width : i32
+    %n_offsets = tt.make_range {end = 1024 : i32, start = 0 : i32} : tensor<1024xi32> loc(#loc29)
+    %mask = tt.splat %N : i32 -> tensor<1024xi32> loc(#loc30)
+    %rows = tt.make_range {end = 16 : i32, start = 0 : i32} : tensor<16xi32>
+    %base = tt.splat %pid : i32 -> tensor<16xi32>
+    %pids = arith.addi %base, %rows : tensor<16xi32>
+    %limits = tt.splat %M : i32 -> tensor<16xi32>
+    %valid = arith.cmpi slt, %pids, %limits : tensor<16xi32>
+    %valid_col = tt.expand_dims %valid {axis = 1 : i32} : tensor<16xi1> -> tensor<16x1xi1>
+    %valid_tile = tt.broadcast %valid_col : tensor<16x1xi1> -> tensor<16x1024xi1>
+    %strides = tt.splat %input_stride0 : i32 -> tensor<16xi32>
+    %input_idx = arith.muli %pids, %strides : tensor<16xi32> loc(#loc31)
+    %row_offsets = tt.expand_dims %input_idx {axis = 1 : i32} : tensor<16xi32> -> tensor<16x1xi32>
+    %input_idx_1 = tt.broadcast %row_offsets : tensor<16x1xi32> -> tensor<16x1024xi32> loc(#loc32)
+    %vals = tt.splat %input_ptr : !tt.ptr<bf16> -> tensor<16x1024x!tt.ptr<bf16>> loc(#loc33)
+    %acc = scf.for %n_start = %c0_i32 to %N step %c1024_i32 iter_args(%acc_3 = %cst_0) -> (tensor<16xf32>)  : i32 {
+      %n_offsets_4 = tt.splat %n_start : i32 -> tensor<1024xi32> loc(#loc35)
+      %n_offsets_5 = arith.addi %n_offsets_4, %n_offsets : tensor<1024xi32> loc(#loc35)
+      %mask_6 = arith.cmpi slt, %n_offsets_5, %mask : tensor<1024xi32> loc(#loc30)
+      %col_offsets = tt.expand_dims %n_offsets_5 {axis = 0 : i32} : tensor<1024xi32> -> tensor<1x1024xi32>
+      %cols = tt.broadcast %col_offsets : tensor<1x1024xi32> -> tensor<16x1024xi32>
+      %col_mask = tt.expand_dims %mask_6 {axis = 0 : i32} : tensor<1024xi1> -> tensor<1x1024xi1>
+      %tile_mask = tt.broadcast %col_mask : tensor<1x1024xi1> -> tensor<16x1024xi1>
+      %safe = arith.andi %tile_mask, %valid_tile : tensor<16x1024xi1>
+      %input_idx_7 = arith.addi %input_idx_1, %cols : tensor<16x1024xi32> loc(#loc32)
+      %vals_8 = tt.addptr %vals, %input_idx_7 : tensor<16x1024x!tt.ptr<bf16>>, tensor<16x1024xi32> loc(#loc33)
+      %vals_9 = tt.load %vals_8, %safe, %cst : tensor<16x1024x!tt.ptr<bf16>> loc(#loc36)
+      %acc_10 = tt.reshape %vals_9 allow_reorder : tensor<16x1024xbf16> -> tensor<16x1024xbf16> loc(#loc40)
+      %acc_11 = "tt.reduce"(%acc_10) <{axis = 1 : i32}> ({
+      ^bb0(%acc_14: bf16 loc(callsite(#loc1 at #loc37)), %acc_15: bf16 loc(callsite(#loc1 at #loc37))):
+        %acc_16 = arith.addf %acc_14, %acc_15 : bf16 loc(#loc42)
+        tt.reduce.return %acc_16 : bf16 loc(#loc40)
+      }) : (tensor<16x1024xbf16>) -> tensor<16xbf16> loc(#loc40)
+      %acc_12 = arith.extf %acc_11 : tensor<16xbf16> to tensor<16xf32> loc(#loc38)
+      %acc_13 = arith.addf %acc_3, %acc_12 : tensor<16xf32> loc(#loc38)
+      scf.yield %acc_13 : tensor<16xf32> loc(#loc18)
+    } loc(#loc34)
+    %mean_val = arith.sitofp %N : i32 to f32 loc(#loc39)
+    %divisor = tt.splat %mean_val : f32 -> tensor<16xf32>
+    %mean_val_2 = arith.divf %acc, %divisor : tensor<16xf32> loc(#loc39)
+    %out = tt.splat %output_ptr : !tt.ptr<bf16> -> tensor<16x!tt.ptr<bf16>>
+    %pout = tt.addptr %out, %pids : tensor<16x!tt.ptr<bf16>>, tensor<16xi32> loc(#loc20)
+    %trunc = arith.truncf %mean_val_2 : tensor<16xf32> to tensor<16xbf16> loc(#loc21)
+    tt.store %pout, %trunc, %valid : tensor<16x!tt.ptr<bf16>> loc(#loc21)
+    tt.return loc(#loc22)
+  } loc(#loc)
+} loc(#loc)
+#loc2 = loc("V04-01.py":42:24)
+#loc3 = loc("V04-01.py":49:16)
+#loc4 = loc("V04-01.py":49:21)
+#loc5 = loc("V04-01.py":50:8)
+#loc6 = loc("V04-01.py":54:43)
+#loc7 = loc("V04-01.py":55:27)
+#loc8 = loc("V04-01.py":58:28)
+#loc9 = loc("V04-01.py":58:44)
+#loc10 = loc("V04-01.py":60:35)
+#loc11 = loc("V04-01.py":53:31)
+#loc12 = loc("V04-01.py":54:30)
+#loc13 = loc("V04-01.py":60:23)
+#loc14 = loc("standard.py":302:36)
+#loc16 = loc("standard.py":272:15)
+#loc17 = loc("V04-01.py":61:15)
+#loc18 = loc("V04-01.py":61:8)
+#loc19 = loc("V04-01.py":64:21)
+#loc20 = loc("V04-01.py":66:26)
+#loc21 = loc("V04-01.py":66:38)
+#loc22 = loc("V04-01.py":66:4)
+#loc28 = loc("pid"(#loc2))
+#loc29 = loc("n_offsets"(#loc6))
+#loc30 = loc("mask"(#loc7))
+#loc31 = loc("input_idx"(#loc8))
+#loc32 = loc("input_idx"(#loc9))
+#loc33 = loc("vals"(#loc10))
+#loc34 = loc("acc"(#loc11))
+#loc35 = loc("n_offsets"(#loc12))
+#loc36 = loc("vals"(#loc13))
+#loc38 = loc("acc"(#loc17))
+#loc39 = loc("mean_val"(#loc19))
+#loc40 = loc(callsite(#loc14 at #loc37))
+#loc42 = loc(callsite(#loc16 at #loc40))

@@ -1,0 +1,217 @@
+{
+  "order": [
+    "x_ptr",
+    "w_ptr",
+    "bias_ptr",
+    "conv_state_ptr",
+    "cache_seqlens_ptr",
+    "conv_state_indices_ptr",
+    "num_accepted_tokens_ptr",
+    "intermediate_conv_window_ptr",
+    "o_ptr",
+    "batch",
+    "dim",
+    "seqlen",
+    "state_len",
+    "num_cache_lines",
+    "stride_x_seq",
+    "stride_x_dim",
+    "stride_x_token",
+    "stride_w_dim",
+    "stride_w_width",
+    "stride_conv_state_seq",
+    "stride_conv_state_dim",
+    "stride_conv_state_tok",
+    "stride_state_indices",
+    "stride_inter_seq",
+    "stride_inter_step",
+    "stride_inter_dim",
+    "stride_inter_win",
+    "stride_o_seq",
+    "stride_o_dim",
+    "stride_o_token",
+    "pad_slot_id",
+    "HAS_BIAS",
+    "KERNEL_WIDTH",
+    "SILU_ACTIVATION",
+    "IS_CONTINUOUS_BATCHING",
+    "IS_SPEC_DECODING",
+    "NP2_STATELEN",
+    "USE_PAD_SLOT",
+    "BLOCK_N",
+    "SAVE_INTERMEDIATE"
+  ],
+  "args": {
+    "x_ptr": {
+      "shape": [
+        16,
+        1024,
+        4
+      ],
+      "stride": [
+        4096,
+        4,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "w_ptr": {
+      "shape": [
+        1024,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "bias_ptr": {
+      "shape": [
+        1024
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "conv_state_ptr": {
+      "shape": [
+        32,
+        1024,
+        6
+      ],
+      "stride": [
+        6144,
+        1,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "cache_seqlens_ptr": null,
+    "conv_state_indices_ptr": {
+      "shape": [
+        16
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "storage_offset": 0
+    },
+    "num_accepted_tokens_ptr": {
+      "shape": [
+        16
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "storage_offset": 0
+    },
+    "intermediate_conv_window_ptr": {
+      "shape": [
+        16,
+        1024,
+        4
+      ],
+      "stride": [
+        4096,
+        4,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "o_ptr": {
+      "shape": [
+        16,
+        1024,
+        4
+      ],
+      "stride": [
+        4096,
+        4,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "batch": 16,
+    "dim": 1024,
+    "seqlen": 4,
+    "state_len": 6,
+    "num_cache_lines": 32,
+    "stride_x_seq": 4096,
+    "stride_x_dim": 4,
+    "stride_x_token": 1,
+    "stride_w_dim": 4,
+    "stride_w_width": 1,
+    "stride_conv_state_seq": 6144,
+    "stride_conv_state_dim": 1,
+    "stride_conv_state_tok": 1024,
+    "stride_state_indices": 1,
+    "stride_inter_seq": 0,
+    "stride_inter_step": 0,
+    "stride_inter_dim": 0,
+    "stride_inter_win": 0,
+    "stride_o_seq": 4096,
+    "stride_o_dim": 4,
+    "stride_o_token": 1,
+    "pad_slot_id": -1,
+    "HAS_BIAS": true,
+    "KERNEL_WIDTH": 4,
+    "SILU_ACTIVATION": true,
+    "IS_CONTINUOUS_BATCHING": true,
+    "IS_SPEC_DECODING": true,
+    "NP2_STATELEN": 8,
+    "USE_PAD_SLOT": true,
+    "BLOCK_N": 128,
+    "SAVE_INTERMEDIATE": false
+  },
+  "options": {},
+  "index_values": {
+    "conv_state_indices_ptr": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "num_accepted_tokens_ptr": 4
+  },
+  "aliases": [
+    [
+      "x_ptr",
+      "intermediate_conv_window_ptr"
+    ],
+    [
+      "x_ptr",
+      "o_ptr"
+    ]
+  ],
+  "writes": [
+    "conv_state_ptr",
+    "x_ptr"
+  ],
+  "restore": [
+    "conv_state_ptr",
+    "x_ptr"
+  ],
+  "seed": 14316
+}

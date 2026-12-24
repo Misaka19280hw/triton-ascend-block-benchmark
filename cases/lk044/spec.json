@@ -1,0 +1,117 @@
+{
+  "order": [
+    "Y_ptr",
+    "Y_row_stride",
+    "Y_col_stride",
+    "X_ptr",
+    "X_row_stride",
+    "X_col_stride",
+    "Mean_ptr",
+    "Mean_row_stride",
+    "Mean_col_stride",
+    "RSTD_ptr",
+    "RSTD_row_stride",
+    "RSTD_col_stride",
+    "W_ptr",
+    "B_ptr",
+    "hidden_size",
+    "channels_per_group",
+    "eps",
+    "num_groups",
+    "BLOCK_SIZE"
+  ],
+  "args": {
+    "Y_ptr": {
+      "shape": [
+        896,
+        4,
+        128
+      ],
+      "stride": [
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "Y_row_stride": 512,
+    "Y_col_stride": 128,
+    "X_ptr": {
+      "shape": [
+        896,
+        4,
+        128
+      ],
+      "stride": [
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "X_row_stride": 512,
+    "X_col_stride": 128,
+    "Mean_ptr": {
+      "shape": [
+        896,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "Mean_row_stride": 4,
+    "Mean_col_stride": 1,
+    "RSTD_ptr": {
+      "shape": [
+        896,
+        4
+      ],
+      "stride": [
+        4,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "RSTD_row_stride": 4,
+    "RSTD_col_stride": 1,
+    "W_ptr": {
+      "shape": [
+        16
+      ],
+      "stride": [
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "B_ptr": {
+      "shape": [
+        16
+      ],
+      "stride": [
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "hidden_size": 128,
+    "channels_per_group": 4,
+    "eps": 1e-05,
+    "num_groups": 4,
+    "BLOCK_SIZE": 128
+  },
+  "options": {},
+  "writes": [
+    "Mean_ptr",
+    "RSTD_ptr",
+    "Y_ptr"
+  ],
+  "seed": 14316
+}

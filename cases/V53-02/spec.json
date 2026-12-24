@@ -1,0 +1,59 @@
+{
+  "order": [
+    "output_ptr",
+    "logits_ptr",
+    "logits_stride",
+    "topk_ids_ptr",
+    "topk",
+    "vocab_size",
+    "BLOCK_SIZE",
+    "PADDED_TOPK"
+  ],
+  "args": {
+    "output_ptr": {
+      "shape": [
+        96,
+        1
+      ],
+      "dtype": "torch.float32",
+      "stride": [
+        1,
+        1
+      ]
+    },
+    "logits_ptr": {
+      "shape": [
+        96,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "stride": [
+        1024,
+        1
+      ]
+    },
+    "logits_stride": 1024,
+    "topk_ids_ptr": {
+      "shape": [
+        96,
+        1
+      ],
+      "dtype": "torch.int64",
+      "stride": [
+        1,
+        1
+      ]
+    },
+    "topk": 1,
+    "vocab_size": 1024,
+    "BLOCK_SIZE": 12944,
+    "PADDED_TOPK": 2
+  },
+  "options": {
+    "multibuffer": false
+  },
+  "writes": [
+    "output_ptr"
+  ],
+  "seed": 170905
+}

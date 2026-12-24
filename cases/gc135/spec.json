@@ -1,0 +1,65 @@
+{
+  "order": [
+    "do",
+    "dx",
+    "cu_seqlens",
+    "chunk_indices",
+    "T",
+    "H",
+    "D",
+    "BT",
+    "BD",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "do": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        28,
+        4,
+        1024
+      ],
+      "storage_offset": 0,
+      "stride": [
+        114688,
+        4096,
+        1024,
+        1
+      ]
+    },
+    "dx": {
+      "dtype": "torch.float32",
+      "shape": [
+        2,
+        224,
+        4,
+        1024
+      ],
+      "storage_offset": 0,
+      "stride": [
+        917504,
+        4096,
+        1024,
+        1
+      ]
+    },
+    "cu_seqlens": null,
+    "chunk_indices": null,
+    "T": 224,
+    "H": 4,
+    "D": 1024,
+    "BT": 8,
+    "BD": 128,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 1,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dx"
+  ],
+  "seed": 14316
+}

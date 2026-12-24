@@ -1,0 +1,67 @@
+{
+  "order": [
+    "LOGITS",
+    "INPUT_IDS",
+    "LOG_P",
+    "MASK",
+    "TEMPERATURE",
+    "stride_input_ids_b",
+    "L",
+    "N",
+    "BLOCK_N"
+  ],
+  "args": {
+    "LOGITS": {
+      "shape": [
+        8,
+        225,
+        256
+      ],
+      "stride": [
+        57600,
+        256,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "INPUT_IDS": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.int64"
+    },
+    "LOG_P": {
+      "shape": [
+        8,
+        224
+      ],
+      "stride": [
+        224,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "MASK": null,
+    "TEMPERATURE": 0.9,
+    "stride_input_ids_b": 224,
+    "L": 224,
+    "N": 256,
+    "BLOCK_N": 2048
+  },
+  "options": {
+    "num_stages": 4,
+    "num_warps": 1
+  },
+  "writes": [
+    "LOG_P"
+  ],
+  "seed": 14316
+}

@@ -1,0 +1,49 @@
+{
+  "order": [
+    "target_ptr",
+    "target_stride",
+    "new_grads_ptr",
+    "new_grads_stride",
+    "n_cols",
+    "BLOCK_SIZE",
+    "log_target"
+  ],
+  "args": {
+    "target_ptr": {
+      "shape": [
+        3584,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "target_stride": 128,
+    "new_grads_ptr": {
+      "shape": [
+        3584,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "new_grads_stride": 128,
+    "n_cols": 128,
+    "BLOCK_SIZE": 128,
+    "log_target": false
+  },
+  "options": {
+    "num_warps": 4
+  },
+  "writes": [
+    "new_grads_ptr"
+  ],
+  "seed": 14316
+}

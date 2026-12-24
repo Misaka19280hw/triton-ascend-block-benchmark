@@ -1,0 +1,45 @@
+{
+  "order": [
+    "x",
+    "p",
+    "D",
+    "B"
+  ],
+  "args": {
+    "x": {
+      "dtype": "torch.float32",
+      "shape": [
+        1024,
+        256
+      ],
+      "storage_offset": 0,
+      "stride": [
+        256,
+        1
+      ]
+    },
+    "p": {
+      "dtype": "torch.float32",
+      "shape": [
+        1024,
+        256
+      ],
+      "storage_offset": 0,
+      "stride": [
+        256,
+        1
+      ]
+    },
+    "D": 256,
+    "B": 256
+  },
+  "options": {
+    "num_warps": 32,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "p"
+  ],
+  "seed": 14320
+}

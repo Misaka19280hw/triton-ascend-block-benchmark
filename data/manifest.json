@@ -1,0 +1,3552 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "device": "Ascend950PR_9579",
+  "compiler_commit": "3b73949b04accb26ade4f38a744f6cd706e2d095",
+  "measurement_library_sha256": "8565d951fde49d8326f83acc2cadb2c9cc6ed59a348682766c6b3a840b767f9e",
+  "rule_mask": 262647,
+  "source_revisions": {
+    "LigerKernel": "4f3092a0d783e9536a546b5271749484443fc0b5",
+    "flash-linear-attention": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
+    "sgl-kernel-npu": "9b71a11897bc29322a1effd87c5d97eeac1eaa38",
+    "vllm-ascend": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b"
+  },
+  "cases": [
+    {
+      "case": "L09-05",
+      "id": 9,
+      "repo": "LigerKernel",
+      "kernel": "_layer_norm_forward_kernel_npu",
+      "kind": "VV",
+      "grid": [
+        16,
+        1,
+        1
+      ],
+      "merged_grid": [
+        4,
+        1,
+        1
+      ],
+      "review": "相邻四个 PID 的行槽交错排列。保留每 PID 的 4 个槽位与局部、全局比较，组内各 PID 使用 X 和 Y 原有的动态行距。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "5c885c89d4360ca33dba284ac378f7dcec61bf1cdc209c96606c3bb85014ea25",
+        "original_sha256": "0b5de8d8ea1c4ddf1980159a1e96544b0fa2f63664298b16b78a9a23d490a425",
+        "binary_sha256": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56"
+      },
+      "merged": {
+        "sha256": "0f3e44d8b95cacc6c2df328d1fec349d7611268e7479b72b9052532371fdb226",
+        "original_sha256": "b9efa2a57535c2debf5ae81ed3085238c3d3d210c86b36b6f9bd3e3b469d7c1b",
+        "binary_sha256": "4effbdae8cb9076ba42168ff36ca980d1777e03cfe1c259c2a9cdaf8378b6217"
+      },
+      "recompiled_binary_sha256": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "spec_sha256": "d928e9cc3123f662c3b0c3c7f8771e6f2b6d52d425be3fe874da5c622f67fb8f",
+      "timings_sha256": "1cc0b8597b2e4861c9320ecc05726e530d0a543508049f041a0352c56693ce60",
+      "speedup": 1.6659056587155798,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk012",
+      "id": 12,
+      "repo": "LigerKernel",
+      "kernel": "_poly_norm_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        896,
+        1,
+        1
+      ],
+      "review": "按行并行保留三个幂次和三路归约，三个权重与偏置均不依赖行，保留三次 RSTD 和一次 Y 写回。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "c4d097fb52a081d06d0f3e8a99b6cf1b72652db9ee6908d92f69c3cbe2cfa7c5",
+        "original_sha256": "739fdd83ef2d2ebd6dc518bd596d289780a68eb0b32b009dd5b82c4cd0a56626",
+        "binary_sha256": "e4dc29d94ebcbacb959dadf878d0965ab9cabc555ec1151847ce1daeb0f8a592"
+      },
+      "merged": {
+        "sha256": "f01b90ceada25789eba2deea847bbb9d0464527451fc09adae3a33fc961a4be2",
+        "original_sha256": "00803197a300439f12b6482cb7bbca81552719b4539586a0b0da268787e846c3",
+        "binary_sha256": "5b69e3e29c31c5ef5912945ec8efcbf4acb8b36d77f15d753a41e6930f4c498f"
+      },
+      "recompiled_binary_sha256": "e4dc29d94ebcbacb959dadf878d0965ab9cabc555ec1151847ce1daeb0f8a592",
+      "spec_sha256": "c6aa47345a5abab7e8e80d43c9b5b89e1797c956c3859dbdbf6a9d7ad8370037",
+      "timings_sha256": "c8a34911dcfd5f30c109d328e91b5e7554dc988d657372bca4be6d735a2d16bf",
+      "speedup": 1.8274377650009381,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk016",
+      "id": 16,
+      "repo": "LigerKernel",
+      "kernel": "_rms_norm_forward_kernel_tiled",
+      "kind": "VV",
+      "grid": [
+        112,
+        1,
+        1
+      ],
+      "merged_grid": [
+        56,
+        1,
+        1
+      ],
+      "review": "相邻两行共用步进循环，原步长 112。512 行时同组两个 PID 的迭代次数相同，组间可以不同。权重不依赖行，两次 X 读取和原缓存属性均保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "f01e0e286b683ee7e3107caeb03eddf4eed1fdcb8741e1205d40dde542f0e000",
+        "original_sha256": "6cf2c1aa7f570023205832ea352cb8559b7816bf89f06a5d80264022fd765937",
+        "binary_sha256": "fc43386d5143ae19e68160611af93274e924deef3212cf424c871da39154a945"
+      },
+      "merged": {
+        "sha256": "d2bbb9269babde972930fac14329404cb1194632ca14957a60899d130263cc0e",
+        "original_sha256": "5067973408fd4da39f5bab0837f12aeb8c9b047cea1fa9cd3691784230a10e72",
+        "binary_sha256": "dcff94c94f143ab2ea9cac88dd9b3d7be7b2e836a1b154aba0383063e6460771"
+      },
+      "recompiled_binary_sha256": "fc43386d5143ae19e68160611af93274e924deef3212cf424c871da39154a945",
+      "spec_sha256": "3fcd311684fc72c39e1233ba2605d42e19f1395cff106046dff5a27c3a5b9b22",
+      "timings_sha256": "ed5ed17994e9e3a1f41629d67c20f71c072d2f55e5b507fa12e9ea4bf110bd75",
+      "speedup": 1.697532334342693,
+      "passed_pairs": 10
+    },
+    {
+      "case": "DyT_1024_beta1",
+      "id": 28,
+      "repo": "LigerKernel",
+      "kernel": "_dyt_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        1,
+        4096,
+        1
+      ],
+      "merged_grid": [
+        1,
+        1024,
+        1
+      ],
+      "review": "Y 轴四行展开，原行长 1024。Alpha、Gamma、Beta 无行索引，原列掩码广播。保留原外部逐元素函数。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "912e503ef07f535b32687c4f9c9b4cc5008b88d415947bd782bd83f294ecbc52",
+        "original_sha256": "53260a1022292f5d2eddb8742c16bb32feaa3a45c992d2b42eff905b9ef4910a",
+        "binary_sha256": "6bf1e854d8cf9b93de6ecd757335635d6cabf03132438142a9a1777944657b35"
+      },
+      "merged": {
+        "sha256": "a6246daa3ee3f1ef910d21ed618a4a5dd660c10f24a809d61147840d1d63ecc9",
+        "original_sha256": "a6246daa3ee3f1ef910d21ed618a4a5dd660c10f24a809d61147840d1d63ecc9",
+        "binary_sha256": "8c194ef642e628247e5252ead3418426e6dc1229016545a4007a7d3259cdd7d6"
+      },
+      "recompiled_binary_sha256": "6bf1e854d8cf9b93de6ecd757335635d6cabf03132438142a9a1777944657b35",
+      "spec_sha256": "1905db46cf44461d20f14d1d10fef7af2a4d7fd2a629bc4c0c8581d5eeb3840d",
+      "timings_sha256": "f4ef5e35dddb51a95029ffbd842a3d88805a175d93b5ec899aad3221e653ecce",
+      "speedup": 3.4685815703755,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk033",
+      "id": 33,
+      "repo": "LigerKernel",
+      "kernel": "_fused_add_rms_norm_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "残差加法、平方和、倒均方根和三次写回均保留，权重按列读取后广播。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "5ed772e1652c34f82c67564bccae84bf3f5e48e26a85bd300632a25afecd07f7",
+        "original_sha256": "4e0fc7526a439527a5e20c491cac1ff37390438c9d8edcc814cc9ea7c004123e",
+        "binary_sha256": "80dec0f87d2e8020dfe299de1695a6fc1af58a101b8d9b64a7519caa345dde9c"
+      },
+      "merged": {
+        "sha256": "321fa591538559dd0bb204bcf568d2c10b4c1e95f3d33bd29a0d06daac01b877",
+        "original_sha256": "9380092da4a4f07ffb5cdacc092678246dcd5d9d36eae4bd16849d72a6f12cf2",
+        "binary_sha256": "d03f260b9a44eb928cd36e04338ea177685701a5be20a955e4cfeedcd70b3ce3"
+      },
+      "recompiled_binary_sha256": "80dec0f87d2e8020dfe299de1695a6fc1af58a101b8d9b64a7519caa345dde9c",
+      "spec_sha256": "21d841b62524affa8e27d2f0b451fd4a8276e646855e57c3433f682ac73a36d3",
+      "timings_sha256": "715a3b78eabd86f0051c966a8ae07039ae38b4a0708f25063d64c23f860bd2b3",
+      "speedup": 2.3233902416845367,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk035",
+      "id": 35,
+      "repo": "LigerKernel",
+      "kernel": "_neighborhood_mask_kernel",
+      "kind": "VV",
+      "grid": [
+        128,
+        1,
+        1
+      ],
+      "merged_grid": [
+        8,
+        1,
+        1
+      ],
+      "review": "邻域上下界按 16 个逻辑行分别比较，列掩码独立于行，保留原选择与输出。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "db252d49f82318d66a2c692f227bd73cfc8a0c1c6ed0bdd24d27002f20c63dec",
+        "original_sha256": "5c4a07d76e1464afb21465705ef16620ef32986dae3b9a0f61c8966d4e7048c0",
+        "binary_sha256": "d951deacb572fd84082253f54f0ddd814348af5af0ff96dacb751993b5607cfe"
+      },
+      "merged": {
+        "sha256": "ef195e6b07e5ff1738efec7deb8df03212eb96888b56b3afa850da8504f443bb",
+        "original_sha256": "48ac171086156a4be9ce9ae104e42f8ddc2c6ff254764703db93c84f852dcda0",
+        "binary_sha256": "a62aa445a1c67a6fcaa2a7be1f8e7b89c567e8e699328ec95fc236bbd4b15188"
+      },
+      "recompiled_binary_sha256": "d951deacb572fd84082253f54f0ddd814348af5af0ff96dacb751993b5607cfe",
+      "spec_sha256": "0d06c237c4daef5ff93646fe2be35849fb3ca0259de0fb707d642860028b80c4",
+      "timings_sha256": "90af0f5815c408bb0d021e0a5050477c4f5bd6fdcdbd627399a941ee0ab324c8",
+      "speedup": 1.732896762901699,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk042",
+      "id": 42,
+      "repo": "LigerKernel",
+      "kernel": "_geglu_tanh_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "沿 16 行增加维度，两路输入与原逐元素 tanh 前向运算保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "11ba0b19f5a295d3fbe4f1059de9df84c12e691f89cd6ff79122b7999c50c430",
+        "original_sha256": "e61c5bd4772f75030decbf0e675664ebc5e5e681bfbe2c4cd3ac6855e35395f3",
+        "binary_sha256": "a5594c4411860b7330ec124caf388dfdbb252ca62dff53892a1b6fa7923f0507"
+      },
+      "merged": {
+        "sha256": "ab3b2fdfe8b4cec2c9392187fdd0f100d29ab9b5fc45b167cb2e8ac1fe92d0b2",
+        "original_sha256": "f3dd9b1d995ae526f2cc0be8cf3f9fb62e8e6a807dcb6e9723fcbc779d5dad92",
+        "binary_sha256": "4f5f31251247589a9db9aad328a84a90b844d447187eb84e179b4850447d1b57"
+      },
+      "recompiled_binary_sha256": "a5594c4411860b7330ec124caf388dfdbb252ca62dff53892a1b6fa7923f0507",
+      "spec_sha256": "c1db00f997f63636f360e39afea45de1ddc248eb37135c0cc3c39294f4f03591",
+      "timings_sha256": "6bf793844684722fbabdf12c55181bf98c23f1b6b79822d70b730ceda05fb6db",
+      "speedup": 2.816061198459079,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk043",
+      "id": 43,
+      "repo": "LigerKernel",
+      "kernel": "_geglu_tanh_backward_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "每组 16 行携带原反向输入和两路输出，tanh 与导数运算未代换。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "e3172a3887941f48afacca2b37e5f9864ffa6acbfa6956c3eccf29f0833192cc",
+        "original_sha256": "f7b91096ec0e2cb0530b9877905921f61ea415d717b5ad04a4c11ae7ed333940",
+        "binary_sha256": "2b0ca6db3fba478a353bc4fc361c3e1392f6f2598a03fc0fd8427402cebf0ba3"
+      },
+      "merged": {
+        "sha256": "827d7069887c9cef70da391735ef5cf706916b3f6b001e7430824585352ba76f",
+        "original_sha256": "137b8f0921ba0f1fa1f56fe79302fcee04f42023730b9722e76bccc2c279e79d",
+        "binary_sha256": "3d30c5d76c537b88e4787c4d9bb4daa5e2106b47e7210452951d48a13f3ca8aa"
+      },
+      "recompiled_binary_sha256": "2b0ca6db3fba478a353bc4fc361c3e1392f6f2598a03fc0fd8427402cebf0ba3",
+      "spec_sha256": "e6f6c86cc964544544cdafcef09bc489fb3dae7d8ba3ec652bdbb7f8b127a51d",
+      "timings_sha256": "3d06e3361ae28fd5f973c34b47f2d48edfcb19db58781c7dd0ea432be2cdebe9",
+      "speedup": 5.164006766326539,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk044",
+      "id": 44,
+      "repo": "LigerKernel",
+      "kernel": "_group_norm_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        896,
+        1,
+        1
+      ],
+      "merged_grid": [
+        56,
+        1,
+        1
+      ],
+      "review": "只并行化 batch，组循环、通道循环、两项统计和三次写回均保留，W 与 B 无 batch 索引。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "7feb39c8271b2e9c2ad1b7426b5e009c848ea31bea0b458694203403300c7437",
+        "original_sha256": "0e48fbb0b39fb57e4d2b04c90dbc31a2bda45fc67aeac7b8a550aeccdb6df86f",
+        "binary_sha256": "dcd970694c5965b34789aeb23f22e59c2b2eda7d68b4318f17ca852a949505e3"
+      },
+      "merged": {
+        "sha256": "4341286359e9afe44a72028a281d4b34bee3e80dd65a4db6723ea18904605f84",
+        "original_sha256": "172ca6fbd41fbdf1134bc8c04da3f437f5d6331a66fde15368234198085b191d",
+        "binary_sha256": "ec39dd53e111a6a29fa95c794bb779e6fb45c0c9198ee605e1c03a3fb6a2b3be"
+      },
+      "recompiled_binary_sha256": "dcd970694c5965b34789aeb23f22e59c2b2eda7d68b4318f17ca852a949505e3",
+      "spec_sha256": "775393a30361cca6f744c46e1baa3f9c753748304cc91fbf833295073155ab87",
+      "timings_sha256": "19939ed95ff745e085b2aa80e9802a0f7ba88a714a9f45319683d67171b68ff7",
+      "speedup": 7.068371703220951,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk046",
+      "id": 46,
+      "repo": "LigerKernel",
+      "kernel": "_selective_log_softmax_kernel",
+      "kind": "VV",
+      "grid": [
+        8,
+        224,
+        1
+      ],
+      "merged_grid": [
+        8,
+        28,
+        1
+      ],
+      "review": "X 轴 batch 未变，Y 轴相邻 8 个位置独立归约，保留 token 索引读取与指数对数计算。",
+      "mode_change": "simd → mix_simd_simt",
+      "f1": {
+        "sha256": "3f86717ac2051c84c62c5891d5a9ddfd0282311b43ddfe23cc0676cf0cf8a1a8",
+        "original_sha256": "5fde8ae2b2007f2b768b3f96aac5051504233c184ab4352f5f42db4813e196a1",
+        "binary_sha256": "62c98ea8a8a75623156d690427aeae2e3bb9a4f52efbec6ba2c50297ca580a2a"
+      },
+      "merged": {
+        "sha256": "627516b16a5bbf7e65b752182c7dcff4efa01d8ff04b421a4d8ce5707aff2ebe",
+        "original_sha256": "47b9af3a2eaf4a7936d3036e1f69cdb77e06d3ca40eeb12e292507fe7ba16eb9",
+        "binary_sha256": "19410c136450a5dc6818fe9f9e0ed16d5e7914ea9d83c5763c1d95f688e72bb1"
+      },
+      "recompiled_binary_sha256": "62c98ea8a8a75623156d690427aeae2e3bb9a4f52efbec6ba2c50297ca580a2a",
+      "spec_sha256": "00e64ba1fd8624f27c7273dfdf67cb584ec174d14ac8b6fea1920428a25e7dd8",
+      "timings_sha256": "627f96e8849a9ddc8f7db8e678cb832baf54bd3ced7f8d377d105da22aa9335d",
+      "speedup": 2.0456633857622517,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk047",
+      "id": 47,
+      "repo": "LigerKernel",
+      "kernel": "_grpo_loss_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        8,
+        224,
+        1
+      ],
+      "merged_grid": [
+        8,
+        28,
+        1
+      ],
+      "review": "按 Y 轴相邻 8 个位置独立计算，advantage 取决于 X 轴 batch，自然广播。两路裁剪比较和四次写回保留。",
+      "mode_change": "simd → mix_simd_simt",
+      "f1": {
+        "sha256": "236ebb0a5f6890ec89a2d4e9181d52dda5c87f1a2f6fdca6db6a9dad2ed95cdc",
+        "original_sha256": "375b55914c8c7bbcb4ccc0231ee50ac856a80d6f7448bee2da4125bca71ee231",
+        "binary_sha256": "91224bb74d59cf65826402222fc21a17cd2e0ef6383617543c3965c1181b515f"
+      },
+      "merged": {
+        "sha256": "c39348bb65766597d3a059e042b6adec76c1ba8ceaf7934f199ea891599eb5ce",
+        "original_sha256": "10819919375bfdcd5c70c5322438cb6103810ef68425f37e368883539fe159d7",
+        "binary_sha256": "2163d92825234982d920ddeb064b0e0c2da7b02417a79d6e77e792ab5f8b8bcb"
+      },
+      "recompiled_binary_sha256": "91224bb74d59cf65826402222fc21a17cd2e0ef6383617543c3965c1181b515f",
+      "spec_sha256": "49461c106ca5ee45c2e6d89b720b1f8ab9fbe12444f11d2758e4c3bf3b39fb58",
+      "timings_sha256": "0b177df373779ab0dfae45b02deebd5ad8ccb9aec818788edcea001f152720cb",
+      "speedup": 2.0009357927640843,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk049",
+      "id": 49,
+      "repo": "LigerKernel",
+      "kernel": "_jsd_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "相邻 16 行展开，指数、对数、原掩码和 loss、梯度两路输出保留，两侧归约均沿原列。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "e75a191da24f630d3bc095b35e9a1f7f2d6b6c851465f28c7decdbace6638325",
+        "original_sha256": "a5c4c99b0f07d0c6dbd6d72b647db5ca457f82bd6858724bd8ec57f82b4082a0",
+        "binary_sha256": "795f247d7fba6e3d20119ba0f86574ca24bbfcb3c2b0e48a10e9f46e33daf104"
+      },
+      "merged": {
+        "sha256": "aa08df23ff9bb73b5558a29db60719e8808739f5e9103e4a9f38de7d2702d004",
+        "original_sha256": "1298f87c2d2b239b943c166bbea98768423f17c09b351f77ddc57283d65ab275",
+        "binary_sha256": "40163ba708489051e369c8380bcfb5b5901b447263372be362fa7b38201b21df"
+      },
+      "recompiled_binary_sha256": "795f247d7fba6e3d20119ba0f86574ca24bbfcb3c2b0e48a10e9f46e33daf104",
+      "spec_sha256": "f4d3d70c650224b1f6b122512028d7f05ae8c2d79677292259430f56d393bd68",
+      "timings_sha256": "7e2f64b1b6c03076522e37ac2a3204ec2c5cc28fa8d6fb43634c1b43c904cc5a",
+      "speedup": 2.6596768475390657,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk050",
+      "id": 50,
+      "repo": "LigerKernel",
+      "kernel": "_kldiv_kernel_forward",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "四行独立累计 KL 损失，列循环边界和原对数保护计算未改。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "e0bf5f122387a2e8f86f0807d3380e77b3eafb31e16b99f61108f2fec08c952c",
+        "original_sha256": "ee6e9d06830314a4c0aa252c8b5c657431ad8c09362916e46568d1f106fddb3b",
+        "binary_sha256": "09477ab68f89f7fc969f1ea973918f4d1a693d78073f05bdbc131784ee1e6bf7"
+      },
+      "merged": {
+        "sha256": "09c966257abe8734897e732f75c9e900223b56a1346b18cd0d2bd40204a198ad",
+        "original_sha256": "819e8193c2fa0eec9b9b717925cd82f143d712f9863f2183d082507585f7689d",
+        "binary_sha256": "f59b1c70a05bcdc8e8b73be3236c2c6a982a0d2bcdb488f82ace10cc00c27138"
+      },
+      "recompiled_binary_sha256": "09477ab68f89f7fc969f1ea973918f4d1a693d78073f05bdbc131784ee1e6bf7",
+      "spec_sha256": "bf3d17c1990857a450b86a45cb566a581ce77269213c8748d772306db3304f47",
+      "timings_sha256": "bdf14ac2b608e29bee8818cd11a58a95ab2937090dc86318d0eafb9c50d907a2",
+      "speedup": 2.0130623948764113,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk051",
+      "id": 51,
+      "repo": "LigerKernel",
+      "kernel": "_kldiv_kernel_backward",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "相邻 16 行并行，原 target 读掩码及梯度乘法与写回保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "6aa9860c51cd59620bf1e80c3a1f468858f62e7591b490204df2f0fda8c32add",
+        "original_sha256": "0f1bec56a219dc83b06b7315ffa0b210ab2d9ba74202bb3ec4a9886d1dced6ba",
+        "binary_sha256": "2fbd097b1fcfdcf929e4928441461ca2dc6167788d6437d0b6e540fae4054016"
+      },
+      "merged": {
+        "sha256": "d3885cb76c910e8b96d813108c560e928c487e691c9ac31a5e95147fd7662cfb",
+        "original_sha256": "b69ee493389f4cbacd70d1924b40c909d005d08d26af4774c790f7faacdd778e",
+        "binary_sha256": "dd78c96e0f71f7d714b0e91644b5865a45a3e8e9ea168a0ebc1e18f19356c89f"
+      },
+      "recompiled_binary_sha256": "2fbd097b1fcfdcf929e4928441461ca2dc6167788d6437d0b6e540fae4054016",
+      "spec_sha256": "841687e8ed8b1e37f07130d9e5f5a948d50ee420d94b4acf0e224fb95857a525",
+      "timings_sha256": "4d905db3dd8bb3e469be24719abf522eb69c22beab767fe4846473d4c97beac0",
+      "speedup": 2.847753807986878,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk052",
+      "id": 52,
+      "repo": "LigerKernel",
+      "kernel": "_layer_norm_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "四行独立均值与方差归约，权重和偏置无行索引，保留三次写回。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "6324a4fccc97cd42d544d11631571404c72c457a3ac70abfc7b3fbb7b445ba17",
+        "original_sha256": "4161c106bfce84b91fe7992dcc1e1bdb213a19099ada7aea1dfc81cc39dd0cb7",
+        "binary_sha256": "de83e9992ded8e5a8c3837e539fd844130d5a209b45e285fa4d1cc11b3e3e818"
+      },
+      "merged": {
+        "sha256": "5cb02e37207b45e7c2afc5418c246df222d71d903cc354cce8f13035398b27c3",
+        "original_sha256": "86afd96752f249900b78a0df06625ea1bdbb07a6f399e15a329796c43611f720",
+        "binary_sha256": "4d0347f4e601f9461714b004bca9227c3b346c6b374f8166a1d32f3ff345d1bc"
+      },
+      "recompiled_binary_sha256": "de83e9992ded8e5a8c3837e539fd844130d5a209b45e285fa4d1cc11b3e3e818",
+      "spec_sha256": "9bc4855ab82ae29eafa368f960e652e70add25bd35993e8159eb6c5a8557eca5",
+      "timings_sha256": "89aaeb07aaefdd0d5677f60456499d60779757c1b7793259e23834c78a0efaca",
+      "speedup": 2.5549824985214036,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk057",
+      "id": 57,
+      "repo": "LigerKernel",
+      "kernel": "_poly_norm_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "16 行独立执行三个幂次归约，权重和偏置按原地址广播，保留三次 RSTD 和一次 Y 写回。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "48b64932b65e38d7a82f9768198e1b2431d7c118fad3b2d922ec041e8e4b4833",
+        "original_sha256": "08217bbe406aecfbed33afb499a3379baa65fa9b444f271cb12d43b40a78b97d",
+        "binary_sha256": "ff80e8fefa4aa5f4c83d995a2cf057f571bbebe8df4c7ad5539f980884c36fb5"
+      },
+      "merged": {
+        "sha256": "0b8bcada0731d1ee597107e4e0038d13fe8d32381691bec9e2b8ad246f83cb05",
+        "original_sha256": "78ddb816cfad8a099bbd39108615cbcfb9a22bde591b02907b0c499bf596f385",
+        "binary_sha256": "fe70e51e5bd7051d421e34e351f70b384115e9491f22e771930c6ec7a896c2bc"
+      },
+      "recompiled_binary_sha256": "ff80e8fefa4aa5f4c83d995a2cf057f571bbebe8df4c7ad5539f980884c36fb5",
+      "spec_sha256": "913aded335cd0973c111a5f1c416c152983606844840cf8d172be8b38e9c89b7",
+      "timings_sha256": "5c954a1ad0d9bfe7ae70e22149578b624da605192a292b4c071624cd901fc08c",
+      "speedup": 2.321565071833354,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk059",
+      "id": 59,
+      "repo": "LigerKernel",
+      "kernel": "_triton_qwen2vl_mrope",
+      "kind": "VV",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        64,
+        1,
+        1
+      ],
+      "review": "四个独立 PID 并行，保留三个位置分量的列掩码、Q/K 头边界及四次分半写回。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "ae8ee22e2f55db7f61db109fee32a1d9f5162c40b82436e322c37ad20b31400c",
+        "original_sha256": "f1b0dd6bc1973b02ccb0b82b5ebad6261073c3a4d65980e1ecf66f53be1d768b",
+        "binary_sha256": "d529b93c6478f9a4171c3855dbe6094ce318f02431bca32b76ca5d69d31f9afe"
+      },
+      "merged": {
+        "sha256": "727fb7dac107cd407bdc7f0c2219d555c568657447d430dbd5c616b2647d54ab",
+        "original_sha256": "bb73715198ce16e17731e4c5146c327b814b7da968ada0c6362372806a41af16",
+        "binary_sha256": "466d0a840f39390a60744696d64534f303632f69e0872da0b34ac9d06fd77c96"
+      },
+      "recompiled_binary_sha256": "d529b93c6478f9a4171c3855dbe6094ce318f02431bca32b76ca5d69d31f9afe",
+      "spec_sha256": "03177993cd1b5fa2afc87c1a037bef2279961b45e006db6a8f9aa5818ab9f4d8",
+      "timings_sha256": "41600a3bee4a1ac1d03bfc413ba895e001842d4bc0c943fdc075aedc18247ce3",
+      "speedup": 1.557333743509976,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk060",
+      "id": 60,
+      "repo": "LigerKernel",
+      "kernel": "_rms_norm_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "四行独立平方和及倒均方根计算，W 按列广播，保留 RSTD 与 Y 两个输出。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "82c25b0d0fb0081fc681ede5584a0c322d7bd839ac1c2f6ff61f1cfae63f7cdb",
+        "original_sha256": "9be8d2ac383906b3397cf869dc705c86dd2bbca846b6fe43ba16f08f5990c7b0",
+        "binary_sha256": "b2ac8c780751ca013522b955faedff20257a8aa564d73bd406367024814b92e7"
+      },
+      "merged": {
+        "sha256": "2b9435786734218b27f3e017901b143fc38f601217b12550aa1e8c5e04cb7511",
+        "original_sha256": "4f3cda8478e518f7b02be9e031f63f62bbafc8360fa9e9df5ac42abcc1951c53",
+        "binary_sha256": "714df8ce7132a809aede5abcbcb64f2e9957d4442af17b3d7b3499fa731271b7"
+      },
+      "recompiled_binary_sha256": "b2ac8c780751ca013522b955faedff20257a8aa564d73bd406367024814b92e7",
+      "spec_sha256": "85858dce8513c74076ae9a127d935af622782bc8432fae03cab52cf10b74bc6e",
+      "timings_sha256": "5a36b4bc1acd8508bceca05c365617f976e6872814bd03b9ab792fdeac2e2f1f",
+      "speedup": 2.700100171290358,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk062",
+      "id": 62,
+      "repo": "LigerKernel",
+      "kernel": "_block_rms_norm_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        256,
+        1,
+        1
+      ],
+      "review": "每块从 32 行扩至 128 行，行起点与行范围同步扩大，列维 128 和行列掩码的比较上界均保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "883f3ac10fa4dfcb8d8ab1361ff6e3fd580bbb7491d14cd300cdbc153c6eae60",
+        "original_sha256": "967e2047a4be38b4495eb1d018ab00789830c96002c915afdcb5a2cd3915b960",
+        "binary_sha256": "3570e35e70bc95864b4bc3141984dab23b33f8aec78bc4a591043ae2de39d57e"
+      },
+      "merged": {
+        "sha256": "926ef21708103bac0ca5b80005968febe5ba39519a75c95dd8679d7eb8a673f8",
+        "original_sha256": "4fd3578f2c69171a54b66e32fe42dcf4d472a74a26ea8d3f399c9c967f81c278",
+        "binary_sha256": "579c1f7babdf8eeda1d0a548ad7efe0654588af19b91337929ebcdc0b1fef9c3"
+      },
+      "recompiled_binary_sha256": "3570e35e70bc95864b4bc3141984dab23b33f8aec78bc4a591043ae2de39d57e",
+      "spec_sha256": "9e84cbfbcd08d29c86485b8a8dbafb89cbb6baa9278acf4d7e850633fb26e3e2",
+      "timings_sha256": "54eb7039038b24b463f012b1729f2d93b66336d06eb4ce74cb79edb3b69c7763",
+      "speedup": 2.0641489270732087,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk064",
+      "id": 64,
+      "repo": "LigerKernel",
+      "kernel": "_triton_rope",
+      "kind": "VV",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "review": "八个独立 PID 并行，保留 cos 列掩码、Q/K 各自头边界及四次分半写回。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "4033f4f915997b24e057465d0474ca0db7c001cd469f01dadcc396b6535cf8bc",
+        "original_sha256": "d91c4e6ca24e3e092468a837a63fb2f203482a2bd42e9dcdc4a32e72c1b4734a",
+        "binary_sha256": "0a89780a7ea903146342b7140dc9fa9948547e1d822129bb710db6c10d6f5199"
+      },
+      "merged": {
+        "sha256": "2ae8722cb1990fa11e8a6005ae1aee5414ee6b6a3a10872a9e2c8ee0031f4c66",
+        "original_sha256": "7f0257313dfa2c0445e376d9587743a4405984e3b437cc198782e00a18fccb60",
+        "binary_sha256": "27965248be48d1e3d7430499dd85591e35bd83929f8e83ad82a5bb4f02bc60c0"
+      },
+      "recompiled_binary_sha256": "0a89780a7ea903146342b7140dc9fa9948547e1d822129bb710db6c10d6f5199",
+      "spec_sha256": "622aabf3acac50885e323c924b11f0172ca4384f32d291c07482d3ac6e120c74",
+      "timings_sha256": "5e1edcb32ef5828b64708092206ebbdfd6ff1dfb8ae462242ec97d86f9a0ce89",
+      "speedup": 1.8267985262414224,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk065",
+      "id": 65,
+      "repo": "LigerKernel",
+      "kernel": "_softmax_single_block_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "相邻 16 行共用行循环，原步长 3584 未改，3584 行均执行一次，最大值和指数和按行独立。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "a753a9dba62789a8d2e4811c40688c767c9c5b04ae1ff5db106646ad8525ce98",
+        "original_sha256": "6c599380fe95f281057b79df77873f71667ddf60300bf985084ff3eabaca5218",
+        "binary_sha256": "d3816f25edcd0b58751b868c0795574cc8c11eb46c7f70f4cf9b71f15aa38397"
+      },
+      "merged": {
+        "sha256": "ea967f1135d79fa47baceecec2866d092b1608882444a0ce9ed824818ac837b5",
+        "original_sha256": "c75521f9e57a158feb3cea330a9bd5b24a03ab78b46901efadefb43e6607d75d",
+        "binary_sha256": "bbc07cce91472e5e0ee6cd748b117c193c58ef7f939b12f454142a006006b1f5"
+      },
+      "recompiled_binary_sha256": "d3816f25edcd0b58751b868c0795574cc8c11eb46c7f70f4cf9b71f15aa38397",
+      "spec_sha256": "2283b159e4b39695580d2739dec54f4889f9c0fc2cd530b3156015953918479d",
+      "timings_sha256": "d42002044c9f589d325c79bd8060e1526e8fa47cca1ed1c47cf0f52b905bddd1",
+      "speedup": 3.161594607122085,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk067",
+      "id": 67,
+      "repo": "LigerKernel",
+      "kernel": "_softmax_single_block_backward_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "相邻 16 行共用行循环，原步长 3584 未改，3584 行均执行一次，点积按行独立。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "dc7833983f2bb81612c6bc2196ec01ac4e82dcbf6d4a14cf8ccd84532dbe05af",
+        "original_sha256": "b7c1e6b491c8156a2a032c9e3e9217e90d6be91cc19586eb372c53b7d58b91a5",
+        "binary_sha256": "168d7fcded3233c2f92318d3180f6c962559645f57efa9672e6f58ce4c371726"
+      },
+      "merged": {
+        "sha256": "6ff7f3b3af202307122c6b5c84e8ae0bb57c34a5f689de55ed0ebde9dd7a8284",
+        "original_sha256": "3c0b76b982868a999d833cf355be5447d83295fa7850784e69d37b7134b1442b",
+        "binary_sha256": "08e3c742009b00334b6aea69e664248b158b43697966a3e0c5ae202083a0801b"
+      },
+      "recompiled_binary_sha256": "168d7fcded3233c2f92318d3180f6c962559645f57efa9672e6f58ce4c371726",
+      "spec_sha256": "66e59ea9bd63357efc6f0c8377e995e718be5fc1c01d74533e55c02e65045345",
+      "timings_sha256": "38e57af55669a77e5fc0574ee1ea07ace5199d2c515e1cbb850670a67bbd1f34",
+      "speedup": 3.3735718234606553,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk069",
+      "id": 69,
+      "repo": "LigerKernel",
+      "kernel": "_sparsemax_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "四行分别计算支持集和阈值，两轮列循环、逐元素比较与两路归约均保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "b67a88df975b0c558e4c77406be2431cc8c3aa90e646da844fcc7821b334d75a",
+        "original_sha256": "4b128de9d2ee13c7f82f6a47858b9ee2a677fbe82d99b462ea84d46f082f42ce",
+        "binary_sha256": "e2d7f735146d1f2eb798d035114a85bcda44954dc5091b8f9a53a08bf5ce7009"
+      },
+      "merged": {
+        "sha256": "d70228e0c82008c182de5f6aa6ccb4b3815be93a56adbe708aaf2a4cbefebfae",
+        "original_sha256": "eef08dc0e1143c8ef34d25df37f3aee17c12768ef520bf403bc6d50982b58cdd",
+        "binary_sha256": "dea05de16534f745bbc5c9c1a55bb13778d72afb80cf4c3cc8321f749a21306c"
+      },
+      "recompiled_binary_sha256": "e2d7f735146d1f2eb798d035114a85bcda44954dc5091b8f9a53a08bf5ce7009",
+      "spec_sha256": "f2a75fa8db6a95ee43ee1a761e347175f290eeef78fc01e443ca6bd32fe42f8f",
+      "timings_sha256": "b64fdc2fe740a6903c2c7b5fcace41f7f63ff2ba7b63c98ff223303a9e4a916c",
+      "speedup": 1.6303401281893546,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk070",
+      "id": 70,
+      "repo": "LigerKernel",
+      "kernel": "_sparsemax_backward_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        256,
+        1,
+        1
+      ],
+      "review": "两行独立计算支持集与梯度，梯度和、计数归约及第二遍筛选未改。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "af3ee41c18e3d2e1998405c5bbf14aea9b76a58f44499b48970936c9483d87f8",
+        "original_sha256": "3995e6870828265a55386dbfebbd72c8ca486b3d191953fda9135e49ea4457be",
+        "binary_sha256": "c97b40e1690eed372302292034a8fa7d2ad4afebd919d6a0c2ab93a26a7791d7"
+      },
+      "merged": {
+        "sha256": "477941bb6c7340d5061ca0ad395a53733921f02f6d124284e86da144c13f5794",
+        "original_sha256": "c90b83eb6a6163aaea277eb1684423ec6c0818b41e3555187bc996266d140d0c",
+        "binary_sha256": "e4cfbbb7160d1b12e601d4436862b38229501da7bb8a98ab4f79000e7d572035"
+      },
+      "recompiled_binary_sha256": "c97b40e1690eed372302292034a8fa7d2ad4afebd919d6a0c2ab93a26a7791d7",
+      "spec_sha256": "56941f185ba89f5a4ebce30dcd5dd92438c210343d6e9c3b42cca6c139e0e500",
+      "timings_sha256": "7d7460d2d0b1ab1a88b0dc57938fd03dc6913ca573ed2095f75a4a300ca7672e",
+      "speedup": 1.5291535209685874,
+      "passed_pairs": 8
+    },
+    {
+      "case": "lk071",
+      "id": 71,
+      "repo": "LigerKernel",
+      "kernel": "_swiglu_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "相邻 16 行并行，原两路输入、指数运算和逐元素乘法保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "f1f662e963913e0a10c450c57871f2015278e294561de2ea13b510c9df09acb3",
+        "original_sha256": "3f782ac748d1ac48976d18a1f68d1387edb1303c196a3ca8cc5066771d03ef06",
+        "binary_sha256": "89c6803e3e1b8f1db98e1dd9c1d94f3a4ccd3de0d7e032f87279b985c69b9488"
+      },
+      "merged": {
+        "sha256": "f4ee2b136e76ad83dc4d71b948d80462e847de443ce6ebea059649e960daaf7f",
+        "original_sha256": "d226cfa3565388cfb5ca5f864b0be28a4f342617b992159a8fbd9b9edd117127",
+        "binary_sha256": "79aa9f056afb4aa6dc368cb369ad2785c74bb337ca90a624046b195bf3dc045e"
+      },
+      "recompiled_binary_sha256": "89c6803e3e1b8f1db98e1dd9c1d94f3a4ccd3de0d7e032f87279b985c69b9488",
+      "spec_sha256": "edf92230bd9930a6cad982635c9e57d303635dc3a5f84e3a16e3ed78e9bb6f95",
+      "timings_sha256": "da33a21f3c1372f41c0b191c2162b4e4ed0140a9724476c9df12f4ecd1630fd3",
+      "speedup": 2.5728565684073192,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk072",
+      "id": 72,
+      "repo": "LigerKernel",
+      "kernel": "_swiglu_backward_kernel",
+      "kind": "VV",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "review": "相邻 16 行并行，保留两路梯度、指数运算和逐元素乘法。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "c153f44fb0bd9429299fc18afdf0fd71780fa41e203396d97f29cb6c996c61f7",
+        "original_sha256": "c67c330d5eb68304180f1515f2ff4391d50247a2cd299254f1947ad8e1e9318c",
+        "binary_sha256": "e5859afaa3380e7d7982c773841065ab74d002b50d0cfa120f0f816b0e8d4a00"
+      },
+      "merged": {
+        "sha256": "e856ac7bdbfd2a857b9f75fe719ba2e44638e2027211088766bd5872ceebccd4",
+        "original_sha256": "d0deb8e4c48e81ae53e8132b2b81c9ce7bd7df7a78a6fe05e871b50ab045621e",
+        "binary_sha256": "3e86216bde34cf7862d1fa5a28e48db320b131f990aa8307d25de3e9a6b8a950"
+      },
+      "recompiled_binary_sha256": "e5859afaa3380e7d7982c773841065ab74d002b50d0cfa120f0f816b0e8d4a00",
+      "spec_sha256": "c6b12d6ef9575f67531462f8ee62cc3b83344893d21ce848277ac5d47f9a6ed0",
+      "timings_sha256": "eadb3049b28155c1bdd27da8083317bc053e09832921c57c84fa97183900e76f",
+      "speedup": 5.293933168129421,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk073",
+      "id": 73,
+      "repo": "LigerKernel",
+      "kernel": "_tv_distance_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "四行独立处理，保留绝对值、梯度写回与 loss 归约和写回。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "8f21e6e02decac9f3c0df49d80dd52c42a17fa71de7fd7f397fc8bc880ba64a8",
+        "original_sha256": "9ca8ea2f65b42ae9e09c62dcbf2694c983552629d71aac679cc1654e33fb4418",
+        "binary_sha256": "397c821a9e00e266fd01ed720e636201935257f1befa13125fa852d6b3767fc7"
+      },
+      "merged": {
+        "sha256": "d567409afa4f13d806a86a855bef6d9ebae01c8c53f7c6ee5d3e6386887c2801",
+        "original_sha256": "267b8307dec707e4a4f031d5d7a5f9eb283b0b09a4e9b538ff13129eb18a9e87",
+        "binary_sha256": "1c9064af59bcd1a89acd53be7e2332859d1ea4c2a357875a07d606112d9f23ea"
+      },
+      "recompiled_binary_sha256": "397c821a9e00e266fd01ed720e636201935257f1befa13125fa852d6b3767fc7",
+      "spec_sha256": "5919420d86068bf66204a3c8354af64980653640de28a278f3ee0936be481626",
+      "timings_sha256": "e3931f42be434a292ee4231a8b73ebd22cdf8ca8e2df7b1931b7ceed8d96afe3",
+      "speedup": 2.1434929154919398,
+      "passed_pairs": 10
+    },
+    {
+      "case": "lk074",
+      "id": 74,
+      "repo": "LigerKernel",
+      "kernel": "element_mul_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "四行展开，标量 grad_output 本就无行索引，保留原列循环、乘法和掩码写回。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "e62ee03fbba4ee045ef66a02699ef60e2f7709fa5d59701d168a35ad7001b542",
+        "original_sha256": "b6328cd730f3a97eae6b99c21a2d8c4b4f794d3cb7a5c89343dbda2fee06908d",
+        "binary_sha256": "dc8b109bbf7c6b47a587853bcc9035796897217532ee26050181b303a03f99ed"
+      },
+      "merged": {
+        "sha256": "8bbee4832f1da08d38f208611be8e54b7d655122a9c79446770c1bab0e5ac1b5",
+        "original_sha256": "f107c9cfe8d90261bee166786482e36bf1fcf16185ad535d1fcd92b85ad70c41",
+        "binary_sha256": "ffd08e945268fa0249f8e329bbecf1046698fd52bf75b6af7405c670949c451e"
+      },
+      "recompiled_binary_sha256": "dc8b109bbf7c6b47a587853bcc9035796897217532ee26050181b303a03f99ed",
+      "spec_sha256": "aefb1dcf07c6065e3b427c150ca04d0555562989f5f6aa8f01e9b83e825d23ab",
+      "timings_sha256": "9a09528ac7285dab6e923d8318142b9f8a8bf0ffcf1b4295e069f9b85299a351",
+      "speedup": 1.6595292951911675,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc015",
+      "id": 86,
+      "repo": "flash-linear-attention",
+      "kernel": "compute_dh0_kernel",
+      "kind": "VV",
+      "grid": [
+        128,
+        4,
+        1
+      ],
+      "merged_grid": [
+        32,
+        4,
+        1
+      ],
+      "review": "X 轴 F4。%o_d_7 相邻范围由 32 扩为 128，沿用原逻辑块偏移。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "760d0bee1207762de0bcad8e5c45c05c6bac0d486d472632e04d8d6dd406cec9",
+        "original_sha256": "bc6725b2aae8be3db78df9d6d328d0a663fe14c6b440a5bdb1e4d6a1afadb32a",
+        "binary_sha256": "e855c7069c7f1739422c8fb5c5d837b21d0e8086cae8b73287a991c966333bf5"
+      },
+      "merged": {
+        "sha256": "4313bd2401823722a85b3e02a1cec30d5c467b3175c9725fc13f19d25e4d3a9e",
+        "original_sha256": "061ea406b53018c0e5e4fdca1edb5489b949b0014bf28c107ac61b9732d3c04c",
+        "binary_sha256": "c7b9c0fa413d933695a32d9d11b79cac7283d76c8c6467fc61103af9008a5b96"
+      },
+      "recompiled_binary_sha256": "e855c7069c7f1739422c8fb5c5d837b21d0e8086cae8b73287a991c966333bf5",
+      "spec_sha256": "9525dc24fec1cb4b2d83b286725a919f713d08b6a0fd667320af677ace60f9e0",
+      "timings_sha256": "a64d5efdac8fb732877a3d1aa385ffa0acded813bb78dea8d742314528f49b32",
+      "speedup": 1.8692059024845422,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc021",
+      "id": 93,
+      "repo": "flash-linear-attention",
+      "kernel": "elementwise_mul_kernel",
+      "kind": "VV",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "review": "X 轴 F4。%o_x_2 相邻范围由 128 扩为 512，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "d81f793c7a84f24ec3dbd317a4fecfa4819ea6570f84001586121cb1fbbc4164",
+        "original_sha256": "1e6d2ef4535dbd90521c1564b7835bd4ed95b2c02155db9cd53380f6fffd75d0",
+        "binary_sha256": "61881ab91fc5ea0853da655ce79aaa12bc68e9dee568223b6b20e4fa32178e53"
+      },
+      "merged": {
+        "sha256": "bc9d16e4bd6327c611ec46d0af5042cc0cdf9d382c98fcd357151271de0b32b7",
+        "original_sha256": "76a330f6ae482c9a247ca5707e9a51e69babdf15a0e86b6ecad2e4b5d8eb711d",
+        "binary_sha256": "64ad5dfa993bba55eb972494c6597bfb7704b605d981a8f6b3f8b6649c6e1806"
+      },
+      "recompiled_binary_sha256": "61881ab91fc5ea0853da655ce79aaa12bc68e9dee568223b6b20e4fa32178e53",
+      "spec_sha256": "bcb26a3e2ebe8a941bc23eecd693b95420afefd080b149b4e0b0c20f5a8e844b",
+      "timings_sha256": "7983e294465d1fe44eb57ac8e804f64f9965d8fa091a0b20be6b8e9ee715aa3b",
+      "speedup": 2.595101590539749,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl001",
+      "id": 94,
+      "repo": "flash-linear-attention",
+      "kernel": "logsumexp_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "review": "X 轴 F32。逐个恢复组内 PID，并行扩展各自的数据与地址。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "4f70e8dc97116af3b7f4333dbd203409e7ad2fbe11c79435ce46226ce223fe9f",
+        "original_sha256": "289b9056921e7e1247a9c2613e7ae8019c99e295faeb31e939072d0abe83f707",
+        "binary_sha256": "4cc20153c469abbd73df010061f2ead67fc05d179012abadb7e02b02d442262b"
+      },
+      "merged": {
+        "sha256": "1fbc4a7d345179e060e5d76f9136e53dca344ab1b359a2f5716d63fc6ceae4b6",
+        "original_sha256": "e6df7a5c1cdf5053a67afb2b15b5a39259954e245e9f98fcb7546f3f4288a8dd",
+        "binary_sha256": "2f76e2fa4a10fdec6215a04fdb10621fd2866af199dd497e8fb8affeab2f40ca"
+      },
+      "recompiled_binary_sha256": "4cc20153c469abbd73df010061f2ead67fc05d179012abadb7e02b02d442262b",
+      "spec_sha256": "1f5183a8c9dd8972367458068f5459b98827e35aace1ea223f2a0056f2853fbf",
+      "timings_sha256": "9fa6fe7657f049934b414da60e391e80e97623424783fe5be0b826964aefa9cc",
+      "speedup": 4.623806953960059,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc022",
+      "id": 96,
+      "repo": "flash-linear-attention",
+      "kernel": "elementwise_mul_kernel",
+      "kind": "VV",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "review": "X 轴 F4。%o_x_2 相邻范围由 128 扩为 512，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "d81f793c7a84f24ec3dbd317a4fecfa4819ea6570f84001586121cb1fbbc4164",
+        "original_sha256": "1e6d2ef4535dbd90521c1564b7835bd4ed95b2c02155db9cd53380f6fffd75d0",
+        "binary_sha256": "61881ab91fc5ea0853da655ce79aaa12bc68e9dee568223b6b20e4fa32178e53"
+      },
+      "merged": {
+        "sha256": "bc9d16e4bd6327c611ec46d0af5042cc0cdf9d382c98fcd357151271de0b32b7",
+        "original_sha256": "76a330f6ae482c9a247ca5707e9a51e69babdf15a0e86b6ecad2e4b5d8eb711d",
+        "binary_sha256": "64ad5dfa993bba55eb972494c6597bfb7704b605d981a8f6b3f8b6649c6e1806"
+      },
+      "recompiled_binary_sha256": "61881ab91fc5ea0853da655ce79aaa12bc68e9dee568223b6b20e4fa32178e53",
+      "spec_sha256": "bcb26a3e2ebe8a941bc23eecd693b95420afefd080b149b4e0b0c20f5a8e844b",
+      "timings_sha256": "65dd5638f47a6d7cba2575dee2f230257509ccbe512bc960ac724e31ee298936",
+      "speedup": 2.5739359487262234,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc024",
+      "id": 98,
+      "repo": "flash-linear-attention",
+      "kernel": "layer_norm_gated_fwd_kernel1",
+      "kind": "VV",
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "merged_grid": [
+        2048,
+        1,
+        1
+      ],
+      "review": "X 轴 F4。逐个恢复组内 PID，并行扩展各自的数据与地址。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "711dc97fdb001b07821427b6eb667a3686218c69b5092add7ded338ede6078a4",
+        "original_sha256": "bcc35c9a7c1a9834eda0f7901043917b01668d9a25526a6e3ad1eaf747b61934",
+        "binary_sha256": "871189fc1911bd55c2412585b198d5b14cd31a94f641579cfb998459424c5ecb"
+      },
+      "merged": {
+        "sha256": "3f5d91ca85bd7f01cf3ac585efdcfcbf75c000d85eb47fb6e3bcc07a4cef8eb4",
+        "original_sha256": "743a9a4bbd83b25c452100cbec5f66e9cbce5c4f6fe501f294935d70604906ca",
+        "binary_sha256": "053a9cfd9ea9286b1287452313e71ffdfb2e4cf6d71b98fc538bd71ec5269941"
+      },
+      "recompiled_binary_sha256": "871189fc1911bd55c2412585b198d5b14cd31a94f641579cfb998459424c5ecb",
+      "spec_sha256": "0d7ee866dbca60e48f402af149252da58efa21ed2e02b192c8a2f0b02d2b8951",
+      "timings_sha256": "8972befe6675704a43e10abf2fa507d8b118518f7cbef43652f759565a6ccd32",
+      "speedup": 2.6438618008942183,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc031",
+      "id": 103,
+      "repo": "flash-linear-attention",
+      "kernel": "l2norm_fwd_kernel1",
+      "kind": "VV",
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "merged_grid": [
+        2048,
+        1,
+        1
+      ],
+      "review": "X 轴 F4。逐个恢复组内 PID，并行扩展各自的数据与地址。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "151486ea76747ee4a03915be41b0d94c9b229ee44c566980c9ec9ec3bd10993e",
+        "original_sha256": "e853cbf4fd3b6294bf4f101c8f78199e060d29115e88c8b58d682cc56550b9e7",
+        "binary_sha256": "344762a03b0ea00488190e292e221bcbf1957d4e693283527892f2d972687d43"
+      },
+      "merged": {
+        "sha256": "a93aa7f7ca58671a99580202f81dd3f91a04084220fc50c2242617fdb0920eab",
+        "original_sha256": "2eb4d14182625ce77bdbee2909a866fec5dc009aa34701a9dd6240303df44d1d",
+        "binary_sha256": "66234349f00baa8eb47493d967cd4e4bd18bbe7a1cbe042d9d3117d5d1eb91fe"
+      },
+      "recompiled_binary_sha256": "344762a03b0ea00488190e292e221bcbf1957d4e693283527892f2d972687d43",
+      "spec_sha256": "9c5ee0d1d6853caa06c7320261c1a5d5f2841eaf2357d505df6704dc1c2a9b1f",
+      "timings_sha256": "f29916dab6b92572e876d4bafce9ab5d4b7aa3b291bc3c2695ce9b56919f91de",
+      "speedup": 4.655227634083792,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc032",
+      "id": 104,
+      "repo": "flash-linear-attention",
+      "kernel": "l2norm_bwd_kernel1",
+      "kind": "VV",
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "merged_grid": [
+        1024,
+        1,
+        1
+      ],
+      "review": "X 轴 F8。逐个恢复组内 PID，并行扩展各自的数据与地址。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "baa8f91331ad228215d0d645ba90bda83a830a1409255841074e7598cf9d6caf",
+        "original_sha256": "3aed0e16710398413fa4dfc889bc14f74ba19477ca44bb1a737e862932a3d29b",
+        "binary_sha256": "ed5fc9d737342262b2a1945aa7e194184a1e79cdaf3d5edcd67de4fc637e0b3c"
+      },
+      "merged": {
+        "sha256": "62c2ca86e979e012a18d3b56dd7ca84389157db783c444bac325b1bf38f8cd81",
+        "original_sha256": "d86eb9f602edb6ad00dce98171c76581aa49186f5668c49baf2e3d785d497f3f",
+        "binary_sha256": "1113502ab40d6dc5327a4eae4c39f3de26e4bb3c7b40b2a931927d77d546b5c7"
+      },
+      "recompiled_binary_sha256": "ed5fc9d737342262b2a1945aa7e194184a1e79cdaf3d5edcd67de4fc637e0b3c",
+      "spec_sha256": "8d575e8830ff182035fc6749e98aba82bac1532432ee7cb6c7c952e297073d18",
+      "timings_sha256": "d7fdac681334aa17dcee8bb62e1c085d7fec290287d408281d9bbaf583452daa",
+      "speedup": 2.0126694871649278,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc035",
+      "id": 108,
+      "repo": "flash-linear-attention",
+      "kernel": "layer_norm_fwd_kernel1",
+      "kind": "VV",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "review": "X 轴 F4。逐个恢复组内 PID，并行扩展各自的数据与地址。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "892dd2d72e11dc8d4bde265e74a545ecfac4062e78d26c30fe1d72f0b4931f91",
+        "original_sha256": "f2b1b2e74f992753bc98bc2d585a9779270ab8a8d8282119e685e64e3d76c907",
+        "binary_sha256": "943fe92b6f3a5d5fa8fe8510787525afc152be683a264dbbef6460959caf1907"
+      },
+      "merged": {
+        "sha256": "496c6151399c12565ec458bd85ed2aba51f56075838456163988926697b0bbc5",
+        "original_sha256": "09e9277dd4a607d99c56398346eb0db791dc1f70181a51e06ea99768db2c138c",
+        "binary_sha256": "300223c026a6dcbd90d512fd8255626975e2db4f507e5568a949f175d89f8fd6"
+      },
+      "recompiled_binary_sha256": "943fe92b6f3a5d5fa8fe8510787525afc152be683a264dbbef6460959caf1907",
+      "spec_sha256": "1136938abb800bac84b585c133395bb60c2e0c95dc074d05908783cb23e83a67",
+      "timings_sha256": "7df46f769448ba06fd7d2fa0444341f611d0a67c894a9d90f7b18327c8dae76a",
+      "speedup": 3.868842880199768,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl006",
+      "id": 115,
+      "repo": "flash-linear-attention",
+      "kernel": "layer_norm_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        256,
+        1,
+        1
+      ],
+      "review": "X 轴 F4。逐个恢复组内 PID，并行扩展各自的数据与地址。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "32c3fb624d51261854fe01820e41f77be62a1ced8e006adf443e98ce03a1e9be",
+        "original_sha256": "7f1ead9f5c4cdc52cb816ba39e9604894aecaddbe6fe2d17f034f882de462dea",
+        "binary_sha256": "566d9f4a969a04eb12d31313ee7812120c50694de4839d830460b185953784a0"
+      },
+      "merged": {
+        "sha256": "1f39c4753fe3d9312e6c9dfb7cc53c2f302a2bce64702b836e535f77c565881e",
+        "original_sha256": "b2386bd2763a7bda5f6afbdb5f00760050226cd1d6b19393443bed5e93f431d3",
+        "binary_sha256": "2ee7d37fa76aeea9a56232a786764f791cc9c27219af6489b0d1ef4e5d1c609e"
+      },
+      "recompiled_binary_sha256": "566d9f4a969a04eb12d31313ee7812120c50694de4839d830460b185953784a0",
+      "spec_sha256": "84f3c02d176a9b4ac25d946d8dd6655959a124cb08713b2597dc5be584ba6ebc",
+      "timings_sha256": "0f22d142b128408d682b617f949f487f3c2c0e79fbf26cc2071041cb9ae18167",
+      "speedup": 2.917546361719096,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc042",
+      "id": 118,
+      "repo": "flash-linear-attention",
+      "kernel": "token_shift_fwd_kernel_short",
+      "kind": "VV",
+      "grid": [
+        32,
+        512,
+        1
+      ],
+      "merged_grid": [
+        1,
+        512,
+        1
+      ],
+      "review": "X 轴 F32。逐个恢复组内 PID，并行扩展各自的数据与地址。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "60277b672ba2f5e56257fddb18422b5b0c6bd39cc62c5074f2802657d12f71ac",
+        "original_sha256": "997406c5a68df942dedb0ab3e2bf880d84d08e4350fae8fa7c7f4fd740457560",
+        "binary_sha256": "ee24536468ee2f13678f997a6af6f417c06fa735bbf16bd2eb5083c56d506650"
+      },
+      "merged": {
+        "sha256": "f8752b4cd0020f72fccd5189f4dcbaf0fcd1143d7ed660f147e4699a49504195",
+        "original_sha256": "0968837b394d3bd72ad9903a4583aff63de2e72fdbecceb6219ffa08d243156c",
+        "binary_sha256": "99ec21f0deec6d0fa95d1979b2f701479a97238adb0fa1b12bf501a7ee275b5b"
+      },
+      "recompiled_binary_sha256": "ee24536468ee2f13678f997a6af6f417c06fa735bbf16bd2eb5083c56d506650",
+      "spec_sha256": "4b15207e66562b84a7cab16f9c83dd56943210262a6baf8c9450e2bc95f5c5f2",
+      "timings_sha256": "ef633c42c50c22662a9337f66be82df13be6d165de2daefa8678e61d991cb052",
+      "speedup": 8.330374820139442,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc040",
+      "id": 120,
+      "repo": "flash-linear-attention",
+      "kernel": "token_shift_bwd_kernel_short",
+      "kind": "VV",
+      "grid": [
+        32,
+        512,
+        1
+      ],
+      "merged_grid": [
+        1,
+        512,
+        1
+      ],
+      "review": "X 轴 F32。逐个恢复组内 PID，并行扩展各自的数据与地址。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "9422c8be011736190bfc11a5ef9c0f4161b4f167c458de5a43a6502383b6531f",
+        "original_sha256": "6dd0a147cfaf56d2a31fd001d9c13e329addb1d8f61070ca1931c2be92ca2684",
+        "binary_sha256": "f32d254abe41c7b5a0699ee1b6840866a4686c3dcb03dc287782da501f89e2c1"
+      },
+      "merged": {
+        "sha256": "e414b2ff7bdc3e8470de70daed205510b48629518d1fe42c7bac7ce2f3abab11",
+        "original_sha256": "4d5e4e53b5c1f33838d10a8a6c5f07d54959ebd2544262dd0757ac23f00f9e74",
+        "binary_sha256": "06e58f176b0e6949cf4545bde58325772d9eaef85bc9f24a06fa84b464f8869c"
+      },
+      "recompiled_binary_sha256": "f32d254abe41c7b5a0699ee1b6840866a4686c3dcb03dc287782da501f89e2c1",
+      "spec_sha256": "06ba391f55e1fdc746f793d612a167106aaa4fec682bc5b78cf920b8798c9752",
+      "timings_sha256": "e3d6e551c0e569a1fede856700ae981818b39fcfbb07706bbd562fea06eb65ca",
+      "speedup": 8.041513921386766,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc057",
+      "id": 137,
+      "repo": "flash-linear-attention",
+      "kernel": "parallel_attn_bwd_kernel_preprocess",
+      "kind": "VV",
+      "grid": [
+        98304,
+        1,
+        1
+      ],
+      "merged_grid": [
+        3072,
+        1,
+        1
+      ],
+      "review": "X 轴 F32。逐个恢复组内 PID，并行扩展各自的数据与地址。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "3d9d27338d0273c1906fa8b641f46a99c20a1df0d4cd50cdf438d3a50c4f54ff",
+        "original_sha256": "1ec0d09077729f5f5e53f2c4f911e6048e723fd9bf6555d76fbb0ada832257c9",
+        "binary_sha256": "b64e4b1059f72541fdeb214c450d5217a1cfed1fb19594c901c24a9b32b86346"
+      },
+      "merged": {
+        "sha256": "d414688501bb946ecb7acf0482d63c4af59292ec673e154be66e2b120b7ae143",
+        "original_sha256": "14d75202de2d9bad542c666942fb2783d690fb32f30d67fb4740462e417552fd",
+        "binary_sha256": "19a46012d3c07bda582e0a8c3f5ac22aa66c8fd156824f367aa654fcaf91b2e9"
+      },
+      "recompiled_binary_sha256": "b64e4b1059f72541fdeb214c450d5217a1cfed1fb19594c901c24a9b32b86346",
+      "spec_sha256": "ca8bdbb624667b752db63a5f0a9774de75e5f26a950b7bda21adfe7a0b2acd75",
+      "timings_sha256": "9c8a85871fcc24361bda61a57cc2404fe655010634256c7f0f8fe2911a709f9c",
+      "speedup": 17.08935010159847,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl016",
+      "id": 147,
+      "repo": "flash-linear-attention",
+      "kernel": "fused_recurrent_comba_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        1,
+        8,
+        8
+      ],
+      "merged_grid": [
+        1,
+        4,
+        8
+      ],
+      "review": "Y 轴 F2。%o_v_6 相邻范围由 8 扩为 16，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "64dc9418694b5b9774a8f263cb5dcd6a992338662a07a1c731a1c818abe70fa4",
+        "original_sha256": "ca63d788e3927f501ab72aab8074af9226dd97eb0cb56c599e7b960b5878085c",
+        "binary_sha256": "0ffed553144a5e0f268a03cdd370f103470589f0671199b43d1ef0d3f630477f"
+      },
+      "merged": {
+        "sha256": "5221d88374ccb288cdafc6aafd5dd8e38eedd812cf99baabf34a7953b35d67a9",
+        "original_sha256": "c0c949b9c3abe03de5c57be5df0f2d7fa592a4129709aeb625c0462e744861e2",
+        "binary_sha256": "6fbd94076e10b37f2a067f08d46b10f67d1a789491096f99922866b8850eab9b"
+      },
+      "recompiled_binary_sha256": "0ffed553144a5e0f268a03cdd370f103470589f0671199b43d1ef0d3f630477f",
+      "spec_sha256": "6ee84bc1aa1434efd6697b751286b957d18b79d4744140ce8165cddc1257a70d",
+      "timings_sha256": "b70b79b288c6f1cb956061250cac994711cdee2afc96532300e7645de9328cf9",
+      "speedup": 2.0043758550268516,
+      "passed_pairs": 10
+    },
+    {
+      "case": "FLA244",
+      "id": 148,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_comba_cumsum_scalar_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        32,
+        256,
+        1
+      ],
+      "merged_grid": [
+        32,
+        32,
+        1
+      ],
+      "review": "Y 轴 F8。相邻头各占一个新列，列步长为 1，原时间维逻辑保留。扫描轴与方向未变。保留原计算和全部逻辑写回",
+      "mode_change": "mix_simd_simt → simd",
+      "f1": {
+        "sha256": "88c5c8608a7d1df1b9cfd91e25b8a83a32c3ac93cebabb59c3d85a4d365c7941",
+        "original_sha256": "7ec7fdcd7e09db66b6ab9d254be007618635f4916232e88b63afdbb77586785d",
+        "binary_sha256": "125b6986e0292182ea00a2d7d2f70c5307f1bf734739fc1d49de29b0c5fde495"
+      },
+      "merged": {
+        "sha256": "11d69ee4f5f2e1dbc47c86910b5956e48315c6d6e45e54e67fed93ea33d29059",
+        "original_sha256": "c002c72d848ddd7f28d66961e6c88f67e5980fb166380c3e19e1dd77464f902c",
+        "binary_sha256": "75d2808b0caf48e18998ab188e12f908625f7d328df55152c622ab3f23fd8bf1"
+      },
+      "recompiled_binary_sha256": "125b6986e0292182ea00a2d7d2f70c5307f1bf734739fc1d49de29b0c5fde495",
+      "spec_sha256": "870091dd3a34e61e1e0b6275b179842916e21ff01aa5bc965c12295bcb6b6cb2",
+      "timings_sha256": "41a3914c46e1768bd4394018eb652ef25c3ee854314ecf2d949f7d6e061b76ae",
+      "speedup": 6.383955783853028,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc060",
+      "id": 149,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_comba_cumsum_scalar_bwd_kernel",
+      "kind": "VV",
+      "grid": [
+        32,
+        256,
+        1
+      ],
+      "merged_grid": [
+        32,
+        32,
+        1
+      ],
+      "review": "Y 轴 F8。相邻头各占一个新列，列步长为 1，原时间维逻辑保留。每个逻辑块独立归约。扫描轴与方向未变。保留原计算和全部逻辑写回",
+      "mode_change": "mix_simd_simt → simd",
+      "f1": {
+        "sha256": "a337545bd9ba4640f3e360c763b2ae6e1c85cb30c44d6cf3b452c2e47238b5b3",
+        "original_sha256": "451e78681b34e08d73c76434ce5e470a662f9f7081cf2baa4d3fb005069875f9",
+        "binary_sha256": "2329edb3fdff2b8639113f8abb682bae0e5215ec9e3d038e2c5fb5ca5e4f5f42"
+      },
+      "merged": {
+        "sha256": "3235b814d007a0f18e74227cee94e8c23ef55d8cd7048a14a0039f48e6e049a5",
+        "original_sha256": "ad731a3da0c6dcab7bff7fed00d71825246aa5e44a295ac10546ad9555242823",
+        "binary_sha256": "1545980c8a668ca3add676b377491d57aecdb4081c01d1a5c7111128ae9fac3a"
+      },
+      "recompiled_binary_sha256": "2329edb3fdff2b8639113f8abb682bae0e5215ec9e3d038e2c5fb5ca5e4f5f42",
+      "spec_sha256": "6fb4856dd12be3020911228ebff702987d2f89094b483ecb5869d1585970f640",
+      "timings_sha256": "bfce9011455ac76db8fc6b1a8e5f196595698b77eb77d3d669ca078ddf85e478",
+      "speedup": 5.503624992314059,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl019",
+      "id": 153,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+      "kind": "CV",
+      "grid": [
+        8,
+        28,
+        1
+      ],
+      "merged_grid": [
+        1,
+        28,
+        1
+      ],
+      "review": "V 32→256。h 与 v_new 两次写回随 V 展宽，保留 W、K 及门控读取。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "ed38fa95ffa5d84c974fca3989f5f16d3f2d2f93648256eaa86ea42b55df3d25",
+        "original_sha256": "9c37980701836e042e6a16d826738042e2b2566259084419609257fec75df46e",
+        "binary_sha256": "69d089e7508d15f93632a065f78da9b71bb3b0040a0839168e29e6ec6e8ed69d"
+      },
+      "merged": {
+        "sha256": "d192240d764b5e8cefef4f1d40ff330611d919014b685804b8b9639cd649a359",
+        "original_sha256": "f18019345bb9a258e986c25da02e718b8e195a146d18d775ffeb575b6d7808d3",
+        "binary_sha256": "8f4ff1a250f87d64f25ffc1b4a9cb51264855c80df7b47f8a9e9f51d608b7039"
+      },
+      "recompiled_binary_sha256": "69d089e7508d15f93632a065f78da9b71bb3b0040a0839168e29e6ec6e8ed69d",
+      "spec_sha256": "29f138f2a8cd1c3aaeb594e973b364b5ecac8fd60f984cd080958f2a7735b030",
+      "timings_sha256": "c57b913ed18991de03b587c36819ef82034313e3010210e07200cdf0b3a32b5b",
+      "speedup": 3.870518485202547,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl020",
+      "id": 154,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_gated_delta_rule_bwd_kernel_dhu_blockdim64",
+      "kind": "CV",
+      "grid": [
+        8,
+        28,
+        1
+      ],
+      "merged_grid": [
+        2,
+        28,
+        1
+      ],
+      "review": "V 32→128。dh 和 dv2 的两次写回随 V 展宽，三个点积都保留原公共维。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "e3bd8c4ec6f460d7df2c064eacadcbcb6fcf35d70fa3d4c6fc38dfe400c27fd7",
+        "original_sha256": "e6486f09aef23a339e595767d38263247fa2363c438cdaa9e920c547028d3bb6",
+        "binary_sha256": "9cf3091cbd9ddb15d6c0801c82808df875de67d2ddb8bc2110ba44d8e9880f64"
+      },
+      "merged": {
+        "sha256": "6ecc9be8fd6a120fdf7b9ee5a352f7e9dc32a5ba7f9ba94437c6ee0a4dca3af9",
+        "original_sha256": "bc6081b5aac33bfe61e3dbc83ae1af0728d8e0b420f6e5806f826f60ae4c4c68",
+        "binary_sha256": "74ac98e43d1154d32741bceb1dd6e2243406100460637684fdb60c429a81a3e1"
+      },
+      "recompiled_binary_sha256": "1017597c2fbe7d59fcc66f76d0994cc4c4efa1a5d0a410f87c7f393949497a6a",
+      "spec_sha256": "ff52dad7b910f30c466587215b2bbd345d9a5e5014c5ce7bfa592e5f37f6584a",
+      "timings_sha256": "cbcc16aaba85cbb993bc7ea32c3bb5de864bf0e508c2d5d6fc0272cde5124f79",
+      "speedup": 2.910213121938714,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl021",
+      "id": 155,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_fwd_kernel_h",
+      "kind": "CV",
+      "grid": [
+        4,
+        4,
+        32
+      ],
+      "merged_grid": [
+        1,
+        1,
+        32
+      ],
+      "review": "K 32→128、V 32→128。按状态矩阵行列同时扩展，门控读取仍在原位置，点积沿 64 个时间步累加。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "e1999a8690dcbebeef2592f8bd34be5cd62d409a72b3d0485724d01f94e3274a",
+        "original_sha256": "c7729ac02aa68b378ef614634609f62ae24092493a1df568764cdfe90ba648e1",
+        "binary_sha256": "14d28d258380b5db06c8c589eba681a2f928ac1c5f05b611d7c4077ea97984be"
+      },
+      "merged": {
+        "sha256": "ee6a6cbced812b4a128e2939cbf46668e884c6410d5fdbc27a08c1ac2bacce81",
+        "original_sha256": "f7ad8bc9b69c45921e5624831c3b43d47a90fc3fc0b4ad26739a91a16328491c",
+        "binary_sha256": "185aadb248229af137614374d7157ae18b76d924943ece7cb52992e65e96707f"
+      },
+      "recompiled_binary_sha256": "14d28d258380b5db06c8c589eba681a2f928ac1c5f05b611d7c4077ea97984be",
+      "spec_sha256": "b10a2c8eaf538b368c3b2f135165b6bab0e8679cd53a3210253887860ab4b897",
+      "timings_sha256": "57e6d4cde4ba0eba91dd25e7403d73e4692b621aa47c776e847716989ad270e3",
+      "speedup": 8.654259951800874,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl022",
+      "id": 156,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_bwd_kernel_dh",
+      "kind": "CV",
+      "grid": [
+        4,
+        4,
+        32
+      ],
+      "merged_grid": [
+        1,
+        1,
+        32
+      ],
+      "review": "K 32→128、V 32→128。按梯度矩阵行列同时扩展，门控读取仍在原位置，点积沿 64 个时间步累加。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "3ed12f4dd2beb39ee7672a83cd7026c0c5e271c8a367c768c3cba31bfe227e15",
+        "original_sha256": "5e0327520446480acb9a4578c318dea062f89fc2a5daa995962b72973c89d1ef",
+        "binary_sha256": "f7cb0c3e0db0c46dfa35a8f5ad58ac8700f08b7dfba3ce7a02358708ced7bba6"
+      },
+      "merged": {
+        "sha256": "924b266f069657844b16af4ddd137272cdc5c5ca2db1560a234cba64d9f5ad54",
+        "original_sha256": "7bd3708724610aa97cba08ab269ebb5c43e1c918518b7dce48ea957f3caf23b3",
+        "binary_sha256": "49e2d574654e8da56bf0c46e075bfd7fcb232902ce04e696c4dc2e22ec3ecdac"
+      },
+      "recompiled_binary_sha256": "f7cb0c3e0db0c46dfa35a8f5ad58ac8700f08b7dfba3ce7a02358708ced7bba6",
+      "spec_sha256": "662af5e597e727990743a95bbd47763f5b7a63975b39376062cf2d9f32083764",
+      "timings_sha256": "16d70ffbbea62f8ac45e8be30763d58867463cffb0685fa9689832129ff2dc8c",
+      "speedup": 11.67594114392167,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl024",
+      "id": 161,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_fwd_kernel_h_split",
+      "kind": "CV",
+      "grid": [
+        2,
+        2,
+        32
+      ],
+      "merged_grid": [
+        1,
+        1,
+        32
+      ],
+      "review": "K 64→128、V 64→128。两处状态写回均按二维网格同步展宽，保留分片起止逻辑。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "0f17c564dccd62a203a1ba4eabf63041d5135045ed348b1c0fb336cae80d29ef",
+        "original_sha256": "bc21875ead20d56872a0af2ca6a7b1ad122d5a73dd0cc4cf833f1f22d7eaa02a",
+        "binary_sha256": "4af0d4d20c9d640c205dd67699fd6a450e69d69214c69cf2a4f171e221d3b9f8"
+      },
+      "merged": {
+        "sha256": "fef4f90aa9adfe629dcd534b2b4f0f877bd15ef69844132a2cbe41d058689423",
+        "original_sha256": "9b1ea7ea6e7b6cd099cac029aaf7e0b9c8a8b98b3149597f93acef1fec49df41",
+        "binary_sha256": "2bb5e3c8e0979b2721ce39ee80e8d61b06591bee54eea874effce7a2af464ec3"
+      },
+      "recompiled_binary_sha256": "4af0d4d20c9d640c205dd67699fd6a450e69d69214c69cf2a4f171e221d3b9f8",
+      "spec_sha256": "570548adb66dbdef6384067dde2be6d91fdb3e13d9a9cbca69d4715993dde773",
+      "timings_sha256": "94605a91def6d4db706676b1374730da50f34607ac4d0dff4a005d7828f0f172",
+      "speedup": 2.5849519358126463,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc067",
+      "id": 163,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_bwd_kernel_dh_split",
+      "kind": "CV",
+      "grid": [
+        2,
+        2,
+        32
+      ],
+      "merged_grid": [
+        1,
+        1,
+        32
+      ],
+      "review": "K 64→128、V 64→128。两处梯度写回均按二维网格同步展宽，保留分片起止逻辑。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "1fcfbb7ecf8b0ddb5c783c73dfe2ec1df54ae318fb9d4e994f1009755524ffda",
+        "original_sha256": "947c9acde0d2d371b88b5b46c30fe318429697cb4b6fb7906b2cc1d87aa85dad",
+        "binary_sha256": "add26bb2f8dba2a3e31048283d6f9f77df57ccaca45514d13bbad1c9fffc1779"
+      },
+      "merged": {
+        "sha256": "a848299ec2dc339760b90b9b8fb2bb4bc960fe4737a5542cb4ffca0f33ca4bd3",
+        "original_sha256": "624a768a1c768fbe5c559d87df6712311857ca62db4494456d03d4c4e5e04538",
+        "binary_sha256": "4edf6e519002b04ea1d42f3f75c566aeeafc72685babb550c030f63b3f8d5f8b"
+      },
+      "recompiled_binary_sha256": "add26bb2f8dba2a3e31048283d6f9f77df57ccaca45514d13bbad1c9fffc1779",
+      "spec_sha256": "7a4f2031841274fdc09fb8b44ac27200b11793662926c80b9788e806a3810182",
+      "timings_sha256": "dd6f0f1a10a8532f92e9c3b00d6f1cb58988f4b6f70f337af480ec592147879f",
+      "speedup": 2.829586813812166,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl027",
+      "id": 167,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_bwd_kernel_dv",
+      "kind": "CV",
+      "grid": [
+        4,
+        2,
+        12
+      ],
+      "merged_grid": [
+        1,
+        2,
+        12
+      ],
+      "review": "V 32→128。原 64×64 注意力中间乘积仍在原位置，V 方向自然共享，其余两次点积只扩展输出列。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "822782488321b70d431bbd827955fbcdf7d8dd4283dacdac7819480481823a74",
+        "original_sha256": "8d1e4711ca27f22b437908a51d3194fdf583f51c90d262c2d22e22c8c3e9f468",
+        "binary_sha256": "c81caa20017486ffc662076b244cd2fc39859bf2dc8ecf3fe11acfd674ae68f2"
+      },
+      "merged": {
+        "sha256": "97737b46534143b0bc96879856d641addeffc66352ab05536e914a23d94d602b",
+        "original_sha256": "09aac1ea7a869a1cb1e9bc09d48f4f196625ea033165af9157f7b9da9f6edf39",
+        "binary_sha256": "0b267d498dc290a2842760c9af448f1aecdde56219af5f7f9f465a8163ca3eff"
+      },
+      "recompiled_binary_sha256": "c81caa20017486ffc662076b244cd2fc39859bf2dc8ecf3fe11acfd674ae68f2",
+      "spec_sha256": "875ddd9a4617f5b4ca4e809035789d34a60c48143c584728a5fb3cd4ed1a860d",
+      "timings_sha256": "2ab51f612a575decad719554a35a4aeb2e2074f899047411de4e88970b47faaf",
+      "speedup": 2.5005662010854346,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc072",
+      "id": 177,
+      "repo": "flash-linear-attention",
+      "kernel": "fused_recurrent_delta_rule_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        16,
+        1,
+        32
+      ],
+      "merged_grid": [
+        4,
+        1,
+        32
+      ],
+      "review": "X 轴 F4。%p_v_18 相邻范围由 8 扩为 32，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "239e91799bc6fce3194da0adaf66875b4a99d9938d0071d6362566a7b197ff10",
+        "original_sha256": "640c2bd7b6be16e28e9b6d3c07255a17c76dc81fbadaef6bfc62d4bdd49242e9",
+        "binary_sha256": "5cb679f9f075dc0d5911c3134e9177f39b718cbc0cec2cc556c0fd30960cb158"
+      },
+      "merged": {
+        "sha256": "a02178f8ef03a2a6e23b8acce80379ea95e9b56d7939fb7022761c1c099d9ce1",
+        "original_sha256": "43e390e6ad9460970dc5de00c1f1c296be938c8c018c31b1a37a588524b7ecb7",
+        "binary_sha256": "8624c465fade549038e9e7c705e078526fef46734fbed3391a40e3318961658c"
+      },
+      "recompiled_binary_sha256": "5cb679f9f075dc0d5911c3134e9177f39b718cbc0cec2cc556c0fd30960cb158",
+      "spec_sha256": "28ed587be57233716da79644cb0777cc976821eb31554d620c84ffd89f413442",
+      "timings_sha256": "57000c6c35e4bd22f0f037f68f9e0d013ca0c58e899bc31a1da79f2e133a0843",
+      "speedup": 1.9810964830315387,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl042",
+      "id": 188,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_gated_delta_product_fwd_kernel_h_blockdim64",
+      "kind": "CV",
+      "grid": [
+        4,
+        28,
+        1
+      ],
+      "merged_grid": [
+        1,
+        28,
+        1
+      ],
+      "review": "V 64→256。状态与新值两处写回都扩展，原门控和两次点积保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "18c964f604d25f769737e895d8259190c5b51facb497f0afad5fce5a405eb29a",
+        "original_sha256": "4339735c60f573d025ac04958490180fec9670be34be622dfd4a19ff59abc9fd",
+        "binary_sha256": "a2b42b7d8563f711c20cbf4ce9ef09d5b92cfdbecf1032ca9251307016465dc1"
+      },
+      "merged": {
+        "sha256": "2481d3a378a6088e6e2d4f7978b2d1694dfa7a1ae195188d44b8578bbc9fe29f",
+        "original_sha256": "7a9bd031dfcfa75503a2680173ec11f66faf69bab6de7dbf78a03079b0c80021",
+        "binary_sha256": "37b5834578a15fdb684d3d36c8ef19523e9e388d905c2e9d8a44b05cdecb0594"
+      },
+      "recompiled_binary_sha256": "1aa5062f5fe79226a4f645d555320119807132ed85c94d3e475ecf0ac7dac97e",
+      "spec_sha256": "76deda2b4e1d2c0f24e207e774929d882329ae0263eee9a12bc468d85297c245",
+      "timings_sha256": "b084c4d30c75023c1d5b38765862576323f657935fe32b5997e8db66e3d64b4d",
+      "speedup": 2.5586911131090115,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl044",
+      "id": 190,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_fwd_kernel_o",
+      "kind": "CV",
+      "grid": [
+        4,
+        1,
+        28
+      ],
+      "merged_grid": [
+        2,
+        1,
+        28
+      ],
+      "review": "V 64→128。保留完整 64×64 注意力乘积，只给加宽的输出累加器增补同值零张量。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "5221f71d307612ddecd5bfc3eb77cf1b26485fe709a5d4c5c990854fcbb17dbe",
+        "original_sha256": "2c378ef2e3504aea698bcb2f8e617e95903b971d9318f56df04a67621e2060e3",
+        "binary_sha256": "8bcb08391f6d996a8bb9656d3735baef033e6dee3982074f245972016188a741"
+      },
+      "merged": {
+        "sha256": "83cc1e409c7890e7c43cbc423e4b136a5f58c9cecd120ccabec8fa2afac935cc",
+        "original_sha256": "ed46e50e1782cf742559341f3153b88a7529506f2b7c7754ca9b4c4c4c73538f",
+        "binary_sha256": "d8e0873d970d6173e3084e989afd5a52450656480bf98fd7eaee7a041a829bf1"
+      },
+      "recompiled_binary_sha256": "8bcb08391f6d996a8bb9656d3735baef033e6dee3982074f245972016188a741",
+      "spec_sha256": "928eed31dc5d074e42d324d5b609c2683a17587fa8b6226d61d4816f79a4f391",
+      "timings_sha256": "8ce773a5be5f0f6d491bd675bf8d7e25cc4c9162871fc6b2443c77ce0afdd925",
+      "speedup": 2.9895287498806686,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl046",
+      "id": 192,
+      "repo": "flash-linear-attention",
+      "kernel": "fused_recurrent_gated_delta_rule_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        8,
+        8,
+        1
+      ],
+      "merged_grid": [
+        4,
+        8,
+        1
+      ],
+      "review": "X 轴 F2。%o_v_3 相邻范围由 8 扩为 16，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "cb83faf5fc280ea229ba558e9d2f1c513cbde1721c15a57a49be77317d6f066e",
+        "original_sha256": "5416b462e982dec40b64bc1bf1a114de1ba9da3cb7083ee5ca2fac69d0fc97ed",
+        "binary_sha256": "ba9d58d84b76f41797cfb5207f976c3426c2ab03086a46a350e924e7e350ea60"
+      },
+      "merged": {
+        "sha256": "b2b0a1c28dc73f456fa7e0a22ad43b95562f20b6dec820457b9b8361ad297d56",
+        "original_sha256": "158d9dd12117b34de82cb13f83e0e16d8263462507260d0fdee0cc130e951eac",
+        "binary_sha256": "9f99dc4005c2af95c9361009d50439453c774943ab6259c02794f931de6e4122"
+      },
+      "recompiled_binary_sha256": "ba9d58d84b76f41797cfb5207f976c3426c2ab03086a46a350e924e7e350ea60",
+      "spec_sha256": "4c5810dfc800166e0f395134ddffc5c822d4fbd8b300916645ef07701268c46c",
+      "timings_sha256": "4fde9f83b56229115db939bbcd1cc8cb2b732ab53be888e5c74cb3cf66942c54",
+      "speedup": 2.0690554409515665,
+      "passed_pairs": 10
+    },
+    {
+      "case": "FLA046",
+      "id": 193,
+      "repo": "flash-linear-attention",
+      "kernel": "gdn_gate_chunk_cumsum_scalar_kernel",
+      "kind": "VV",
+      "grid": [
+        32,
+        32,
+        1
+      ],
+      "merged_grid": [
+        32,
+        4,
+        1
+      ],
+      "review": "Y 轴 F8。相邻头各占一个新列，列步长为 1，原时间维逻辑保留。扫描轴与方向未变。保留原计算和全部逻辑写回",
+      "mode_change": "mix_simd_simt → simd",
+      "f1": {
+        "sha256": "4068ad36fced91fd10b9f4b512818fa9311bf225006a4e0ab38e8d406a178acc",
+        "original_sha256": "61004362f000b1ca6f5bb6fdb059fe121095bfd78697120c164ef275a60ced22",
+        "binary_sha256": "06e284848770c9755472685fa6ce9c4662a2d51421ea19a9f1505993a9185b40"
+      },
+      "merged": {
+        "sha256": "f8244f0eb09b068d02b07736de74198d53a7297af7a890844eecdae13402f00d",
+        "original_sha256": "866ffe2130cec1a35f8d042c27faa0f9abc7dd2a5775bd847fa5cb8987886c72",
+        "binary_sha256": "e5cf7fcd8652b20721224020b0b1e2fb36580fcf841562e74e3608933a4b64fe"
+      },
+      "recompiled_binary_sha256": "06e284848770c9755472685fa6ce9c4662a2d51421ea19a9f1505993a9185b40",
+      "spec_sha256": "8bc7c97be1f81d1ca8669d54fd06e6ae5b1e615b6eb7d740f67a16d18ab83c86",
+      "timings_sha256": "01202b96c64dbd95085c705609b96cf04ac514e2c2ca37c49c34eb330efdbff2",
+      "speedup": 4.576381975134767,
+      "passed_pairs": 10
+    },
+    {
+      "case": "FLA268",
+      "id": 194,
+      "repo": "flash-linear-attention",
+      "kernel": "gdn_gate_bwd_kernel",
+      "kind": "VV",
+      "grid": [
+        128,
+        64,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "Y 轴 F64。相邻头各占一个新列，列步长为 1，原时间维逻辑保留。每个逻辑块独立归约。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "7cea2c65ac917fa4365ca9dc59785b82c08deac56cb88803b313f78451f7b38f",
+        "original_sha256": "2c2ef3c4c9f1d5f42dc4e1fe8aaacb6633bf695c0c472705b5da5f10a046b404",
+        "binary_sha256": "f194059db93f74046d6a25a802252c236f051f48495b446c26ab38e50cd1dfa6"
+      },
+      "merged": {
+        "sha256": "f0050407d0d147ca7e32bef100cd0b28194d540f4a31fc94997d41a4c00caaea",
+        "original_sha256": "771479b6d11cac7f98a32cce1a6f20a8f46c282854111c6d7b16ca6dcd33d9ff",
+        "binary_sha256": "99c92f70ddadfbd2512d992801da5be1fe7b9813bc0bbf0b99f60a46641480be"
+      },
+      "recompiled_binary_sha256": "f194059db93f74046d6a25a802252c236f051f48495b446c26ab38e50cd1dfa6",
+      "spec_sha256": "378a2a6c2255a59f14ef13c9ef0b9b1c75667b8ba38b959ba7081cde15123fe5",
+      "timings_sha256": "ee5da44cb57bf80d4a4af132a576c8d4cd69f70d0faf1cba718a5838dd06bdb4",
+      "speedup": 10.570366863146642,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc076",
+      "id": 195,
+      "repo": "flash-linear-attention",
+      "kernel": "gdn_gate_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        32,
+        64,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "review": "Y 轴 F64。相邻头各占一个新列，列步长为 1，原时间维逻辑保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "d7d9362f3baf323c007ed91522e77de7df8b734a30bd32f4aa9156ac6891ea2a",
+        "original_sha256": "42b1360d9c9c80890da165456a5e4189b5558ada1bff861aab668b083d58402a",
+        "binary_sha256": "a975d6e9b357ad50edeb969f9661a3fddafc33280deb0c8cd1989a47e2282ac2"
+      },
+      "merged": {
+        "sha256": "7a784e9403bdbf150f6e72743d378c4423337b2bb225a67dad4b6051f80d0017",
+        "original_sha256": "77fc9995b8ad6625a1aea278531341204f798cad6efb5ae2065377994452927e",
+        "binary_sha256": "ed72cba008eaa554a23488619de5d905c268a74b1d5caf1aa9ed9597f875d45c"
+      },
+      "recompiled_binary_sha256": "a975d6e9b357ad50edeb969f9661a3fddafc33280deb0c8cd1989a47e2282ac2",
+      "spec_sha256": "2d469bd3ea1e73ed7f904a1085383f5ca0ad09a4931c5141f45349a39e20bad4",
+      "timings_sha256": "b48650ea61e2d08c2c79d2a479a1c0852c79890941d3f282510071660b4d4f9c",
+      "speedup": 7.6523152008589,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl051",
+      "id": 200,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_oja_bwd_kernel_dvwg_h",
+      "kind": "CV",
+      "grid": [
+        8,
+        1,
+        28
+      ],
+      "merged_grid": [
+        2,
+        1,
+        28
+      ],
+      "review": "V 32→128。dv、dw、dgv_last 三处写回随 V 展宽，两次归约均保留第 0 轴和原长度。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "cbf86991769c75b2e7d9a0ea9edcb5da0b5614c9ab2a26d38654a3aeb210fddd",
+        "original_sha256": "63aff850728319f8d37039046415e0c2552762c91518670ab79ab1606112598f",
+        "binary_sha256": "200952b700df65bedb1c671dad0ad7b9646e317811893086eeb1c2ced1474ea1"
+      },
+      "merged": {
+        "sha256": "e7483b5b4096c36bfef30a500eb505ffbeda6b1c3b4b79270ee853cdb15c4ea6",
+        "original_sha256": "33a929e68a7a97b365f744fdb98c60b3a046c224997143585294fe6f24f7ea70",
+        "binary_sha256": "44c1ad6701deab9fbb3aae2b3699356dbef59abe059e9b3cbf2a2a7d7c38a128"
+      },
+      "recompiled_binary_sha256": "200952b700df65bedb1c671dad0ad7b9646e317811893086eeb1c2ced1474ea1",
+      "spec_sha256": "d03a722492d79ca83a8e2b9f2a0f59a5596a4748ec9d0a90264b7493835ce4d7",
+      "timings_sha256": "f5b2e5cdab5b91600017ef1be55bb98189f7f8c8fbbe268643450f31e4edea8c",
+      "speedup": 2.2166335372580823,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc084",
+      "id": 218,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_dplr_bwd_kernel_dhu",
+      "kind": "CV",
+      "grid": [
+        1,
+        8,
+        16
+      ],
+      "merged_grid": [
+        1,
+        1,
+        16
+      ],
+      "review": "V 16→128。三处写回均按 V 扩大，状态初末逻辑和三次点积保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "ab1e599f328c629477d4af964c3ea046b523b0ac8c19d60a6df08decffb297f6",
+        "original_sha256": "b41b2a14a4c02b7b34eeb5563199eb3b30435132264d4e099bc79f27727b0f1e",
+        "binary_sha256": "03f153969fd524a7b6348118b5d78b2d3ed48ea95a68c10349ae7bd17bc4238f"
+      },
+      "merged": {
+        "sha256": "d8245a264ff1e1372cf1e6e5e896426d994042d8341abf412c51c9ac0075de0c",
+        "original_sha256": "f0824c99e01136a3d747807dd88b511cbd88cfdbdbbe4f8273da6b1414d9f3a7",
+        "binary_sha256": "93b9d2f2f08c6c24f0a7616641fd33dc3fbd17eb301df0e5f07106a740476a56"
+      },
+      "recompiled_binary_sha256": "03f153969fd524a7b6348118b5d78b2d3ed48ea95a68c10349ae7bd17bc4238f",
+      "spec_sha256": "c26c9d67b037dadf5c350b7546836bbd3028fc99ee15640dba1964647cf6594f",
+      "timings_sha256": "bf43f0114cdb812d1086fdcfc0b17135b2e46c803852528b1331cf46dcd37d17",
+      "speedup": 3.5165965857078105,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl063",
+      "id": 219,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_dplr_fwd_kernel_h",
+      "kind": "CV",
+      "grid": [
+        1,
+        8,
+        16
+      ],
+      "merged_grid": [
+        1,
+        1,
+        16
+      ],
+      "review": "V 16→128。状态和新值两次写回随 V 扩大，三次点积均保留原公共维。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "be97777f9239dda359fe8989c096aba7d6174734a90c0cc7797bb0c2e6b6ecc1",
+        "original_sha256": "a5749d9ea963007907018ba576c5f2c4459a916b8423d61666dd2bc6e14e0177",
+        "binary_sha256": "80ebc97c7924324be6431f9fd34b6e5ddaf54b43cb0e0242916c15fcbd70f7a5"
+      },
+      "merged": {
+        "sha256": "31421b894cf0c94e4207aedc0c985ad3b71a4cee4452da268ed62db6b06981f2",
+        "original_sha256": "d7877864dc5ee136d61581b802e2d0776fdd0737f5f3850bded65b656e42f94d",
+        "binary_sha256": "33b6b9486034dd8b02ba0c4f5f48fa7454660945d379625668c9f2cd572892c2"
+      },
+      "recompiled_binary_sha256": "80ebc97c7924324be6431f9fd34b6e5ddaf54b43cb0e0242916c15fcbd70f7a5",
+      "spec_sha256": "5b08cd16d0f19284d90b7d2056f2f4abe87057fd5477607295c6bb1958d6f812",
+      "timings_sha256": "11aaf39b9ad4a6b040eaa6cd4ba6e36a69cc97b053d3c5177f36d84cfbcbc413",
+      "speedup": 2.4021822425133728,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl064",
+      "id": 221,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_dplr_bwd_o_kernel",
+      "kind": "CV",
+      "grid": [
+        8,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "review": "K 32→256。K 为输出列，四次点积的公共维仍为 32，三次归约仍沿第 0 轴且长度不变，五处写回全保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "8475b21ce6f8fcbfe6f8650de349eb65106d076fea20227c3f5832d20b5f83e2",
+        "original_sha256": "0fbeb6a9a697fb8be71954163f54a647f25ec5e175ac4aa9497dd4243023d69f",
+        "binary_sha256": "2faa70d1ca0196649e1baef4e5c1098d9a6c49449c56e8b78750d1fe589635bc"
+      },
+      "merged": {
+        "sha256": "be89e72a8bd22c01d436f70d6b433f52163f77cdbe5338f691fcf51d627044f7",
+        "original_sha256": "9f005fa3006588d7f9e178525712ca7a66b81a2eba9cb12750dba34362fef509",
+        "binary_sha256": "eef656f8c5183370dda1f450f1a6268a8fe17511843ea476ef127adeeeb47431"
+      },
+      "recompiled_binary_sha256": "2faa70d1ca0196649e1baef4e5c1098d9a6c49449c56e8b78750d1fe589635bc",
+      "spec_sha256": "ecc87e970715d9cb951b419b0448a701c86d15eade3677d1876cf38be8a88dc8",
+      "timings_sha256": "11d3080d77985cf5ca8956f755551a40ebdf17df51d95e299a7c2f43dd8cba72",
+      "speedup": 2.7846262682909746,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl065",
+      "id": 222,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_dplr_bwd_kernel_dv",
+      "kind": "CV",
+      "grid": [
+        8,
+        4,
+        28
+      ],
+      "merged_grid": [
+        1,
+        4,
+        28
+      ],
+      "review": "V 32→256。只扩展 dv 列，两次点积分别沿 32 和 16 累加。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "2f888dcbbdb1208528107cb2f472d2c1affde4bcba566e4c7ac2ff383ab264a0",
+        "original_sha256": "8504cb23973a710378edbe4c6f7fbd7470cc5f4389b21980f11859fb41eca478",
+        "binary_sha256": "5da1a40c81dba0c889a7feeab96cbc704c304eafda4df9c82a8a3415e7eccf8e"
+      },
+      "merged": {
+        "sha256": "25839aa76ee1ea6cc0099976b404a3a86c12fdf1b6785e7fc8099c041804c10c",
+        "original_sha256": "b207a8e4a8b15d02958a3716988943c1ec6b002865249ff7dab1ea315353685a",
+        "binary_sha256": "d2d32a72d154d9ec9147ebc07b7011dfab6b643604b2e632f418c1ce33ca98b4"
+      },
+      "recompiled_binary_sha256": "5da1a40c81dba0c889a7feeab96cbc704c304eafda4df9c82a8a3415e7eccf8e",
+      "spec_sha256": "e31b8c24d33a954957e67fe943273635f3be0e0dc95af2c8446783a82bc66a65",
+      "timings_sha256": "e53b003f50141e45227597d027551f6d6694235356e878802686e8366c22d35a",
+      "speedup": 3.2987987336561986,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl066",
+      "id": 223,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_dplr_fwd_kernel_o",
+      "kind": "CV",
+      "grid": [
+        8,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "review": "V 32→256。只扩展输出列，保留三次点积和原边界条件。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "dd0d5c49aafe5852aecb7500b02df0541a2ac24ea15d72f220a3c5b573c42c95",
+        "original_sha256": "d9a5b543fa4f3bdf4f697fd19a7ea1f85ab32b6048cb0931dc50f0c9d6d7946a",
+        "binary_sha256": "3d0c9111bdcee6236d739e91a46e0130b79246e3d5e7a111875ffa3278d6f2cf"
+      },
+      "merged": {
+        "sha256": "948d2f36a267f018c91d0d9b4b1cdd2d8fe5926ea2e34819ac478d25eecb4335",
+        "original_sha256": "744600975d647cd27fa99eb11f139485ce2b4c5bac97e5d31ee31ce973abd54f",
+        "binary_sha256": "803e258924a9028bb13c62d295adeae21167bfa93e454fed623b84bd02d64f52"
+      },
+      "recompiled_binary_sha256": "3d0c9111bdcee6236d739e91a46e0130b79246e3d5e7a111875ffa3278d6f2cf",
+      "spec_sha256": "f987d673e56f093968f1da83f73d08ee111ce38a33c32ef79c3a0231ef735c73",
+      "timings_sha256": "7b55cfa26de06cc8b7c26178e34c4d38567844b315998a45683aa7ceab161eef",
+      "speedup": 3.914630144295669,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl070",
+      "id": 229,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_generalized_iplr_delta_rule_fwd_kernel_h",
+      "kind": "CV",
+      "grid": [
+        1,
+        8,
+        16
+      ],
+      "merged_grid": [
+        1,
+        1,
+        16
+      ],
+      "review": "V 16→128。状态和新值两次写回随 V 扩大，三次点积均保留原公共维。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "6837114b04a6a60c57ee04a639509904a37ed24b227aa3ec9594f1dcf010db54",
+        "original_sha256": "4a20e54f7bb6de9a561124ba4c69b1479631f4c646ddb35b4b81ed691086b493",
+        "binary_sha256": "c0809d6d58b6cc9dfcaf160ca784050ccc7a2e8626984cc70190dd43f8affc69"
+      },
+      "merged": {
+        "sha256": "0b2041236c076b362104e58a655bcf124c6ad98dd8d6c141d7bebf847c364ede",
+        "original_sha256": "382d09e398ea4c0199f9b555eed092d9465fae2ba2cc012c61d2237203dc0dd6",
+        "binary_sha256": "cf41d0debc449ae8f93c9fc1c2ba19d28d2eaa93ac7a2de10cb39289690c843b"
+      },
+      "recompiled_binary_sha256": "c0809d6d58b6cc9dfcaf160ca784050ccc7a2e8626984cc70190dd43f8affc69",
+      "spec_sha256": "e4c2c06928d796ca04be41349167a020098b6c433cc3b6e434764bd795c269e2",
+      "timings_sha256": "6ca564ba99b0a71b893dbb6ba52d216a5ae3c829cdd167322cd55cb98348edd1",
+      "speedup": 3.244924655890851,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc090",
+      "id": 243,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_gla_fwd_A_kernel_intra_sub_intra_merge",
+      "kind": "VV",
+      "grid": [
+        32,
+        4,
+        64
+      ],
+      "merged_grid": [
+        32,
+        4,
+        4
+      ],
+      "review": "Z 轴 F16。按原头编号增设首维，输入及输出跨头步长 16 和 64，原边界轴顺移。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "96e5556cf530f72464bb41ec849c8ce0c65aa6433a536cfea2e482fa50111d10",
+        "original_sha256": "0e307050f474bb7ef5325a47d069aa3db07ebadba76f517d6b07e8eea911b10c",
+        "binary_sha256": "fcb1c7b08d55540392d0a29a4198a87151903737dd67b8e63ce6a789895bd051"
+      },
+      "merged": {
+        "sha256": "c6d040cd41705028bac86914ba8656a40673c09d250a2a2b264f58494e9be3cb",
+        "original_sha256": "5e5130a2a03901948fdc655970ec5c42a7f23ed545ea2636ac588ec9cc72643f",
+        "binary_sha256": "9bc49f378bc56c1ceec126bda255d29d527ca172c5ac11e146a59a0f60c5d185"
+      },
+      "recompiled_binary_sha256": "fcb1c7b08d55540392d0a29a4198a87151903737dd67b8e63ce6a789895bd051",
+      "spec_sha256": "d72ec4176101357a0376cad0af2c81023435c629546cd544f9af1e1d2ef5d24a",
+      "timings_sha256": "d0533a696e4a121773004137c6b485b130ae7618388ce57714f99ac0eda81f0a",
+      "speedup": 3.0173020677186266,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl085",
+      "id": 247,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_gla_bwd_kernel_dv",
+      "kind": "CV",
+      "grid": [
+        8,
+        2,
+        28
+      ],
+      "merged_grid": [
+        1,
+        2,
+        28
+      ],
+      "review": "V 32→256。扩展 dv 列，门控、掩码和两次点积保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "89520ff95de831ae4038e2307759f4e36a264a45d6a4f8345eda9cc0e7f35f47",
+        "original_sha256": "c4c0194c98187202fc72fe884c22e258334a7adddc2335dfebff811cc3ed1a08",
+        "binary_sha256": "25c884d19b1773e767e8866e287b11f73668e8e2826ceb0ec1ee79ba1ae4aa0d"
+      },
+      "merged": {
+        "sha256": "ebb7c8c99a592316a6d053fd635a84ed647acfa571bfcf91c236830a8d642cd7",
+        "original_sha256": "2b6f4917754a3ac533192d3b084f684373d7578ea69b35623fdfaa5580886a9c",
+        "binary_sha256": "3e761ccc94a84b34d93b25d0c9d064da5e4316a8bedae7139f1f589d2b0b29fb"
+      },
+      "recompiled_binary_sha256": "25c884d19b1773e767e8866e287b11f73668e8e2826ceb0ec1ee79ba1ae4aa0d",
+      "spec_sha256": "4894b50f49420ac109e3b1a8d57790c742cf71b27ef8881d5b3323ef005df7b8",
+      "timings_sha256": "a57082260bd41f5228dc42e4c49e518baf1d8e4734a3551c48f4ab9b5f4e502f",
+      "speedup": 2.3758209698172923,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl092",
+      "id": 255,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_hgrn_fwd_kernel_h",
+      "kind": "VV",
+      "grid": [
+        4,
+        1,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "review": "X 轴 F4。%o_d_1 相邻范围由 128 扩为 512，沿用原逻辑块偏移。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "c5ffb47d72264207cfa1567148e9d9767ca9222a9bea37b7a3e9aeb5140ce387",
+        "original_sha256": "8b9d2a160997b11b53dcab7f3a10c55673b4664ec0638ca27cb6748d85f9d33d",
+        "binary_sha256": "de6ab70529108bee18b0e386dc8e02d33f13fdf953e8268b09c220364d561bb6"
+      },
+      "merged": {
+        "sha256": "3179f52200eb810ee276f5292ae72481ffa55d0e10ec22f1f7e772baab1f1305",
+        "original_sha256": "03ee86c16f07e713b798255e1d36f55a6661ad1983382730e1dc8f1462bbcac7",
+        "binary_sha256": "bd33c2582d2cfe3eb1f0d800e431656e817f90b51431d399c22a433b24de639d"
+      },
+      "recompiled_binary_sha256": "de6ab70529108bee18b0e386dc8e02d33f13fdf953e8268b09c220364d561bb6",
+      "spec_sha256": "b98ac0cf0364ca8189e0f8498f22b182773b7eb2f517ab02f694daf271eb2494",
+      "timings_sha256": "69aaa123b3781510819c4b1d9b8d8e0620792b85ea7acce6d16f40fc48836f3f",
+      "speedup": 3.6826682326807574,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl094",
+      "id": 257,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_hgrn_bwd_kernel_h",
+      "kind": "VV",
+      "grid": [
+        4,
+        1,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "review": "X 轴 F4。%o_d_2 相邻范围由 128 扩为 512，沿用原逻辑块偏移。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "fec5c4178893ff0e0e78c2421fe8b55c761ec1ec6e1994a744a0deb830ad096e",
+        "original_sha256": "bbe7a85f48927b6047c8411b566e51f28217f09e4546d21238a7f0b7fb91a061",
+        "binary_sha256": "43d94ab012a87056d2ca7d4f581145c03f7225699e34d09fd41a7e29bbfec447"
+      },
+      "merged": {
+        "sha256": "833a042c07a7e41019648e9834c854e80a8e95b85043e8eb8d3f88c09123b840",
+        "original_sha256": "38ad8e17af47857e9869d82f7c08406d9535b58c51d49887f72e8d46a7261ac0",
+        "binary_sha256": "26f394d1540e9618201d9006b240e6522f98f0d739f402c27eb9d4f31c60bf91"
+      },
+      "recompiled_binary_sha256": "43d94ab012a87056d2ca7d4f581145c03f7225699e34d09fd41a7e29bbfec447",
+      "spec_sha256": "eab0554ae210205c3cfbc0d8031db018e2ba96c04a1faeb7159b4e68ca0e8371",
+      "timings_sha256": "1c92085de0b7c0d049f81fbaed209d4090e14cff0a36b7f22e7bf713942661ad",
+      "speedup": 2.940009636543473,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl096",
+      "id": 259,
+      "repo": "flash-linear-attention",
+      "kernel": "fused_recurrent_hgrn_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        4,
+        56,
+        1
+      ],
+      "merged_grid": [
+        1,
+        56,
+        1
+      ],
+      "review": "X 轴 F4。%o_d_1 相邻范围由 128 扩为 512，沿用原逻辑块偏移。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "bd1156bd699c233e8c5f22c098358cf2a1e1df2237f2b7a3792e6922256832e6",
+        "original_sha256": "2afdb368135b1fa32e81aa2958bcf198ee917a3e45ee1d398dd030d786d4bd2a",
+        "binary_sha256": "0bbf70ca7d5da7a7f379906020fee068b8222a5e6e77cf98ee8ddc6f0f1f7477"
+      },
+      "merged": {
+        "sha256": "713c17e81ba624d56afa8730e7eb28cddeeeb3d57d08411d6102b5157156da38",
+        "original_sha256": "db82ff9e6c2e0f6c3deba69c1bf4148b283f15a7718d44f460387b14e8b6f337",
+        "binary_sha256": "171ff142a6572558b51da502778851f3db96fc9534bce54f82d53e8e9be8df7e"
+      },
+      "recompiled_binary_sha256": "0bbf70ca7d5da7a7f379906020fee068b8222a5e6e77cf98ee8ddc6f0f1f7477",
+      "spec_sha256": "46449de1a457ff67b856e6706680a5bfa4f7d655f5eab43c673a8b2d7c67ebd5",
+      "timings_sha256": "5b230657f3def7b99fd8a4c6f686ccd6b2c123156b789ed0ddf07fb4b6618515",
+      "speedup": 3.5026258295503823,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl097",
+      "id": 260,
+      "repo": "flash-linear-attention",
+      "kernel": "fused_recurrent_hgrn_bwd_kernel",
+      "kind": "VV",
+      "grid": [
+        4,
+        56,
+        1
+      ],
+      "merged_grid": [
+        1,
+        56,
+        1
+      ],
+      "review": "X 轴 F4。%o_d_2 相邻范围由 128 扩为 512，沿用原逻辑块偏移。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "b3a4c9e466ba2cf38223947b4c88b5f4a66aca61d1abd1786dff830e28346a82",
+        "original_sha256": "9e8f5b75bb9e9887ad0f8c722c86a7f1b5bbe18efec367142568d452eba25735",
+        "binary_sha256": "049039fc046123a299a07c76d8fa87e45346b8371a3ac12588333c750745e3ba"
+      },
+      "merged": {
+        "sha256": "f5a38b126487e67dc160f4b891fd809b29b653e1267ee26fc6ce1de98646e5a3",
+        "original_sha256": "38c5b9f948077e27be95c8b389338175b9703aa4b723fa6d8d0317f8ecf33837",
+        "binary_sha256": "9f5b5b829ed921b6d92f140323f4e9f616403ead2e39cbc8627e8cf795f74b76"
+      },
+      "recompiled_binary_sha256": "049039fc046123a299a07c76d8fa87e45346b8371a3ac12588333c750745e3ba",
+      "spec_sha256": "870ccc811e364076b5afb50d585e45696f153dbd46b568dfbf885463c0d130eb",
+      "timings_sha256": "4ebd06e72cb0676ac119f9bf4e1a7a59d6e2096836992dd7ab0823d028ccebc4",
+      "speedup": 2.2693673684019426,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc093",
+      "id": 269,
+      "repo": "flash-linear-attention",
+      "kernel": "kda_gate_bwd_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        16,
+        1
+      ],
+      "merged_grid": [
+        512,
+        2,
+        1
+      ],
+      "review": "Y 轴 F8。八头独立计算，每头步长 16，归约与边界轴随首维顺移。每个逻辑块独立归约。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "2a8eedb60ce69dccc8b5a98da63acecae29fd4c6a23053f252395346eb490f46",
+        "original_sha256": "d8444258479af46d25e1c20a0181da25c804680876179cc434ac379bbbc10a1f",
+        "binary_sha256": "476aab5b45db60c5cbdd7e601673601012eecc8d9f6076785987da828af7aafa"
+      },
+      "merged": {
+        "sha256": "5d430b842c29f76626a9002bd0af3752577b372570709a621405788bd4861a71",
+        "original_sha256": "035610b6aa1037037658d4b74e8ffb18cf5e7f0c44e57bd9e2f60c0cb76f7003",
+        "binary_sha256": "49d1de959b8b0031423d1552c9d81c2537242bc1dee6500387bdfe4ea683c0f9"
+      },
+      "recompiled_binary_sha256": "476aab5b45db60c5cbdd7e601673601012eecc8d9f6076785987da828af7aafa",
+      "spec_sha256": "8a6f453833a1c73e1f347ffd6735f0d51dd31a230f7bfdd416bae13bd85303bc",
+      "timings_sha256": "61ea154737c85d0c25a0871bcdb44bf37562af0592bfe0343de04f5b43152f6c",
+      "speedup": 3.386129445817151,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc094",
+      "id": 272,
+      "repo": "flash-linear-attention",
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "kind": "VV",
+      "grid": [
+        16,
+        32,
+        16
+      ],
+      "merged_grid": [
+        1,
+        32,
+        16
+      ],
+      "review": "X 轴 F16。沿连续特征维扩展 tensor_ptr，原偏移、步长和边界保留。未扩展的载入与合并轴无关，原值自然广播。扫描轴与方向未变。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "aeefa84cb5bb1fcbd60c25d3fc8dc32341c3d0d4dbcc7593b27dbaba76561952",
+        "original_sha256": "3d4fc67c0d4d8540b8d30d2533f633cc5f59dcaf2f531d98f3c083a7835a06b3",
+        "binary_sha256": "8353e2a83c884ec86eab5dc931993f6c27a6b9eea7cfc7eb1626e71dcc535f3c"
+      },
+      "merged": {
+        "sha256": "31ebba605f651a2b89bf4ae6279a97171a5b4b5ba5f168b86c8e849c15b57b1a",
+        "original_sha256": "acc0ccbd41cd5b849c4a2b75846e54101850901888bab0b1e1934db0b7995f50",
+        "binary_sha256": "e4960e830295fc038143fe09c069e6cd01102d0db6ec133a5984fa180572abf8"
+      },
+      "recompiled_binary_sha256": "8353e2a83c884ec86eab5dc931993f6c27a6b9eea7cfc7eb1626e71dcc535f3c",
+      "spec_sha256": "09121275968c484746b4dc502190800ab3987c7de87725dfae5b30f3d746a013",
+      "timings_sha256": "ac49415e08ee55bd90ae6ac4d68b3adbe90da43ff1b4dd58e413f1ad03c688d3",
+      "speedup": 2.561113913871986,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc105",
+      "id": 318,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_rwkv6_fwd_A_kernel_intra_sub_intra_merge",
+      "kind": "VV",
+      "grid": [
+        32,
+        4,
+        64
+      ],
+      "merged_grid": [
+        32,
+        4,
+        4
+      ],
+      "review": "Z 轴 F16。按原头编号增设首维，输入及输出跨头步长 16 和 64，原边界轴顺移。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "21e1a01e64373c5b4b3bca8e1237bdf2379a095b484bfd03e56bd2cad9fa24af",
+        "original_sha256": "696aa301939773aaca3cb964a2e0f2439da50ad3d5b7ff60346d034e68afc540",
+        "binary_sha256": "532710e0b199e8ba773b65e7a01db3d9d1f21c1752a22c72a29d590d33c44bc6"
+      },
+      "merged": {
+        "sha256": "07d1d923182c0fc70692cd0ed470932949df957f22043d5fb8a2c550a34a0db3",
+        "original_sha256": "c0507457eb49ccd2cc3abb17f2e40cd60a2e7a31f8f8430c928860ba543f80b5",
+        "binary_sha256": "2a45200a67e0439fe38e11431f5259e7c5a5dd00df2c1f85827fe3c835291c96"
+      },
+      "recompiled_binary_sha256": "532710e0b199e8ba773b65e7a01db3d9d1f21c1752a22c72a29d590d33c44bc6",
+      "spec_sha256": "d72ec4176101357a0376cad0af2c81023435c629546cd544f9af1e1d2ef5d24a",
+      "timings_sha256": "2e6ec2b0efc0bffa2b9d36076cd4726d8c2180a7bc2556fa63cfadc571deea15",
+      "speedup": 2.5370059955013096,
+      "passed_pairs": 10
+    },
+    {
+      "case": "fl142",
+      "id": 319,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_rwkv6_bwd_kernel_dh",
+      "kind": "CV",
+      "grid": [
+        4,
+        4,
+        32
+      ],
+      "merged_grid": [
+        2,
+        1,
+        32
+      ],
+      "review": "K 32→64、V 32→128。K、V 分别对应状态梯度矩阵两轴，原 64 长度点积和门控边界保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "82309e5560adce6e0e214bf4cbc543ca5f8da4773bfb70f02e78ee56f5092ce5",
+        "original_sha256": "1f22d5057e38fc2b8b9e13d8ce306ee13cad60344ac4199c5903a6edcdb86e4a",
+        "binary_sha256": "d1c227a5ed185287c88c8f46e51f76be6943ada5531cbf0cd5989608d20ffb01"
+      },
+      "merged": {
+        "sha256": "b779d5cd5017f7e0bee1ead651db5640ec3bb13095cb3dbc951fc0ff1c610661",
+        "original_sha256": "16c5a33f6965ef7bc01933da664adab1429e59a6bb948491f9695dd31d461091",
+        "binary_sha256": "f9e7a3ec2ad24c7833bc6c45933852780a7be7b655dfec36c52c50b91e5d6605"
+      },
+      "recompiled_binary_sha256": "d1c227a5ed185287c88c8f46e51f76be6943ada5531cbf0cd5989608d20ffb01",
+      "spec_sha256": "25b820135dd5a151f053c37abf9d86f6fa3fb2bca09bb60532ea6fe9ce3a19db",
+      "timings_sha256": "ac740562e86d715144713b0fdf96b9839dcfe23f0bbcd82b2923790b91beb091",
+      "speedup": 3.873300991730228,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc107",
+      "id": 322,
+      "repo": "flash-linear-attention",
+      "kernel": "fused_recurrent_rwkv6_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        8,
+        1,
+        16
+      ],
+      "merged_grid": [
+        2,
+        1,
+        16
+      ],
+      "review": "X 轴 F4。%o_v_10 相邻范围由 32 扩为 128，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "a48d48b6108ff13251f2eab5583fd944663e9cb1b8d668586c22a1878bb48c85",
+        "original_sha256": "483f29f6267d044a8c9acc25c57503df516530052ec07534fc3c0a126ea3e573",
+        "binary_sha256": "b265beded4dfb6d6711a496e2a6d6a7adc78404546fa1eadcc8f5119e69ceed9"
+      },
+      "merged": {
+        "sha256": "2a9bc024e151f221e75137f2fee2c2118b4df158622849457ca9bd85d57fc4b2",
+        "original_sha256": "6502e2d65e5f6e6abd3fff2d397d558aad51e3338684daff4d8254f136dbabea",
+        "binary_sha256": "300e567af621878414f5aebd85205532f2c5135c20ff5f0355232c0b41095fba"
+      },
+      "recompiled_binary_sha256": "b265beded4dfb6d6711a496e2a6d6a7adc78404546fa1eadcc8f5119e69ceed9",
+      "spec_sha256": "2bf0b683bb2c53e90bd8655c69dc770ceb36fbec788cebe97aafb1e5bb49afd6",
+      "timings_sha256": "b189b100a793ec3bbfade38a68f07549f90558dbeb9e01752b4c6376fc34b737",
+      "speedup": 2.2554405493440144,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc106",
+      "id": 323,
+      "repo": "flash-linear-attention",
+      "kernel": "fused_recurrent_rwkv6_bwd_kernel_dq",
+      "kind": "VV",
+      "grid": [
+        4,
+        16,
+        16
+      ],
+      "merged_grid": [
+        4,
+        4,
+        16
+      ],
+      "review": "Y 轴 F4。%o_k_7 相邻范围由 16 扩为 64，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "37d0f7b5f3b893f3215341ff0445366ca6fc2d18b1e871c1aa0040e7c72d9af3",
+        "original_sha256": "f5af71be4b4b7eb0dda8756d6dc5372c313133def02777bb564ed7b626a4942a",
+        "binary_sha256": "e56fefe6dd406fdc5a982cd18eab1e27b3523f3fd6df76029972da1112b03382"
+      },
+      "merged": {
+        "sha256": "4cb5c445c6b07ab63fece0824ac886332c7b7f60573c3fc71b8d6b1197d67f41",
+        "original_sha256": "2a7c1ca061d215e1f6c7665c6464b855985b405b61f6f78fb3489356ab896218",
+        "binary_sha256": "8550d41815d584fd115553f6157d68e4dff92f00349bc96bcc5ca3d6628114a6"
+      },
+      "recompiled_binary_sha256": "e56fefe6dd406fdc5a982cd18eab1e27b3523f3fd6df76029972da1112b03382",
+      "spec_sha256": "78d66942dc0161640bf4dec3204e8efea2d4e15cfa95307bf49e99c793a1e5a6",
+      "timings_sha256": "a3c616dcc26ecce719d2a66d80016801679af905bc25c1a5d6eaec270386a4ee",
+      "speedup": 2.3459783684054507,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc117",
+      "id": 333,
+      "repo": "flash-linear-attention",
+      "kernel": "k_update_fwd_kernel_short",
+      "kind": "VV",
+      "grid": [
+        112,
+        32,
+        1
+      ],
+      "merged_grid": [
+        112,
+        2,
+        1
+      ],
+      "review": "Y 轴 F16。逐个恢复组内 PID，并行扩展各自的数据与地址。未扩展的载入与合并轴无关，原值自然广播。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "13289c7eb72e4f64ce56e5ab3005ecd712859d7abe1abf0f5495b2212510c2c4",
+        "original_sha256": "606a2d41bc3f40043d7b17de0bfeeed631633f701ee0fb59610b8f18d1c5d04b",
+        "binary_sha256": "7d63744a3125621113050036152e079fdb8ae5f0b43afe128b6ae4dd12919002"
+      },
+      "merged": {
+        "sha256": "e6b5d5b46f4d24d5f2597bd90807dca791fc50c62609185e0dd5f3d48b5f907d",
+        "original_sha256": "a8de467af2fb22a7b67ac1f01ea90cc760fca9682ed57c8dad67eb64482da59a",
+        "binary_sha256": "d6c3a2d18d56613d3797306b7593f0b7437c374862bd4b2f86244946eb89bbea"
+      },
+      "recompiled_binary_sha256": "7d63744a3125621113050036152e079fdb8ae5f0b43afe128b6ae4dd12919002",
+      "spec_sha256": "01c0e1b503f64af7d492135d918264550bf1818fb8e35753822621d118a44fef",
+      "timings_sha256": "945cfc2b085faa55d1da2521fa040e9f835749e7dfb1c46a573e0f1f50ba0ccc",
+      "speedup": 10.713202118863284,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc118",
+      "id": 334,
+      "repo": "flash-linear-attention",
+      "kernel": "k_update_fwd_kernel_long",
+      "kind": "VV",
+      "grid": [
+        1,
+        64,
+        8
+      ],
+      "merged_grid": [
+        1,
+        64,
+        1
+      ],
+      "review": "Z 轴 F8。逐个恢复组内 PID，并行扩展各自的数据与地址。未扩展的载入与合并轴无关，原值自然广播。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "81434262d1ee5eb3cc731c9f2e5c009e160a41da3eaf201a10e3c9871cc5fe4a",
+        "original_sha256": "79f1a7106f3dc901a693dd329b58836998cb285e8d6e45a2992db55eb765af66",
+        "binary_sha256": "b651925a2eebdc537a813bece54cdc695ea194a579cd397bbb8292edd9133987"
+      },
+      "merged": {
+        "sha256": "3e2383efe7bf409bb36d81f92686fcabb1e38375cba29249d48db566da34c215",
+        "original_sha256": "9c5235c40efef0bd835d67ccf831dad5b93e10d88867081ba7c90c06080224b3",
+        "binary_sha256": "1cebe30dee049e1dc9c71af3dd50199e43f1e406f8b1af3e89965f1806e16f84"
+      },
+      "recompiled_binary_sha256": "b651925a2eebdc537a813bece54cdc695ea194a579cd397bbb8292edd9133987",
+      "spec_sha256": "361ee2af320bae970645cd473ea42a4c8b49f6ce02a876f48f0e6f550aca6cce",
+      "timings_sha256": "b2918ad1d69c2fce5365875edd2813af7a0f52a3e9d8bda5f676fbdc94b240d0",
+      "speedup": 7.066409753941178,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc115",
+      "id": 335,
+      "repo": "flash-linear-attention",
+      "kernel": "k_update_bwd_kernel_short",
+      "kind": "VV",
+      "grid": [
+        32,
+        64,
+        1
+      ],
+      "merged_grid": [
+        32,
+        4,
+        1
+      ],
+      "review": "Y 轴 F16。%t_vec 相邻范围由 8 扩为 128，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "ca79f372b05d2ce99ab24f927e8cd0556f6cff428ad1a983c25cef8229e394fc",
+        "original_sha256": "0e802aaac0a98d66641099454c8a123f686510ed0855bee3c3bfecc4589f89bd",
+        "binary_sha256": "5762dc6831e0caf4a6cf95d3d5b2c91276e5d5fdf8e9522490f74655f7b9cf33"
+      },
+      "merged": {
+        "sha256": "ab69a7a6ce709884f09a2bba117549e07c9bba6e54d75d51067d69b73ef05df0",
+        "original_sha256": "8b06ce560aac91c709dfe9a9e4e3099132f7165e1825970e725e79427262cc7e",
+        "binary_sha256": "38a8753272f975dad371d68aeffdba422e4d196018930e3fc779abcf46a743b5"
+      },
+      "recompiled_binary_sha256": "5762dc6831e0caf4a6cf95d3d5b2c91276e5d5fdf8e9522490f74655f7b9cf33",
+      "spec_sha256": "05dc83768beb3db1de4266d7f5ef2fcf2f2a92c053c6d11cec8cd30b65b50d7a",
+      "timings_sha256": "200adad11702f67e584de28a4cf973ad2e550ccd34e0b1ff8a2c939a4702cd98",
+      "speedup": 4.726119049671963,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc116",
+      "id": 336,
+      "repo": "flash-linear-attention",
+      "kernel": "k_update_bwd_kernel_long",
+      "kind": "VV",
+      "grid": [
+        1,
+        64,
+        8
+      ],
+      "merged_grid": [
+        1,
+        64,
+        1
+      ],
+      "review": "Z 轴 F8。逐个恢复组内 PID，并行扩展各自的数据与地址。未扩展的载入与合并轴无关，原值自然广播。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "3db1f4fccb5fdbb2d351e57e85aee26e02d6e7e60db6e442b9ee67f21d4ff63b",
+        "original_sha256": "6102a55aacdf5bc0e7510286e260605f4ac2a8f66ad513d211c9766a8861c893",
+        "binary_sha256": "5f6f2c1bfdb405ab3c9f749a1855d63176771a52a2963fc88a3d43a6773bd712"
+      },
+      "merged": {
+        "sha256": "2697ab6810fa0bffb1fbdb63e1aaf62d71aa42858518a6f83b93dd9753378eb5",
+        "original_sha256": "f3aecbacc06233b91f87996687dffa6dcfde3098e10060439c431d7581e4522f",
+        "binary_sha256": "9daa8015e1895be1d0e0632b6ad9b68be1cbad27b2e7fe7a93de8891a2e692f1"
+      },
+      "recompiled_binary_sha256": "5f6f2c1bfdb405ab3c9f749a1855d63176771a52a2963fc88a3d43a6773bd712",
+      "spec_sha256": "81b6a91d68bc8338cce39893d6155f9e33a21b2afb662dfba3e41f338d57e061",
+      "timings_sha256": "5449df0ee9a52889e8bedfbdd2032b023d95800dd2b01c09f73b998fbb2f70ec",
+      "speedup": 6.562254849995691,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc121",
+      "id": 338,
+      "repo": "flash-linear-attention",
+      "kernel": "gate_output_correction_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        2,
+        256,
+        16
+      ],
+      "merged_grid": [
+        2,
+        32,
+        16
+      ],
+      "review": "Y 轴 F8。%t_local_0 相邻范围由 4 扩为 32，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "7ff76a9f18f66ad4ec469d190a4500ff7547405613ba69b5688bcfd2671c3b67",
+        "original_sha256": "a166c1bb03f3d60bac9140e9e1fa8f8541b02a80af4b210c91b9770a0f4b6499",
+        "binary_sha256": "d11d47bec1582200239f721ba21b74e25cff65bd478b9c810680e91ca229adca"
+      },
+      "merged": {
+        "sha256": "c62d6c6a2d5996d97b8f8ad31781a004aa1bbbf92f555144ab4a71d5e6b4a92a",
+        "original_sha256": "7a8607d0bd21c8cfaef35701569ae849aae1920a2b5a19a6238c8b58353bd985",
+        "binary_sha256": "eb3853e41b751f0e085e1bf5364e1d6a6ef69d6823756a1fda43109198251bf7"
+      },
+      "recompiled_binary_sha256": "d11d47bec1582200239f721ba21b74e25cff65bd478b9c810680e91ca229adca",
+      "spec_sha256": "536a544acaa5bce55d1087d13964bc9987bda8a78357735554f6f7f4fc5f96da",
+      "timings_sha256": "fa1ae8c8ec2f45dc1fa7cf3b2e838d069770c426b5df68bec200bac4ec301c51",
+      "speedup": 5.356961205544148,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc120",
+      "id": 339,
+      "repo": "flash-linear-attention",
+      "kernel": "gate_output_correction_bwd_kernel",
+      "kind": "VV",
+      "grid": [
+        2,
+        256,
+        16
+      ],
+      "merged_grid": [
+        2,
+        32,
+        16
+      ],
+      "review": "Y 轴 F8。%t_local_0 相邻范围由 4 扩为 32，沿用原逻辑块偏移。未扩展的载入与合并轴无关，原值自然广播。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "a832ffe3c41a54c059691d8e8a61d0bf803258b18c2319de9492e025e41e7805",
+        "original_sha256": "06d5055e74f69175a3211b238759ab90c4a899d86641d4de99e133c2d025c151",
+        "binary_sha256": "b3e97e29ef92ec59ca205f9d76360a737d9c07fc1b481a59c989c3bbd1657750"
+      },
+      "merged": {
+        "sha256": "3a9d0a3d784376c4d501c17cd28afd8062cc84efefd992181403c73b9be80071",
+        "original_sha256": "6ae3c666999029074501c9bcee83563920f6dbd90c4b7f14ba22197a6bf869c0",
+        "binary_sha256": "baba19f9450b5447d46ddba34683e3d2faa311fa512c726e34317f84a4eede00"
+      },
+      "recompiled_binary_sha256": "b3e97e29ef92ec59ca205f9d76360a737d9c07fc1b481a59c989c3bbd1657750",
+      "spec_sha256": "70942d4260d996decdc4408431897839719273f4ef958099e9ffd6dae9a829bb",
+      "timings_sha256": "e7b3f40698e3fc697f566c4ea4cf98f917c9f452dada3e4ff1bd65232aa2d88d",
+      "speedup": 3.4792316838640556,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc127",
+      "id": 351,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_local_cumsum_scalar_kernel",
+      "kind": "VV",
+      "grid": [
+        16,
+        32,
+        1
+      ],
+      "merged_grid": [
+        16,
+        4,
+        1
+      ],
+      "review": "Y 轴 F8。相邻头各占一个新列，列步长为 1，原时间维逻辑保留。扫描轴与方向未变。保留原计算和全部逻辑写回",
+      "mode_change": "mix_simd_simt → simd",
+      "f1": {
+        "sha256": "4e5db0b4d51347f6e6569a0451c76e2b72a042efc34be7137c33885cf9a17497",
+        "original_sha256": "898d8179cda59e3c3fbf7d89f90069d340b0aaf2302f7fbd318fc62eaa36d7b6",
+        "binary_sha256": "481241aca37d22cf1fb64dd488aa35336533928658ece6e21361d76c84127a4b"
+      },
+      "merged": {
+        "sha256": "8c5e53b78ef95f237e8cc1e1e605d74f82fd9b2eabb6f70d702a9fde55df8e4e",
+        "original_sha256": "751c34dea588bb71af93708a9e35ab60d8f96aa627d8e824147bc32ed6d8741c",
+        "binary_sha256": "d5830ace44ac07d40021e21d4c605d4163eaccea03d7358d62d481503ddbd182"
+      },
+      "recompiled_binary_sha256": "481241aca37d22cf1fb64dd488aa35336533928658ece6e21361d76c84127a4b",
+      "spec_sha256": "494ca886b64561104e7df1b6d2b866cfb741c4f4477f67f54c1368335dbc5f45",
+      "timings_sha256": "0612239ba16ef3df008d16a9463d4475eeb50dc58c795077d130b9f7682c3e27",
+      "speedup": 3.2534321528901167,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc128",
+      "id": 352,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_local_cumsum_vector_kernel",
+      "kind": "VV",
+      "grid": [
+        16,
+        32,
+        16
+      ],
+      "merged_grid": [
+        4,
+        32,
+        16
+      ],
+      "review": "X 轴 F4。沿连续特征维扩展 tensor_ptr，原偏移、步长和边界保留。扫描轴与方向未变。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "ec629d99444119c5dd4a0b9555ba7288f07fc62fb82a74637a8c03f0a5ca61ef",
+        "original_sha256": "02da4865056297cf340bb11a382804a75f0b4bedda6d1e1520c740c1df419988",
+        "binary_sha256": "834925e3020d5351e7fa74532da177d36fbf5fc64494dde7395a814b8a21165a"
+      },
+      "merged": {
+        "sha256": "3427e029e064c8371c6a68f999b7533904da089760a1d3c73918643c684408c1",
+        "original_sha256": "c7d940602e3faa9bd4f890c6689e1c1208664e9acba870d2b002ae914b70a4aa",
+        "binary_sha256": "405f34284339e2fd1ff7debb7af16c27860ef19f956a44ccb6d9ecae40f2039b"
+      },
+      "recompiled_binary_sha256": "834925e3020d5351e7fa74532da177d36fbf5fc64494dde7395a814b8a21165a",
+      "spec_sha256": "c59203be9f98bde651798609d773f03c96d4dfde025b9ceb0b049bfbcf441a3e",
+      "timings_sha256": "174c9b14e0eae0cd6048bafeb4b4a63a304544e5b75b35fb894a46e6b1a206a3",
+      "speedup": 1.9233504849798866,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc125",
+      "id": 353,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_global_cumsum_scalar_kernel",
+      "kind": "VV",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        64,
+        1,
+        1
+      ],
+      "review": "X 轴 F8。八头各占一列，组内批次相同，循环长度仍为 (batch*T+T)-batch*T。每个逻辑块独立归约。扫描轴与方向未变。分支控制不依赖合并轴。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": "mix_simd_simt → simd",
+      "f1": {
+        "sha256": "be5d80a487a5e0e0bb08f6d91be653709f81f7a7bee5acab106a866881930579",
+        "original_sha256": "eec3e7ce4b522a9757ff68973cf6dff9fb293187df59e2c159f6ca494c8b8d56",
+        "binary_sha256": "ddb28a61dd071382f0f26776dc3f89b6b86d9f9ec48da7f3060ebf12229bacd5"
+      },
+      "merged": {
+        "sha256": "5e7c573d537bc0fdbc7559de83beaa3966561f7b5d56fa11e3bd0dca438742a2",
+        "original_sha256": "8c7f24af605f984e6a302dd0b00f82332de43425078c605d80a339dcab4fc330",
+        "binary_sha256": "70ce60babce3cb93fd94b76d91e98a5fe859935c6e75503271892c2ac0a58603"
+      },
+      "recompiled_binary_sha256": "ddb28a61dd071382f0f26776dc3f89b6b86d9f9ec48da7f3060ebf12229bacd5",
+      "spec_sha256": "5c1b6e796442380b10ed111a544267c61035e28387889413703e6078048bb0fd",
+      "timings_sha256": "7e8d4afff46a2ff9cbe94c47c1e72c5000282398b0cfe35e9e8afe08b9f532d6",
+      "speedup": 2.4601069503526,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc126",
+      "id": 354,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_global_cumsum_vector_kernel",
+      "kind": "VV",
+      "grid": [
+        16,
+        16,
+        1
+      ],
+      "merged_grid": [
+        8,
+        16,
+        1
+      ],
+      "review": "X 轴 F2。沿连续特征维扩展 tensor_ptr，原偏移、步长和边界保留。每个逻辑块独立归约。扫描轴与方向未变。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "9d3cf85b3678951918aa01cda60f1a84fcfbed5afdc42a81182b00c2845de741",
+        "original_sha256": "febad2677e2c24580f40645fc772055509c7cac8a059e4e15aaf4b6b91dd50fa",
+        "binary_sha256": "6689586e6dfd73ae549641bfa114d817795b74105760bce84d75b1013519bbb9"
+      },
+      "merged": {
+        "sha256": "c26162add2d6ff9e6d0710f5fcf743ac092da3358a8c46d5702ea09a4b940708",
+        "original_sha256": "c660766d9067c3b7ed022352f7e34b56550b3bb5cd14c09a4874faa1e46d9472",
+        "binary_sha256": "698253359b41dd4c5ccd17684d03c471b51f6e791a58d39db77c8ebf00b48a6d"
+      },
+      "recompiled_binary_sha256": "6689586e6dfd73ae549641bfa114d817795b74105760bce84d75b1013519bbb9",
+      "spec_sha256": "89a07319a7cbbb42f2548bbe49e322c6e6d38acb52e183a9664203f5b166e4cc",
+      "timings_sha256": "b83b694a2b169148d694f0bddbf778f2ca6a909a098e4d3d1057e6a1294d3094",
+      "speedup": 1.6766432618011042,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc131",
+      "id": 357,
+      "repo": "flash-linear-attention",
+      "kernel": "logsumexp_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "X 轴 F16。逐个恢复组内 PID，并行扩展各自的数据与地址。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "95331a6bf5ea27ad54df9da0e2cd39628f8a162bd76ece77134a4f308019a17b",
+        "original_sha256": "c13832dade5bedf1469d0f19563560fc0f8845d1035d7e4dc9fe263b32a0f9f7",
+        "binary_sha256": "4ffcdaab17970a5bfd576200631891618ad03bffa71b0c4ab133f28f17d41f23"
+      },
+      "merged": {
+        "sha256": "2110bb82eb3a9daa14de447514f4b30e917747d2a1981a09fc4e603b4165c34d",
+        "original_sha256": "82687169b9d4600571983cb39e85244cc5d6f065844cdca8e9ea6496f9903a23",
+        "binary_sha256": "93f34137c0e1d48eb271340275e9339a422fa86dddfb692dd60997317cfb185f"
+      },
+      "recompiled_binary_sha256": "4ffcdaab17970a5bfd576200631891618ad03bffa71b0c4ab133f28f17d41f23",
+      "spec_sha256": "0e4188c89b0e9e22c8f9129b52a0c6158d4135ae49c5f63b72b9c3cd826ed087",
+      "timings_sha256": "2f30c7f2035f608154f1c5c1949f176219e11a51b35752376817a134ecef5c65",
+      "speedup": 4.456435029250133,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc134",
+      "id": 360,
+      "repo": "flash-linear-attention",
+      "kernel": "mean_pooling_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        8,
+        28,
+        8
+      ],
+      "merged_grid": [
+        2,
+        28,
+        8
+      ],
+      "review": "X 轴 F4。沿连续特征维扩展 tensor_ptr，原偏移、步长和边界保留。每个逻辑块独立归约。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "5b9b0d2cbd0e0212167551599bddb3835db9ffe844daffb8a8385ffc8be90aa4",
+        "original_sha256": "73342d784f230120be55f5514b28d196bc73add43b49bc88bf63e7cdb66ba2ca",
+        "binary_sha256": "b64377aeeacfdaad8f9817b81c7829e9e6f498ea0ae6390f54c9389739eddce9"
+      },
+      "merged": {
+        "sha256": "750992f2dfb123cddc5f482b15c6fc3751bf591bcde2e93ef2e92af1cef47e61",
+        "original_sha256": "65b3cd0c1140a5831be82ce53078abf8ff714eb9686a8c0568469680e40fd2f1",
+        "binary_sha256": "7217e6c6c5c845bf899a482d4f04f0612c94b825dfffd8e2d3a442e9677fc6b9"
+      },
+      "recompiled_binary_sha256": "b64377aeeacfdaad8f9817b81c7829e9e6f498ea0ae6390f54c9389739eddce9",
+      "spec_sha256": "b651844fef83b2f504ce43bfe29487a4286867b804ceb4d2199354b5680426a0",
+      "timings_sha256": "e91b48888d3d5365b8897721b8d1fea0a238e51afd15723d820d5bdee99383d6",
+      "speedup": 1.8498217322905535,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc135",
+      "id": 361,
+      "repo": "flash-linear-attention",
+      "kernel": "mean_pooling_bwd_kernel",
+      "kind": "VV",
+      "grid": [
+        8,
+        28,
+        8
+      ],
+      "merged_grid": [
+        1,
+        28,
+        8
+      ],
+      "review": "X 轴 F8。沿连续特征维扩展 tensor_ptr，原偏移、步长和边界保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "60603d3fb1a1d69f77bdfadbf3386bf2c4498f7ac0cfa503ac4dfcfaa5505f99",
+        "original_sha256": "02afd937300dc1e93560380bd733ca5cdb6ace7c86e47324f4b6560ef4686c91",
+        "binary_sha256": "443e15188d1ef03cd33ac7a9ca437a77ef0bf72c673f0bdc043dbd6c4a8e7608"
+      },
+      "merged": {
+        "sha256": "9f2bfd593735d29bdc69dabd2dfb4caf33637fe14f4c52fce51fc1e4eec22b90",
+        "original_sha256": "9e5562ff428e5f3320fb199a861c25bc42e0d31981291b329b816dc70d6d6e68",
+        "binary_sha256": "3baa1d8b3f7c7f7bbbb057dd5e733dfcc57229b926aa5f1ec3cab998f4732298"
+      },
+      "recompiled_binary_sha256": "443e15188d1ef03cd33ac7a9ca437a77ef0bf72c673f0bdc043dbd6c4a8e7608",
+      "spec_sha256": "793b1854acdf45e7393f4fee8d5fd00b4359388b091f21bbe56f73b570609e45",
+      "timings_sha256": "d2e5e7558168855b2a84dfdb3588e178812aee6df5b22f8f237bcbcbc0e17929",
+      "speedup": 1.6341842951700465,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc136",
+      "id": 362,
+      "repo": "flash-linear-attention",
+      "kernel": "softmax_fwd_kernel",
+      "kind": "VV",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "X 轴 F8。逐个恢复组内 PID，并行扩展各自的数据与地址。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "2e14cb5b355bb4a68a8df2bdd5406ea8cf830740836c499868123e9a93709eb3",
+        "original_sha256": "1ba5ac8b798e84996846ccf9f165d7535eda1e93b04516574cf42c8e88b39a5c",
+        "binary_sha256": "82622d797281b809122d1803ed072a85bd6cf3a849a5096dfe43518c0c325995"
+      },
+      "merged": {
+        "sha256": "ce4b24c0b1893f437c88882d96d9412a2e88a626273c7b3850e408632256f602",
+        "original_sha256": "c220c23e44bcebdffcb69bf58d8feff55ac31453a8c1d632a64a9d59754c14e6",
+        "binary_sha256": "e09b85ff9bf660b981430c94eaa83b17d541b2ddefb22647921972db1bc4f089"
+      },
+      "recompiled_binary_sha256": "82622d797281b809122d1803ed072a85bd6cf3a849a5096dfe43518c0c325995",
+      "spec_sha256": "c99d1b818483d3f7dde36432abba67e1afef8f0c24d517bc90379bbf718a977d",
+      "timings_sha256": "ae65613af7681dc1ea5646d8315c5e532aee15938082855cbf73b629df8deec6",
+      "speedup": 1.710388330536875,
+      "passed_pairs": 10
+    },
+    {
+      "case": "gc137",
+      "id": 363,
+      "repo": "flash-linear-attention",
+      "kernel": "softmax_bwd_kernel",
+      "kind": "VV",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "X 轴 F8。逐个恢复组内 PID，并行扩展各自的数据与地址。每个逻辑块独立归约。逐元素或原同一条件比较保留。保留原计算和全部逻辑写回",
+      "mode_change": null,
+      "f1": {
+        "sha256": "878e77b71655f6cb9f7026b6478bbdb653eb9d891cb34d1882c2f0ffa90c0840",
+        "original_sha256": "80a593b6ee451903714a26ef3f1777e7550b48794b4d8d7de897ea296e1acc24",
+        "binary_sha256": "e2608c424f4cfc67dfb2077f32f74e2e7283a0108a47a4c8caebbe8fa1449d1f"
+      },
+      "merged": {
+        "sha256": "fee6604c354b158b389bf3f58b095ff78fd4b0a014ccae94cc3ec55f75faacb1",
+        "original_sha256": "6417d13af92616ce1dc92c8854dd4a3a3b38bc0a1cd3fcae003483a9070f16fa",
+        "binary_sha256": "4bf4ffe67e73b669f0f361737d57b679050b26150e96f9f8927668ae8afcc391"
+      },
+      "recompiled_binary_sha256": "e2608c424f4cfc67dfb2077f32f74e2e7283a0108a47a4c8caebbe8fa1449d1f",
+      "spec_sha256": "b4bb234d7ae7cf37f160d17d7663977caf1298007b573fd47baae4129ef954ca",
+      "timings_sha256": "09d01634307ca38d5c7fd65700360bfcb0d60f21acc68ccf297a81b895409f45",
+      "speedup": 1.5543127330102735,
+      "passed_pairs": 10
+    },
+    {
+      "case": "sg002",
+      "id": 369,
+      "repo": "sgl-kernel-npu",
+      "kernel": "_paged_mla_fwd_kernel",
+      "kind": "CV",
+      "grid": [
+        28,
+        8,
+        1
+      ],
+      "merged_grid": [
+        28,
+        2,
+        1
+      ],
+      "review": "Q头 16→64。同一 KV 头内合并 Q 头，保留 K/V 读取、三个点积及两次长度 128 的逐头归约。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "124cdf4c025f3cee4173b6df31bf5e0837cbdb12ddca5ff5f82cf97d6e25f8ab",
+        "original_sha256": "5f837d17bcff87c01e698b14f89982d9a2c106830d8b16422842bc884ab40915",
+        "binary_sha256": "081e90cb99e70618e1dacf424b4a887c6c0151077af1c80c0b59212c9e5283f8"
+      },
+      "merged": {
+        "sha256": "95084b7d1146f70222619559bef803f28ab114c4da661adae1fbfb9225da60c1",
+        "original_sha256": "0be7149f8a4a52254463294c43bf8091f35f7de9a0b5d28ff3f1781f05493f38",
+        "binary_sha256": "fe18056fc80efb1af29b735e67fb58be39e5dc182af6daa1bb140e03cc18fca0"
+      },
+      "recompiled_binary_sha256": "91728e73baf5cbb31d970b98084b490d95a30bdf16b42596a83d359a84609885",
+      "spec_sha256": "b7d415b4333c155bca9150b11fe1793e6d5a93de50672c75ecc6b8cf5ec86b81",
+      "timings_sha256": "da1348e2c39df0d79769bdb35cce5e967df965ccc15b94e32a0b4b8460ca43d9",
+      "speedup": 2.178259221128968,
+      "passed_pairs": 10
+    },
+    {
+      "case": "sg011",
+      "id": 378,
+      "repo": "sgl-kernel-npu",
+      "kernel": "fused_gdn_gating_kernel",
+      "kind": "VV",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "review": "聚合 8 个 batch，逐个逻辑 PID 比较 56，保留 64 个头的列循环和两路输出。A_log 与偏置只依赖头索引。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "a5184fc6956ea6f14dfe2c1866bfff659ff5f8f59fb5694df6203efdc00d8edb",
+        "original_sha256": "451f02680b99c89dd250d74c28316edad440b7162ac1d2d1b2ed4f69cf52f039",
+        "binary_sha256": "5c34ed97a667f91d42d229bcf0bb773cdc204de52ddf8815ec64d6a1b7c6d897"
+      },
+      "merged": {
+        "sha256": "8f4333e60a20932d0532e653de3abca4d20fba80e979074487ccf47c57b56234",
+        "original_sha256": "d5f88dc3cb4681258a2e1dc95faaad9ce8c4efacc4e104aec2675f87a639dc8d",
+        "binary_sha256": "bf5ec6c243113fbdefde61161d677bdfc35357772a3797718164d0f7f005f20f"
+      },
+      "recompiled_binary_sha256": "5c34ed97a667f91d42d229bcf0bb773cdc204de52ddf8815ec64d6a1b7c6d897",
+      "spec_sha256": "6d92d9861db45c7ca5658de332e98420b431ae00bcafd94c9e469139a4864a11",
+      "timings_sha256": "6c3e2a6de7810c0d54d81e42fabce995da4f25519435fb07f68e1b561a250fac",
+      "speedup": 1.762818205961152,
+      "passed_pairs": 10
+    },
+    {
+      "case": "K13-02",
+      "id": 379,
+      "repo": "sgl-kernel-npu",
+      "kernel": "fused_gdn_gating_kernel_without_sigmoid_kernel",
+      "kind": "VV",
+      "grid": [
+        48,
+        1,
+        1
+      ],
+      "merged_grid": [
+        6,
+        1,
+        1
+      ],
+      "review": "沿行合并，逐个逻辑 PID 比较 batch 边界，保留头掩码。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "dc585ac148cf35d7ab2274bcc8a19781af12af678159fe870953fa9dd24c7a7b",
+        "original_sha256": "3ccc288895bb99998027c5bda9c040a67a824ebefa9d3504dd9e7754b57a2d33",
+        "binary_sha256": "dd3f7a1db53f2e70ea3bddfff8cd6920a9c8ce38d8589ac9df5c125a6e02c62e"
+      },
+      "merged": {
+        "sha256": "96f8c5c904b0e59b3d84f1cf684f3f5d04df44b2baef677107e9a1e984c2c10f",
+        "original_sha256": "10927f6ab44ca4ebd6c1a57a75ac035ed1ecddb39423a70d82094da7b4f87ca4",
+        "binary_sha256": "1335420f2677002d4264efbd8044a62ff068f2183630b0386269ceed28702604"
+      },
+      "recompiled_binary_sha256": "dd3f7a1db53f2e70ea3bddfff8cd6920a9c8ce38d8589ac9df5c125a6e02c62e",
+      "spec_sha256": "d73657001fa4c521cf9ba0ad3949ed8e9d8dff862c76bbafa850326584f98436",
+      "timings_sha256": "5371671857a7941897b3e47f94c6ba6c089f7a0496a989b725e5e25aa43a2a53",
+      "speedup": 1.7194541251595301,
+      "passed_pairs": 10
+    },
+    {
+      "case": "l2",
+      "id": 381,
+      "repo": "sgl-kernel-npu",
+      "kernel": "l2norm_fwd_kernel1",
+      "kind": "VV",
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "merged_grid": [
+        1024,
+        1,
+        1
+      ],
+      "review": "相邻四行按运行时 D 形成行偏移，保留平方和、sqrt 和原列边界。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "d4172e6beefacd6bbbb477488df54830004ef9b3bf4b84be8e0faf042997f3a1",
+        "original_sha256": "1f8a939cdb8cd7c86c548907b6e0e1445f9a4e8c9aee428f51f3210591791024",
+        "binary_sha256": "e22ee76c1c910018909039d170ff1db9b52f8629ba3823ab33d911b321aa3c27"
+      },
+      "merged": {
+        "sha256": "2baf5391756e6e399ffe26bf1bd04209ad8a8ad66a5d122a62cb9026f032c0bf",
+        "original_sha256": "d18b5cc33695a66fbe31e51443a75c764455a8a62470a4c42b9415253228a825",
+        "binary_sha256": "d9f1deb31e4139b9ec03051e73a32d8aa0e9fc72273b0b21c28245b6b9cb0ffd"
+      },
+      "recompiled_binary_sha256": "e22ee76c1c910018909039d170ff1db9b52f8629ba3823ab33d911b321aa3c27",
+      "spec_sha256": "e1206b24eb588b04c5bdc1ebb3c10f719c318b7b787c45d27605909afa6f94ad",
+      "timings_sha256": "4854e1d2ed0a8996ddb44bed81d9f4fbe3f6bf6e9c886b5ca25a6191aaaa82e3",
+      "speedup": 3.711468927517797,
+      "passed_pairs": 10
+    },
+    {
+      "case": "sg016",
+      "id": 383,
+      "repo": "sgl-kernel-npu",
+      "kernel": "_layer_norm_fwd_1pass_kernel_npu_simd",
+      "kind": "VV",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        14,
+        1,
+        1
+      ],
+      "review": "合并四行。组内 X、Y、Z 分别按原调用的动态行距寻址，未固定为 256。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "45e7a5c88230027e02522e3ff2600f84c8b72f5a6aee8bb38ad35ca82a24bbf6",
+        "original_sha256": "3737d415848a27d7aac14b979aff2f9b5e7b97f82d9fcedaae4f6fc9e5b9feb5",
+        "binary_sha256": "7255acc174ca056bbe9fd8706e4e27cd6538a60a4c4d195c70fc49ef7360b4d6"
+      },
+      "merged": {
+        "sha256": "45ef5db482944f070bae03a254fdf19e4567d4c9bf574eea3fc548711758a8f3",
+        "original_sha256": "70ba7edeb0073ad7341ddd75edeba84014b3230fa05ec055fdacc57052095513",
+        "binary_sha256": "f8280b7002f0f3976edd2a2b1ee8db9a3fa42ff9227828b6fa6bc801055556aa"
+      },
+      "recompiled_binary_sha256": "7255acc174ca056bbe9fd8706e4e27cd6538a60a4c4d195c70fc49ef7360b4d6",
+      "spec_sha256": "a6e8ed41d56c7d71db427772d66af674c9977f97d9b4b0602e56b4da600cd3f4",
+      "timings_sha256": "7f4495ea76092f157dfb438ea9852f95d342b2aa88bb479e462129a5ed019ff3",
+      "speedup": 2.0693608802972236,
+      "passed_pairs": 10
+    },
+    {
+      "case": "sg025",
+      "id": 392,
+      "repo": "sgl-kernel-npu",
+      "kernel": "_causal_conv1d_update_kernel",
+      "kind": "VV",
+      "grid": [
+        16,
+        8,
+        1
+      ],
+      "merged_grid": [
+        16,
+        1,
+        1
+      ],
+      "review": "只合并 Y 轴的 8 个 128 特征块，范围扩至 1024，保留特征上界和所有状态写回。两处分支依赖序列或状态槽，与特征轴无关。",
+      "mode_change": "simd → mix_simd_simt",
+      "f1": {
+        "sha256": "176f7513dda7f8688f4bba7b82805fc0f4d25d33db4028d79d24ba482c30e090",
+        "original_sha256": "2d2a55e21f1958be10de806ce9108ff198d31275d4ed34850f8e5a3896d75cab",
+        "binary_sha256": "732057c709d78807536f7d93e7093fdbeebceb3ed59d7ca2d1f314cdd08ea087"
+      },
+      "merged": {
+        "sha256": "276b72213ac07d2648fcb73d110bfd565dce5ec5287e6ffc5183a531d4dbaff6",
+        "original_sha256": "64fcc208464dc2d16a9a478336413ed08d96f8ae4bc9c12dbcf6f66ea73602b5",
+        "binary_sha256": "f157f7d4099e37557ae2fe711a87c23d7e6656fbdf611038ae05d0ac0c437a0c"
+      },
+      "recompiled_binary_sha256": "732057c709d78807536f7d93e7093fdbeebceb3ed59d7ca2d1f314cdd08ea087",
+      "spec_sha256": "398864644d3fbe5fed61ad1a380ee1afd666e01d0bd50716fa5d432767d6338d",
+      "timings_sha256": "d33982022de0dac88b2afd100b6587eb4e6c06e9560f0b30f51c0ebd3ee02a85",
+      "speedup": 2.593047183731409,
+      "passed_pairs": 10
+    },
+    {
+      "case": "sg031",
+      "id": 398,
+      "repo": "sgl-kernel-npu",
+      "kernel": "add_rmsnorm_bias_kernel",
+      "kind": "VV",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "review": "八行共用行循环，恢复步长 56。实测 56 行均执行一次，行距沿用 128，残差和归一化输出均保留。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "a918ad80d0ae671efc00d59294156e62eb758ba243bbf7639a6f0482e0392122",
+        "original_sha256": "4b3810c0dfeea4796fdd1d16d2dba291ecb01650a1032e3bfa6db1fd5ccf088d",
+        "binary_sha256": "ddc8bec4cf150072a25fb179d896646270cb832be852d8a44d28735d30703972"
+      },
+      "merged": {
+        "sha256": "6bf0a2487bb4af30b1381891dbeabf12ab1383b5cac6e5c7827c3f43aca1050a",
+        "original_sha256": "f76f41dc6ca65c75f3cf6637a6c491b9a19dfcda9d0403948b309a8b78f97e3b",
+        "binary_sha256": "ee4d70b937d02ac555cd3060005ef47fd01e7a6ea2210c2eec0d3c4624eb68e6"
+      },
+      "recompiled_binary_sha256": "ddc8bec4cf150072a25fb179d896646270cb832be852d8a44d28735d30703972",
+      "spec_sha256": "861007f9c0aee03092000b19f80f99f38d3599114a3093ae7f042035baea3e97",
+      "timings_sha256": "79ad76b91b143f6d3bc9fdbf82f1845fd13a4a60a4087182703fde00cc869064",
+      "speedup": 1.6703061712348044,
+      "passed_pairs": 10
+    },
+    {
+      "case": "K33-04",
+      "id": 399,
+      "repo": "sgl-kernel-npu",
+      "kernel": "add_gemma_rms_norm_kernel",
+      "kind": "VV",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "review": "静态展开 8 份原主体，恢复 56 个逻辑 PID。不更改每个 PID 的行分工。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "716964cce7ea95917dfdd3db58fdfdca4d37fa4dbb23588b4bed615906562886",
+        "original_sha256": "f506adf88580404f4ebe9581efda8b02eb3aabd9c1ccbcd0397ec9fc498e5294",
+        "binary_sha256": "52df6ff049ecb724d8c8bbaa26e87079df928b0c554ee4b1347f7c506081c693"
+      },
+      "merged": {
+        "sha256": "6ecfb169733944fbcbaa93812bfd5a81911208b13ddcc0978deafa03381ac795",
+        "original_sha256": "fe49d88eec95df366221d272a89243ac081b6e794367e6f49d992255bb49e272",
+        "binary_sha256": "3c532fcfe58ce4560b0af72d3faed5c8e46bbf272418ddaa215b419e85bff2a6"
+      },
+      "recompiled_binary_sha256": "52df6ff049ecb724d8c8bbaa26e87079df928b0c554ee4b1347f7c506081c693",
+      "spec_sha256": "5525344dc50c49da0670321d642591a6cad413a912b4190da26d87019f516262",
+      "timings_sha256": "5def3f9cefe60ea58e09a79a1445358c4816a23de95fc94534e1682a5d5e6fae",
+      "speedup": 1.9327862981250017,
+      "passed_pairs": 10
+    },
+    {
+      "case": "sg033",
+      "id": 400,
+      "repo": "sgl-kernel-npu",
+      "kernel": "fused_rope_qk_mqa_kernel",
+      "kind": "VV",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "review": "沿 token 合并 8 个 PID，5 个张量分别使用原始动态步长，保留 Q 和 K 各两次写回。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "b803bf082b248877c40c471385b6099efe53ef345e842c75063aa203cf63628c",
+        "original_sha256": "3506e252d587465f4efcf9258c5fa1043d7e95395eb0c766be8826564092bdef",
+        "binary_sha256": "05d123062f2b1887d63210c317832203340c49040ac6227f9d1810b08d5e3f4a"
+      },
+      "merged": {
+        "sha256": "b2868b0e8f11c724d52c0fe96e522502d9a67a3daaaa2235a9dc84f22ed50371",
+        "original_sha256": "7e99abd5f7ffb4edf89b3f47dcc99df3ced5506498b15e8c6b1b8d9501fc706f",
+        "binary_sha256": "3594f501f0bf2058912cbd299246e36164de73d295996ace1f03c2438bc1fdaf"
+      },
+      "recompiled_binary_sha256": "05d123062f2b1887d63210c317832203340c49040ac6227f9d1810b08d5e3f4a",
+      "spec_sha256": "691510df8b214da0601a0841c0ca86971533a2cd3a9ff7a2b106ee18ad039cac",
+      "timings_sha256": "e8d8541e126f0a31d0afaaa41c82524ebc95afe7658203604fb850b71a7ef3bb",
+      "speedup": 1.5077968115498086,
+      "passed_pairs": 5
+    },
+    {
+      "case": "qk4096",
+      "id": 401,
+      "repo": "sgl-kernel-npu",
+      "kernel": "fused_split_qk_norm_kernel",
+      "kind": "VV",
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "review": "八行并行，输入、归一化输出、位置分量分别按 1088、512、64 偏移。两路归约与三次写回均保留，权重偏置按列广播。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "3ee3ea3e2fc6e1afb40d9a0aaea79ed0966cb814613eef54a960e6d12855d8b6",
+        "original_sha256": "2ac72b4e4c89dc6971dfbef59763ceeeb83c4ccdf87c5d0a61be91bbf85e1aa6",
+        "binary_sha256": "8f0668431799f535b242a5f5d161c45c27f0fe0fc51344eddd6fa19541a6311b"
+      },
+      "merged": {
+        "sha256": "1e52a8e9b76d2a8a524458d66b363c4fc8d221bbd2e995f6d78cf5e84408aab1",
+        "original_sha256": "5b13d6cf5a62062fd7caad3ea676e5e90f9c39d7e0e260d021a316cca856a5eb",
+        "binary_sha256": "c8e2ca60988720d9aeeedaf92bffffe2946f3011702ffbf400800709dbfb0b1b"
+      },
+      "recompiled_binary_sha256": "8f0668431799f535b242a5f5d161c45c27f0fe0fc51344eddd6fa19541a6311b",
+      "spec_sha256": "fcc0851b7af52afcc4658017663cb170810d6ab576bcdcd280cff0b3a161787e",
+      "timings_sha256": "65a18bdf1d1ba688a06f6abec62fc09859d6fa8c5a86ced8b7ee79bcda35398e",
+      "speedup": 5.455670067343103,
+      "passed_pairs": 10
+    },
+    {
+      "case": "sg036",
+      "id": 403,
+      "repo": "sgl-kernel-npu",
+      "kernel": "rmsnorm_bias_kernel",
+      "kind": "VV",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        14,
+        1,
+        1
+      ],
+      "review": "四行共用行循环，恢复步长 56。实测 56 行均执行一次，按原行距 1024 计算，保留归约及列掩码。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "fc965d5d20fc5b665a9536f5e485d90dfb87f97242872f2934040b6e4b0641b5",
+        "original_sha256": "48528a92a85eee91ce77c93b30e962cfae26ec62ebb740d370fdbb1c3ce8e270",
+        "binary_sha256": "1422be2fe8c665fab057772098f866cc5654fc146effc07b2d86471734d9e1ac"
+      },
+      "merged": {
+        "sha256": "2e0030abefb8119d73b2ec84487d35d8a88324b2a65de6f1a4d60ba5698cb846",
+        "original_sha256": "17044ed7a97e4ffb2a2639d18e929e8fed88a54918114c82632810bee8ce249b",
+        "binary_sha256": "2fd2323e8c158ec9117329f3e3336d5f9c0d4ddafffc87251e9a3b284e8fe47e"
+      },
+      "recompiled_binary_sha256": "1422be2fe8c665fab057772098f866cc5654fc146effc07b2d86471734d9e1ac",
+      "spec_sha256": "20242eeb2342abc1e0d69595fbb289735e0f617974dee9cb83ed6dbc409c3c54",
+      "timings_sha256": "5a409654daf65b2669650584cc0a688b091d811b7a732b271f4b9455199fc381",
+      "speedup": 1.6152868388737358,
+      "passed_pairs": 10
+    },
+    {
+      "case": "V04-04",
+      "id": 418,
+      "repo": "vllm-ascend",
+      "kernel": "mean_kernel",
+      "kind": "VV",
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "review": "F16 将逐行提前返回向量化为逐行读写掩码，保留逐列掩码和 1024 元素分段顺序。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "008af92fa5851291434347efb8da7ed17e1b721afa5206ca28dc71bee3baf133",
+        "original_sha256": "0417534a3b742d9f5b035f5758fda16c59f5450cb8114481dabef75736e630c2",
+        "binary_sha256": "a6a1bb94c6403809a1ba0903a232345a4fc789a1a9b8ab51b9abcc6455764998"
+      },
+      "merged": {
+        "sha256": "67e6acf8ac1868f5f2ef7b25c9ac250f32ded95566636fdbb2997a65485fa5d1",
+        "original_sha256": "8e8b388a07a98c6d1a3cf7540daecee3d9d7347331ad118e23fb77ba77e82757",
+        "binary_sha256": "392231b1efbb40c0eb43ac8558dc6a708e84339bc3dc0770846afd27ebb2eac8"
+      },
+      "recompiled_binary_sha256": "a6a1bb94c6403809a1ba0903a232345a4fc789a1a9b8ab51b9abcc6455764998",
+      "spec_sha256": "e0d8d940bac29b998e726bdd944074417fdc9300f58b4e31296f7b8f9847fc03",
+      "timings_sha256": "1c4014c8f37b3995eecb5f849f3b50a6974a0f6805987e6591a425db5da528aa",
+      "speedup": 7.938668204948314,
+      "passed_pairs": 10
+    },
+    {
+      "case": "V53-02",
+      "id": 468,
+      "repo": "vllm-ascend",
+      "kernel": "_topk_log_softmax_kernel",
+      "kind": "VV",
+      "grid": [
+        96,
+        1,
+        1
+      ],
+      "merged_grid": [
+        48,
+        1,
+        1
+      ],
+      "review": "相邻两行并行执行，保留先 maximumf 再 maxnumf 归约的顺序和两轮循环。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "6226c368967094f2f1d185a515e33e722a16c03ba00e795c156d80138fa9311f",
+        "original_sha256": "ae19457724564d0b2844ddb521cdc4bbd9d4a68704d4a3ffa8eb3fa9f6addd33",
+        "binary_sha256": "60ce3c5a82bf35d7aafe4fa726d8b5f641c5a25262ecf11f21e56954e0eb8768"
+      },
+      "merged": {
+        "sha256": "9dcd4ccb531f4d4e7c8971769a69155a5b76a04a8f51bd4adf87b28119e9dd39",
+        "original_sha256": "3a4b82fdb08ced71d161cccb7b401609a0896276ccf68049de86ee3bf69f7d4f",
+        "binary_sha256": "1e704ab7b4395631b4991b0822023d05a481f4b37b1b69a073a5f336ba15380e"
+      },
+      "recompiled_binary_sha256": "60ce3c5a82bf35d7aafe4fa726d8b5f641c5a25262ecf11f21e56954e0eb8768",
+      "spec_sha256": "7e5d2136b7ca47288bb0be7e8c173d92114ff284f607037f4befa96e90f45d98",
+      "timings_sha256": "63256005b6c83d1783f2f87b78f8d7256ed945af2bed6cd3c7def8f8beee8b74",
+      "speedup": 1.5561503683601148,
+      "passed_pairs": 9
+    }
+  ]
+}

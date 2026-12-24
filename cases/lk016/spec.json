@@ -1,0 +1,82 @@
+{
+  "order": [
+    "Y_ptr",
+    "Y_row_stride",
+    "X_ptr",
+    "X_row_stride",
+    "W_ptr",
+    "RSTD_ptr",
+    "RSTD_row_stride",
+    "n_rows",
+    "n_cols",
+    "eps",
+    "offset",
+    "casting_mode",
+    "elementwise_affine",
+    "X_DTYPE",
+    "BLOCK_SIZE"
+  ],
+  "args": {
+    "Y_ptr": {
+      "shape": [
+        512,
+        4096
+      ],
+      "stride": [
+        4096,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "Y_row_stride": 4096,
+    "X_ptr": {
+      "shape": [
+        512,
+        4096
+      ],
+      "stride": [
+        4096,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "X_row_stride": 4096,
+    "W_ptr": {
+      "shape": [
+        4096
+      ],
+      "stride": [
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "RSTD_ptr": {
+      "shape": [
+        512
+      ],
+      "stride": [
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "RSTD_row_stride": 1,
+    "n_rows": 512,
+    "n_cols": 4096,
+    "eps": 1e-05,
+    "offset": 0.0,
+    "casting_mode": 0,
+    "elementwise_affine": true,
+    "X_DTYPE": "triton.language.fp32",
+    "BLOCK_SIZE": 4096
+  },
+  "options": {},
+  "writes": [
+    "RSTD_ptr",
+    "Y_ptr"
+  ],
+  "seed": 14316
+}

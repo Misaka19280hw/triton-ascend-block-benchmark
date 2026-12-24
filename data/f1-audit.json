@@ -1,0 +1,93 @@
+{
+  "compiler_commit": "3b73949b04accb26ade4f38a744f6cd706e2d095",
+  "library_sha256": "b11224d786a33426329ff0535839fb66f6dfa0ea2f063294545c8aec251d066d",
+  "device": "Ascend950PR_9579",
+  "cores": [
+    28,
+    56
+  ],
+  "cases": {
+    "L09-05": {
+      "caller": "layer_norm_forward",
+      "line": 82,
+      "grid": [
+        16
+      ],
+      "binary_sha256": "7c993c7592ee0d50dd0fedbdf48d8aa9871da033c3044f6633b7c6a95d369a56",
+      "launch": "CompiledKernel",
+      "matches": {
+        "binary": true,
+        "grid": true,
+        "constants": true,
+        "signature": true,
+        "attrs": true
+      }
+    },
+    "K13-02": {
+      "caller": "fused_gdn_gating_kernel_without_sigmoid",
+      "line": 164,
+      "grid": [
+        48,
+        1,
+        1
+      ],
+      "binary_sha256": "dd3f7a1db53f2e70ea3bddfff8cd6920a9c8ce38d8589ac9df5c125a6e02c62e",
+      "launch": "CompiledKernel",
+      "matches": {
+        "binary": true,
+        "grid": true,
+        "constants": true,
+        "signature": true,
+        "attrs": true
+      }
+    },
+    "K33-04": {
+      "caller": "add_gemma_rms_norm",
+      "line": 209,
+      "grid": [
+        56
+      ],
+      "binary_sha256": "52df6ff049ecb724d8c8bbaa26e87079df928b0c554ee4b1347f7c506081c693",
+      "launch": "CompiledKernel",
+      "matches": {
+        "binary": true,
+        "grid": true,
+        "constants": true,
+        "signature": true,
+        "attrs": true
+      }
+    },
+    "V04-04": {
+      "caller": "mean_dim",
+      "line": 70,
+      "grid": [
+        8192
+      ],
+      "binary_sha256": "a6a1bb94c6403809a1ba0903a232345a4fc789a1a9b8ab51b9abcc6455764998",
+      "launch": "BASELINE_SELECTED",
+      "matches": {
+        "binary": true,
+        "grid": true,
+        "constants": true,
+        "signature": true,
+        "attrs": true
+      }
+    },
+    "V53-02": {
+      "caller": "compute_token_logprobs",
+      "line": 67,
+      "grid": [
+        96
+      ],
+      "binary_sha256": "60ce3c5a82bf35d7aafe4fa726d8b5f641c5a25262ecf11f21e56954e0eb8768",
+      "launch": "BASELINE_SELECTED",
+      "matches": {
+        "binary": true,
+        "grid": true,
+        "constants": true,
+        "signature": true,
+        "attrs": true
+      }
+    }
+  }
+}

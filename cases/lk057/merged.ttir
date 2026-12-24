@@ -1,0 +1,243 @@
+#loc = loc("lk057.py":5:0)
+#loc1 = loc(unknown)
+#loc24 = loc("lk057.py":53:27)
+#loc31 = loc("lk057.py":58:27)
+#loc36 = loc("lk057.py":63:27)
+#loc55 = loc("Y_ptr"(#loc))
+#loc56 = loc("Y_row_stride"(#loc))
+#loc57 = loc("X_ptr"(#loc))
+#loc58 = loc("X_row_stride"(#loc))
+#loc59 = loc("W_ptr"(#loc))
+#loc60 = loc("B_ptr"(#loc))
+#loc61 = loc("RSTD_ptr"(#loc))
+#loc62 = loc("RSTD_row_stride"(#loc))
+#loc63 = loc("n_cols"(#loc))
+#loc64 = loc("eps"(#loc))
+#loc86 = loc("mean_square_3"(#loc24))
+#loc92 = loc("mean_square_2"(#loc31))
+#loc97 = loc("mean_square_1"(#loc36))
+#loc109 = loc(callsite(#loc1 at #loc86))
+#loc111 = loc(callsite(#loc1 at #loc92))
+#loc113 = loc(callsite(#loc1 at #loc97))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @_poly_norm_forward_kernel(%Y_ptr: !tt.ptr<f32> loc("Y_ptr"(#loc)), %Y_row_stride: i32 loc("Y_row_stride"(#loc)), %X_ptr: !tt.ptr<f32> loc("X_ptr"(#loc)), %X_row_stride: i32 loc("X_row_stride"(#loc)), %W_ptr: !tt.ptr<f32> loc("W_ptr"(#loc)), %B_ptr: !tt.ptr<f32> loc("B_ptr"(#loc)), %RSTD_ptr: !tt.ptr<f32> loc("RSTD_ptr"(#loc)), %RSTD_row_stride: i32 loc("RSTD_row_stride"(#loc)), %n_cols: i32 loc("n_cols"(#loc)), %eps: f32 loc("eps"(#loc))) attributes {noinline = false} {
+    %c2_i32 = arith.constant 2 : i32 loc(#loc1)
+    %c1_i32 = arith.constant 1 : i32 loc(#loc1)
+    %X_row = arith.constant dense<0.000000e+00> : tensor<128xf32> loc(#loc65)
+    %lpPid = tt.get_program_id x : i32 loc(#loc66)
+    %lpFactor = arith.constant 16 : i32
+    %lpBase = arith.muli %lpPid, %lpFactor : i32
+    %lpOffsets = tt.make_range {end = 16 : i32, start = 0 : i32} : tensor<16xi32>
+    %lp1 = tt.splat %lpBase : i32 -> tensor<16xi32>
+    %row_idx = arith.addi %lp1, %lpOffsets : tensor<16xi32>
+    %row_idx_0 = arith.extsi %row_idx : tensor<16xi32> to tensor<16xi64> loc(#loc67)
+    %col_offsets = tt.make_range {end = 128 : i32, start = 0 : i32} : tensor<128xi32> loc(#loc68)
+    %mask = tt.splat %n_cols : i32 -> tensor<128xi32> loc(#loc69)
+    %mask_1 = arith.cmpi slt, %col_offsets, %mask : tensor<128xi32> loc(#loc69)
+    %Y_ptr_2 = arith.extsi %Y_row_stride : i32 to i64 loc(#loc70)
+    %lp2 = tt.splat %Y_ptr_2 : i64 -> tensor<16xi64>
+    %Y_ptr_3 = arith.muli %row_idx_0, %lp2 : tensor<16xi64> loc(#loc70)
+    %lp3 = tt.splat %Y_ptr : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %Y_ptr_4 = tt.addptr %lp3, %Y_ptr_3 : tensor<16x!tt.ptr<f32>>, tensor<16xi64> loc(#loc71)
+    %X_ptr_5 = arith.extsi %X_row_stride : i32 to i64 loc(#loc72)
+    %lp4 = tt.splat %X_ptr_5 : i64 -> tensor<16xi64>
+    %X_ptr_6 = arith.muli %row_idx_0, %lp4 : tensor<16xi64> loc(#loc72)
+    %lp5 = tt.splat %X_ptr : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %X_ptr_7 = tt.addptr %lp5, %X_ptr_6 : tensor<16x!tt.ptr<f32>>, tensor<16xi64> loc(#loc73)
+    %RSTD_ptr_8 = arith.extsi %RSTD_row_stride : i32 to i64 loc(#loc74)
+    %lp6 = tt.splat %RSTD_ptr_8 : i64 -> tensor<16xi64>
+    %RSTD_ptr_9 = arith.muli %row_idx_0, %lp6 : tensor<16xi64> loc(#loc74)
+    %lp7 = tt.splat %RSTD_ptr : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %RSTD_ptr_10 = tt.addptr %lp7, %RSTD_ptr_9 : tensor<16x!tt.ptr<f32>>, tensor<16xi64> loc(#loc75)
+    %lp8 = tt.expand_dims %X_ptr_7 {axis = 1 : i32} : tensor<16x!tt.ptr<f32>> -> tensor<16x1x!tt.ptr<f32>>
+    %X_row_11 = tt.broadcast %lp8 : tensor<16x1x!tt.ptr<f32>> -> tensor<16x128x!tt.ptr<f32>> loc(#loc76)
+    %lp10 = tt.expand_dims %col_offsets {axis = 0 : i32} : tensor<128xi32> -> tensor<1x128xi32>
+    %lp9 = tt.broadcast %lp10 : tensor<1x128xi32> -> tensor<16x128xi32>
+    %X_row_12 = tt.addptr %X_row_11, %lp9 : tensor<16x128x!tt.ptr<f32>>, tensor<16x128xi32> loc(#loc76)
+    %lp12 = tt.expand_dims %mask_1 {axis = 0 : i32} : tensor<128xi1> -> tensor<1x128xi1>
+    %lp11 = tt.broadcast %lp12 : tensor<1x128xi1> -> tensor<16x128xi1>
+    %lp14 = tt.expand_dims %X_row {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp13 = tt.broadcast %lp14 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %X_row_13 = tt.load %X_row_12, %lp11, %lp13 : tensor<16x128x!tt.ptr<f32>> loc(#loc65)
+    %w0 = tt.load %W_ptr : !tt.ptr<f32> loc(#loc77)
+    %w1 = tt.addptr %W_ptr, %c1_i32 : !tt.ptr<f32>, i32 loc(#loc78)
+    %w1_14 = tt.load %w1 : !tt.ptr<f32> loc(#loc79)
+    %w2 = tt.addptr %W_ptr, %c2_i32 : !tt.ptr<f32>, i32 loc(#loc80)
+    %w2_15 = tt.load %w2 : !tt.ptr<f32> loc(#loc81)
+    %b = tt.load %B_ptr : !tt.ptr<f32> loc(#loc82)
+    %X_pow3 = arith.mulf %X_row_13, %X_row_13 : tensor<16x128xf32> loc(#loc83)
+    %X_pow3_16 = arith.mulf %X_pow3, %X_row_13 : tensor<16x128xf32> loc(#loc84)
+    %mean_square_3 = arith.mulf %X_pow3_16, %X_pow3_16 : tensor<16x128xf32> loc(#loc85)
+    %mean_square_3_17 = "tt.reduce"(%mean_square_3) <{axis = 1 : i32}> ({
+    ^bb0(%mean_square_3_38: f32 loc(callsite(#loc1 at #loc86)), %mean_square_3_39: f32 loc(callsite(#loc1 at #loc86))):
+      %mean_square_3_40 = arith.addf %mean_square_3_38, %mean_square_3_39 : f32 loc(#loc114)
+      tt.reduce.return %mean_square_3_40 : f32 loc(#loc108)
+    }) : (tensor<16x128xf32>) -> tensor<16xf32> loc(#loc108)
+    %mean_square_3_18 = arith.sitofp %n_cols : i32 to f32 loc(#loc87)
+    %lp15 = tt.splat %mean_square_3_18 : f32 -> tensor<16xf32>
+    %mean_square_3_19 = arith.divf %mean_square_3_17, %lp15 : tensor<16xf32> loc(#loc87)
+    %lp16 = tt.splat %eps : f32 -> tensor<16xf32>
+    %rstd_3 = arith.addf %mean_square_3_19, %lp16 : tensor<16xf32> loc(#loc88)
+    %rstd_3_20 = math.rsqrt %rstd_3 : tensor<16xf32> loc(#loc89)
+    %lp17 = tt.expand_dims %rstd_3_20 {axis = 1 : i32} : tensor<16xf32> -> tensor<16x1xf32>
+    %norm_x3 = tt.broadcast %lp17 : tensor<16x1xf32> -> tensor<16x128xf32> loc(#loc90)
+    %norm_x3_21 = arith.mulf %X_pow3_16, %norm_x3 : tensor<16x128xf32> loc(#loc90)
+    %mean_square_2 = arith.mulf %X_pow3, %X_pow3 : tensor<16x128xf32> loc(#loc91)
+    %mean_square_2_22 = "tt.reduce"(%mean_square_2) <{axis = 1 : i32}> ({
+    ^bb0(%mean_square_2_38: f32 loc(callsite(#loc1 at #loc92)), %mean_square_2_39: f32 loc(callsite(#loc1 at #loc92))):
+      %mean_square_2_40 = arith.addf %mean_square_2_38, %mean_square_2_39 : f32 loc(#loc115)
+      tt.reduce.return %mean_square_2_40 : f32 loc(#loc110)
+    }) : (tensor<16x128xf32>) -> tensor<16xf32> loc(#loc110)
+    %lp18 = tt.splat %mean_square_3_18 : f32 -> tensor<16xf32>
+    %mean_square_2_23 = arith.divf %mean_square_2_22, %lp18 : tensor<16xf32> loc(#loc93)
+    %lp19 = tt.splat %eps : f32 -> tensor<16xf32>
+    %rstd_2 = arith.addf %mean_square_2_23, %lp19 : tensor<16xf32> loc(#loc94)
+    %rstd_2_24 = math.rsqrt %rstd_2 : tensor<16xf32> loc(#loc95)
+    %lp20 = tt.expand_dims %rstd_2_24 {axis = 1 : i32} : tensor<16xf32> -> tensor<16x1xf32>
+    %norm_x2 = tt.broadcast %lp20 : tensor<16x1xf32> -> tensor<16x128xf32> loc(#loc96)
+    %norm_x2_25 = arith.mulf %X_pow3, %norm_x2 : tensor<16x128xf32> loc(#loc96)
+    %mean_square_1 = "tt.reduce"(%X_pow3) <{axis = 1 : i32}> ({
+    ^bb0(%mean_square_1_38: f32 loc(callsite(#loc1 at #loc97)), %mean_square_1_39: f32 loc(callsite(#loc1 at #loc97))):
+      %mean_square_1_40 = arith.addf %mean_square_1_38, %mean_square_1_39 : f32 loc(#loc116)
+      tt.reduce.return %mean_square_1_40 : f32 loc(#loc112)
+    }) : (tensor<16x128xf32>) -> tensor<16xf32> loc(#loc112)
+    %lp21 = tt.splat %mean_square_3_18 : f32 -> tensor<16xf32>
+    %mean_square_1_26 = arith.divf %mean_square_1, %lp21 : tensor<16xf32> loc(#loc98)
+    %lp22 = tt.splat %eps : f32 -> tensor<16xf32>
+    %rstd_1 = arith.addf %mean_square_1_26, %lp22 : tensor<16xf32> loc(#loc99)
+    %rstd_1_27 = math.rsqrt %rstd_1 : tensor<16xf32> loc(#loc100)
+    %lp23 = tt.expand_dims %rstd_1_27 {axis = 1 : i32} : tensor<16xf32> -> tensor<16x1xf32>
+    %norm_x1 = tt.broadcast %lp23 : tensor<16x1xf32> -> tensor<16x128xf32> loc(#loc101)
+    %norm_x1_28 = arith.mulf %X_row_13, %norm_x1 : tensor<16x128xf32> loc(#loc101)
+    tt.store %RSTD_ptr_10, %rstd_3_20 : tensor<16x!tt.ptr<f32>> loc(#loc41)
+    %lp24 = tt.splat %c1_i32 : i32 -> tensor<16xi32>
+    %0 = tt.addptr %RSTD_ptr_10, %lp24 : tensor<16x!tt.ptr<f32>>, tensor<16xi32> loc(#loc42)
+    tt.store %0, %rstd_2_24 : tensor<16x!tt.ptr<f32>> loc(#loc43)
+    %lp25 = tt.splat %c2_i32 : i32 -> tensor<16xi32>
+    %1 = tt.addptr %RSTD_ptr_10, %lp25 : tensor<16x!tt.ptr<f32>>, tensor<16xi32> loc(#loc44)
+    tt.store %1, %rstd_1_27 : tensor<16x!tt.ptr<f32>> loc(#loc45)
+    %Y_row = tt.splat %w0 : f32 -> tensor<128xf32> loc(#loc102)
+    %lp27 = tt.expand_dims %Y_row {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp26 = tt.broadcast %lp27 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %Y_row_29 = arith.mulf %lp26, %norm_x3_21 : tensor<16x128xf32> loc(#loc102)
+    %Y_row_30 = tt.splat %w1_14 : f32 -> tensor<128xf32> loc(#loc103)
+    %lp29 = tt.expand_dims %Y_row_30 {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp28 = tt.broadcast %lp29 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %Y_row_31 = arith.mulf %lp28, %norm_x2_25 : tensor<16x128xf32> loc(#loc103)
+    %Y_row_32 = arith.addf %Y_row_29, %Y_row_31 : tensor<16x128xf32> loc(#loc104)
+    %Y_row_33 = tt.splat %w2_15 : f32 -> tensor<128xf32> loc(#loc105)
+    %lp31 = tt.expand_dims %Y_row_33 {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp30 = tt.broadcast %lp31 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %Y_row_34 = arith.mulf %lp30, %norm_x1_28 : tensor<16x128xf32> loc(#loc105)
+    %Y_row_35 = arith.addf %Y_row_32, %Y_row_34 : tensor<16x128xf32> loc(#loc106)
+    %Y_row_36 = tt.splat %b : f32 -> tensor<128xf32> loc(#loc107)
+    %lp33 = tt.expand_dims %Y_row_36 {axis = 0 : i32} : tensor<128xf32> -> tensor<1x128xf32>
+    %lp32 = tt.broadcast %lp33 : tensor<1x128xf32> -> tensor<16x128xf32>
+    %Y_row_37 = arith.addf %Y_row_35, %lp32 : tensor<16x128xf32> loc(#loc107)
+    %lp34 = tt.expand_dims %Y_ptr_4 {axis = 1 : i32} : tensor<16x!tt.ptr<f32>> -> tensor<16x1x!tt.ptr<f32>>
+    %2 = tt.broadcast %lp34 : tensor<16x1x!tt.ptr<f32>> -> tensor<16x128x!tt.ptr<f32>> loc(#loc52)
+    %lp36 = tt.expand_dims %col_offsets {axis = 0 : i32} : tensor<128xi32> -> tensor<1x128xi32>
+    %lp35 = tt.broadcast %lp36 : tensor<1x128xi32> -> tensor<16x128xi32>
+    %3 = tt.addptr %2, %lp35 : tensor<16x128x!tt.ptr<f32>>, tensor<16x128xi32> loc(#loc52)
+    %lp38 = tt.expand_dims %mask_1 {axis = 0 : i32} : tensor<128xi1> -> tensor<1x128xi1>
+    %lp37 = tt.broadcast %lp38 : tensor<1x128xi1> -> tensor<16x128xi1>
+    tt.store %3, %Y_row_37, %lp37 : tensor<16x128x!tt.ptr<f32>> loc(#loc53)
+    tt.return loc(#loc54)
+  } loc(#loc)
+} loc(#loc)
+#loc2 = loc("lk057.py":39:20)
+#loc3 = loc("lk057.py":29:28)
+#loc4 = loc("lk057.py":29:34)
+#loc5 = loc("lk057.py":30:31)
+#loc6 = loc("lk057.py":31:25)
+#loc7 = loc("lk057.py":34:23)
+#loc8 = loc("lk057.py":34:13)
+#loc9 = loc("lk057.py":35:23)
+#loc10 = loc("lk057.py":35:13)
+#loc11 = loc("lk057.py":36:26)
+#loc12 = loc("lk057.py":36:16)
+#loc13 = loc("lk057.py":39:28)
+#loc14 = loc("lk057.py":42:17)
+#loc15 = loc("lk057.py":43:25)
+#loc16 = loc("lk057.py":43:17)
+#loc17 = loc("lk057.py":44:25)
+#loc18 = loc("lk057.py":44:17)
+#loc19 = loc("lk057.py":45:16)
+#loc20 = loc("lk057.py":48:21)
+#loc21 = loc("lk057.py":48:29)
+#loc22 = loc("lk057.py":53:36)
+#loc23 = loc("standard.py":302:36)
+#loc25 = loc("standard.py":272:15)
+#loc26 = loc("lk057.py":53:54)
+#loc27 = loc("lk057.py":54:35)
+#loc28 = loc("lk057.py":54:19)
+#loc29 = loc("lk057.py":55:23)
+#loc30 = loc("lk057.py":58:36)
+#loc32 = loc("lk057.py":58:54)
+#loc33 = loc("lk057.py":59:35)
+#loc34 = loc("lk057.py":59:19)
+#loc35 = loc("lk057.py":60:23)
+#loc37 = loc("lk057.py":63:54)
+#loc38 = loc("lk057.py":64:35)
+#loc39 = loc("lk057.py":64:19)
+#loc40 = loc("lk057.py":65:23)
+#loc41 = loc("lk057.py":68:27)
+#loc42 = loc("lk057.py":69:24)
+#loc43 = loc("lk057.py":69:27)
+#loc44 = loc("lk057.py":70:24)
+#loc45 = loc("lk057.py":70:27)
+#loc46 = loc("lk057.py":73:17)
+#loc47 = loc("lk057.py":73:32)
+#loc48 = loc("lk057.py":73:27)
+#loc49 = loc("lk057.py":73:47)
+#loc50 = loc("lk057.py":73:42)
+#loc51 = loc("lk057.py":73:57)
+#loc52 = loc("lk057.py":76:21)
+#loc53 = loc("lk057.py":76:34)
+#loc54 = loc("lk057.py":76:4)
+#loc65 = loc("X_row"(#loc2))
+#loc66 = loc("row_idx"(#loc3))
+#loc67 = loc("row_idx"(#loc4))
+#loc68 = loc("col_offsets"(#loc5))
+#loc69 = loc("mask"(#loc6))
+#loc70 = loc("Y_ptr"(#loc7))
+#loc71 = loc("Y_ptr"(#loc8))
+#loc72 = loc("X_ptr"(#loc9))
+#loc73 = loc("X_ptr"(#loc10))
+#loc74 = loc("RSTD_ptr"(#loc11))
+#loc75 = loc("RSTD_ptr"(#loc12))
+#loc76 = loc("X_row"(#loc13))
+#loc77 = loc("w0"(#loc14))
+#loc78 = loc("w1"(#loc15))
+#loc79 = loc("w1"(#loc16))
+#loc80 = loc("w2"(#loc17))
+#loc81 = loc("w2"(#loc18))
+#loc82 = loc("b"(#loc19))
+#loc83 = loc("X_pow3"(#loc20))
+#loc84 = loc("X_pow3"(#loc21))
+#loc85 = loc("mean_square_3"(#loc22))
+#loc87 = loc("mean_square_3"(#loc26))
+#loc88 = loc("rstd_3"(#loc27))
+#loc89 = loc("rstd_3"(#loc28))
+#loc90 = loc("norm_x3"(#loc29))
+#loc91 = loc("mean_square_2"(#loc30))
+#loc93 = loc("mean_square_2"(#loc32))
+#loc94 = loc("rstd_2"(#loc33))
+#loc95 = loc("rstd_2"(#loc34))
+#loc96 = loc("norm_x2"(#loc35))
+#loc98 = loc("mean_square_1"(#loc37))
+#loc99 = loc("rstd_1"(#loc38))
+#loc100 = loc("rstd_1"(#loc39))
+#loc101 = loc("norm_x1"(#loc40))
+#loc102 = loc("Y_row"(#loc46))
+#loc103 = loc("Y_row"(#loc47))
+#loc104 = loc("Y_row"(#loc48))
+#loc105 = loc("Y_row"(#loc49))
+#loc106 = loc("Y_row"(#loc50))
+#loc107 = loc("Y_row"(#loc51))
+#loc108 = loc(callsite(#loc23 at #loc86))
+#loc110 = loc(callsite(#loc23 at #loc92))
+#loc112 = loc(callsite(#loc23 at #loc97))
+#loc114 = loc(callsite(#loc25 at #loc108))
+#loc115 = loc(callsite(#loc25 at #loc110))
+#loc116 = loc(callsite(#loc25 at #loc112))

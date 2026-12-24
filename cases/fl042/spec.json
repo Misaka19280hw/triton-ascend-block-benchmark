@@ -1,0 +1,150 @@
+{
+  "order": [
+    "k",
+    "v",
+    "w",
+    "v_new",
+    "g",
+    "h",
+    "h0",
+    "ht",
+    "cu_seqlens",
+    "chunk_offsets",
+    "T",
+    "num_householder",
+    "H",
+    "K",
+    "V",
+    "BT",
+    "BV",
+    "USE_G",
+    "USE_INITIAL_STATE",
+    "STORE_FINAL_STATE",
+    "SAVE_NEW_VALUE",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        128,
+        4,
+        64
+      ],
+      "stride": [
+        32768,
+        256,
+        64,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "v": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        128,
+        4,
+        256
+      ],
+      "stride": [
+        131072,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "w": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        128,
+        4,
+        64
+      ],
+      "stride": [
+        32768,
+        256,
+        64,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "v_new": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        128,
+        4,
+        256
+      ],
+      "stride": [
+        131072,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        128,
+        4
+      ],
+      "stride": [
+        512,
+        4,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "h": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        2,
+        4,
+        64,
+        256
+      ],
+      "stride": [
+        131072,
+        65536,
+        16384,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "h0": null,
+    "ht": null,
+    "cu_seqlens": null,
+    "chunk_offsets": null,
+    "T": 128,
+    "num_householder": 1,
+    "H": 4,
+    "K": 64,
+    "V": 256,
+    "BT": 64,
+    "BV": 64,
+    "USE_G": true,
+    "USE_INITIAL_STATE": false,
+    "STORE_FINAL_STATE": false,
+    "SAVE_NEW_VALUE": true,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 4,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "v_new",
+    "h"
+  ],
+  "seed": 14004
+}

@@ -1,0 +1,108 @@
+{
+  "order": [
+    "q_ptr",
+    "k_ptr",
+    "cos",
+    "sin",
+    "sl",
+    "bs",
+    "n_qh",
+    "n_kh",
+    "hd",
+    "pad_n_qh",
+    "pad_n_kh",
+    "pad_hd",
+    "mrope_section_t",
+    "mrope_section_h",
+    "BLOCK_SIZE",
+    "BACKWARD_PASS"
+  ],
+  "args": {
+    "q_ptr": {
+      "shape": [
+        2,
+        128,
+        8,
+        128
+      ],
+      "stride": [
+        131072,
+        1024,
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "k_ptr": {
+      "shape": [
+        2,
+        128,
+        4,
+        128
+      ],
+      "stride": [
+        65536,
+        512,
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "cos": {
+      "shape": [
+        3,
+        2,
+        128,
+        128
+      ],
+      "stride": [
+        32768,
+        16384,
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "sin": {
+      "shape": [
+        3,
+        2,
+        128,
+        128
+      ],
+      "stride": [
+        32768,
+        16384,
+        128,
+        1
+      ],
+      "storage_offset": 0,
+      "dtype": "torch.float32"
+    },
+    "sl": 128,
+    "bs": 2,
+    "n_qh": 8,
+    "n_kh": 4,
+    "hd": 128,
+    "pad_n_qh": 8,
+    "pad_n_kh": 4,
+    "pad_hd": 128,
+    "mrope_section_t": 16,
+    "mrope_section_h": 24,
+    "BLOCK_SIZE": 8,
+    "BACKWARD_PASS": false
+  },
+  "options": {},
+  "writes": [
+    "k_ptr",
+    "q_ptr"
+  ],
+  "restore": [
+    "k_ptr",
+    "q_ptr"
+  ],
+  "seed": 14316
+}
