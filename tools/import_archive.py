@@ -11,7 +11,7 @@ from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from opbench.catalog import catalog
+from opbench.catalog import build, catalog
 
 
 def read(path):
@@ -100,6 +100,12 @@ def run(archive, dest):
     inventory = rows(archive / "scope_474.csv")
     types = {int(r["id"]): r for r in rows(archive / "merge_only/target_474.csv")}
     check(len(inventory) == 474 and len(selected) == 104 and not rows(review / "pending.csv"), "Wrong snapshot")
+    additions = archive / "native19"
+    extra = read(additions / "reviewed.json")
+    check(approved.keys().isdisjoint(extra), "Duplicate review")
+    approved.update(extra)
+    selected.extend(rows(additions / "retained.csv"))
+    check(set(approved) == {r["定义ID"] for r in selected}, "Review mismatch")
     source_revs = {r["repo"]: r["revision"] for r in inventory}
     names = {int(z["定义ID"]): z["编号"] for z in selected}
     check(len(names) == len(selected), "Duplicate definition")
@@ -112,8 +118,7 @@ def run(archive, dest):
             writer.writerow([i, source["repo"], source["path"], source["line"], source["kernel"],
                              types[i]["kind"], names.get(i, "")])
     records = []
-    paths = {e["id"]: e["path"] for e in catalog() if e["runner"]}
-    save(dest / "catalog.json", read(ROOT / "catalog.json"))
+    paths = {names[e["definition_id"]]: e["path"] for e in catalog() if e["definition_id"] in names}
     save(dest / "docs/device-validation.json", read(ROOT / "docs/device-validation.json"))
     for row in sorted(selected, key=lambda z: int(z["定义ID"])):
         name, i = row["编号"], int(row["定义ID"])
@@ -182,6 +187,7 @@ def run(archive, dest):
     save(dest / "data/manifest.json", dict(schema=1, date="2026-12-24", device="Ascend950PR_9579",
          compiler_commit=env["head"], measurement_library_sha256=env["native_sha256"],
          rule_mask=262647, source_revisions=source_revs, cases=records))
+    save(dest / "catalog.json", {"schema_version": 1, "operators": build(dest)})
 
 
 if __name__ == "__main__":

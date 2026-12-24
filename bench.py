@@ -8,7 +8,7 @@ import re
 from collections import Counter
 from pathlib import Path
 from statistics import median
-from opbench.catalog import build, catalog, case_path
+from opbench.catalog import build, catalog, case_path, retained
 
 ROOT = Path(__file__).resolve().parent
 LIMIT = {"CV": 2.0, "VV": 1.5}
@@ -57,7 +57,7 @@ def verify(root=ROOT):
     with (root / "data/inventory.csv").open(encoding="utf-8", newline="") as stream:
         inv = list(csv.DictReader(stream))
     records = manifest["cases"]
-    require(len(inv) == 474 and len(records) == 104 and manifest["schema"] == 1, "Snapshot size or schema")
+    require(len(inv) == 474 and len(records) == 112 and manifest["schema"] == 1, "Snapshot size or schema")
     require([int(x["id"]) for x in inv] == list(range(1, 475)), "Invalid inventory IDs")
     require(len({c["case"].casefold() for c in records}) == len(records), "Duplicate case")
     eligible = {int(x["id"]): x for x in inv if x["case"]}
@@ -66,6 +66,7 @@ def verify(root=ROOT):
     entries = catalog(root)
     require(entries == build(root), "Catalog does not match pinned inventory")
     paths = {e["id"]: root / e["path"] for e in entries if e["runner"]}
+    runnable = {e["id"]: e for e in entries if e["runner"]}
     require(set(paths) == {r["case"] for r in records}, "Unexpected case directories")
     results = []
     for rec in records:
@@ -95,11 +96,21 @@ def verify(root=ROOT):
         results.append(dict(id=rec["id"], case=name, repo=rec["repo"], kind=rec["kind"],
                             kernel=rec["kernel"], grid="x".join(map(str, a)),
                             merged_grid="x".join(map(str, b)), **stats, same_binary=same,
-                            mode_change=rec["mode_change"], review=rec["review"]))
+                            mode_change=rec["mode_change"], review=rec["review"],
+                            validation=runnable[name]["validation"], retained=retained(runnable[name])))
     audit = read(root / "data/f1-audit.json")
     require(audit["compiler_commit"] == manifest["compiler_commit"] and
             audit["device"] == manifest["device"], "Unexpected F1 audit environment")
     by_name = {r["case"]: r for r in records}
+    for trial in read(root / "docs/device-validation.json"):
+        name = trial["case"]
+        require(name in by_name, "Unknown validation case")
+        if trial["status"] in ("passed", "below_threshold"):
+            require(trial["mode"] == "paired" and trial["complete"] and trial["quiet"],
+                    f"{name}: unusable paired replay")
+            _, verdict = compare_replay(trial["result"], LIMIT[by_name[name]["kind"]])
+            expected = "PASS" if trial["status"] == "passed" else "BELOW"
+            require(verdict == expected, f"{name}: replay verdict mismatch")
     require(set(audit["cases"]) == {"L09-05", "K13-02", "K33-04", "V04-04", "V53-02"},
             "Missing independent F1 checks")
     for name, stock in audit["cases"].items():
@@ -158,11 +169,13 @@ def main():
         parser.error("No matching cases")
     if args.command == "verify":
         print(f"Verified {len(results)} pairs / {len(inventory)} definitions, {len(results)*10} paired batches")
+        print(f"Retained {sum(r['retained'] for r in results)} after checking paired replays")
         for repo, count in Counter(r["repo"] for r in inventory).items():
             sub = [r for r in table if r["repo"] == repo]
             if sub:
-                print(f"{repo:25} {len(sub):3}/{count:<3}  CV {sum(r['kind']=='CV' for r in sub):2}  "
-                      f"VV {sum(r['kind']=='VV' for r in sub):2}")
+                kept = Counter(r["kind"] for r in sub if r["retained"])
+                print(f"{repo:25} executable {len(sub):3}/{count:<3}  "
+                      f"retained CV {kept['CV']:2}  VV {kept['VV']:2}")
     elif args.command == "show":
         table = [r for r in table if r["case"] == args.value or str(r["id"]) == args.value]
         if len(table) != 1:
@@ -171,7 +184,8 @@ def main():
                          ensure_ascii=False, indent=2))
     elif args.command == "list":
         for r in table:
-            print(f"{r['case']:23} {r['kind']}  {r['speedup']:7.3f}x  {r['passed_pairs']:2}/10  {r['kernel']}")
+            print(f"{r['case']:23} {r['kind']}  {r['speedup']:7.3f}x  {r['passed_pairs']:2}/10  "
+                  f"{r['validation']:23} {r['kernel']}")
     else:
         rerun = read(Path(args.value))
         archived = {e["id"] for e in catalog() if not e["runner"]}

@@ -9,7 +9,7 @@ id,repo,path,line,kernel,kind,case
 8,LigerKernel,src/liger_kernel/ops/backends/_ascend/ops/geglu.py,48,_geglu_backward_kernel_flat,VV,
 9,LigerKernel,src/liger_kernel/ops/backends/_ascend/ops/layer_norm.py,18,_layer_norm_forward_kernel_npu,VV,L09-05
 10,LigerKernel,src/liger_kernel/ops/backends/_ascend/ops/layer_norm.py,132,_layer_norm_backward_kernel,VV,
-11,LigerKernel,src/liger_kernel/ops/backends/_ascend/ops/llama4_rope.py,22,_triton_llama4_rope_npu,VV,
+11,LigerKernel,src/liger_kernel/ops/backends/_ascend/ops/llama4_rope.py,22,_triton_llama4_rope_npu,VV,lk011
 12,LigerKernel,src/liger_kernel/ops/backends/_ascend/ops/poly_norm.py,24,_poly_norm_forward_kernel,VV,lk012
 13,LigerKernel,src/liger_kernel/ops/backends/_ascend/ops/poly_norm.py,123,_poly_norm_backward_kernel,VV,
 14,LigerKernel,src/liger_kernel/ops/backends/_ascend/ops/qwen2vl_mrope.py,10,_triton_qwen2vl_mrope_npu,VV,
@@ -52,7 +52,7 @@ id,repo,path,line,kernel,kind,case
 51,LigerKernel,src/liger_kernel/ops/kl_div.py,91,_kldiv_kernel_backward,VV,lk051
 52,LigerKernel,src/liger_kernel/ops/layer_norm.py,27,_layer_norm_forward_kernel,VV,lk052
 53,LigerKernel,src/liger_kernel/ops/layer_norm.py,90,_layer_norm_backward_kernel,VV,
-54,LigerKernel,src/liger_kernel/ops/llama4_rope.py,20,_llama4_rope_kernel,VV,
+54,LigerKernel,src/liger_kernel/ops/llama4_rope.py,20,_llama4_rope_kernel,VV,lk054
 55,LigerKernel,src/liger_kernel/ops/multi_token_attention.py,17,_mask_fwd_kernel,VV,
 56,LigerKernel,src/liger_kernel/ops/multi_token_attention.py,45,_mask_bwd_kernel,VV,
 57,LigerKernel,src/liger_kernel/ops/poly_norm.py,24,_poly_norm_forward_kernel,VV,lk057
@@ -117,9 +117,9 @@ id,repo,path,line,kernel,kind,case
 116,flash-linear-attention,fla/modules/layernorm_gated.py,187,layer_norm_bwd_kernel,VV,
 117,flash-linear-attention,fla/modules/rotary.py,47,rotary_embedding_kernel,VV,
 118,flash-linear-attention,fla/modules/token_shift.py,68,token_shift_fwd_kernel_short,VV,gc042
-119,flash-linear-attention,fla/modules/token_shift.py,160,token_shift_fwd_kernel_long,VV,
+119,flash-linear-attention,fla/modules/token_shift.py,160,token_shift_fwd_kernel_long,VV,gc039
 120,flash-linear-attention,fla/modules/token_shift.py,236,token_shift_bwd_kernel_short,VV,gc040
-121,flash-linear-attention,fla/modules/token_shift.py,314,token_shift_bwd_kernel_long,VV,
+121,flash-linear-attention,fla/modules/token_shift.py,314,token_shift_bwd_kernel_long,VV,gc041
 122,flash-linear-attention,fla/ops/abc/chunk.py,19,chunk_abc_fwd_kernel_h,CV,
 123,flash-linear-attention,fla/ops/abc/chunk.py,83,chunk_abc_fwd_kernel_intra_K,CV,
 124,flash-linear-attention,fla/ops/abc/chunk.py,133,chunk_abc_fwd_kernel_K,CV,
@@ -168,7 +168,7 @@ id,repo,path,line,kernel,kind,case
 167,flash-linear-attention,fla/ops/common/chunk_o.py,329,chunk_bwd_kernel_dv,CV,fl027
 168,flash-linear-attention,fla/ops/common/chunk_o.py,431,chunk_bwd_kernel_dv_local,CV,
 169,flash-linear-attention,fla/ops/common/chunk_scaled_dot_kkt.py,32,chunk_scaled_dot_kkt_fwd_kernel,CV,
-170,flash-linear-attention,fla/ops/common/fused_chunk.py,46,fused_chunk_fwd_kernel,CV,
+170,flash-linear-attention,fla/ops/common/fused_chunk.py,46,fused_chunk_fwd_kernel,CV,fl029
 171,flash-linear-attention,fla/ops/common/fused_chunk.py,180,fused_chunk_bwd_kernel,CV,
 172,flash-linear-attention,fla/ops/common/fused_recurrent.py,30,fused_recurrent_fwd_kernel,VV,
 173,flash-linear-attention,fla/ops/common/fused_recurrent.py,163,fused_recurrent_bwd_kernel,VV,
@@ -229,7 +229,7 @@ id,repo,path,line,kernel,kind,case
 228,flash-linear-attention,fla/ops/generalized_delta_rule/dplr/wy_fast_fwd.py,156,wu_fwd_kernel,CV,
 229,flash-linear-attention,fla/ops/generalized_delta_rule/iplr/chunk.py,41,chunk_generalized_iplr_delta_rule_fwd_kernel_h,CV,fl070
 230,flash-linear-attention,fla/ops/generalized_delta_rule/iplr/chunk.py,125,chunk_generalized_iplr_delta_rule_fwd_kernel_h_fp64,,
-231,flash-linear-attention,fla/ops/generalized_delta_rule/iplr/chunk.py,209,chunk_generalized_iplr_delta_rule_fwd_kernel_o,CV,
+231,flash-linear-attention,fla/ops/generalized_delta_rule/iplr/chunk.py,209,chunk_generalized_iplr_delta_rule_fwd_kernel_o,CV,fl072
 232,flash-linear-attention,fla/ops/generalized_delta_rule/iplr/fused_recurrent.py,31,fused_recurrent_fwd_kernel,VV,
 233,flash-linear-attention,fla/ops/generalized_delta_rule/iplr/fused_recurrent.py,122,fused_recurrent_bwd_kernel,VV,
 234,flash-linear-attention,fla/ops/generalized_delta_rule/iplr/wy_fast.py,30,prepare_wy_repr_fwd_kernel_chunk32,CV,
@@ -394,7 +394,7 @@ id,repo,path,line,kernel,kind,case
 393,sgl-kernel-npu,python/sgl_kernel_npu/sgl_kernel_npu/mamba/mamba_state_update_triton.py,21,move_cache_dynamic_last_kernel_h_block,VV,
 394,sgl-kernel-npu,python/sgl_kernel_npu/sgl_kernel_npu/mamba/mamba_state_update_triton.py,150,_conv_state_rollback_kernel,VV,
 395,sgl-kernel-npu,python/sgl_kernel_npu/sgl_kernel_npu/mem_cache/allocator.py,8,alloc_extend_kernel,VV,
-396,sgl-kernel-npu,python/sgl_kernel_npu/sgl_kernel_npu/moe/mul_add.py,8,mul_add_kernel,VV,
+396,sgl-kernel-npu,python/sgl_kernel_npu/sgl_kernel_npu/moe/mul_add.py,8,mul_add_kernel,VV,sg029
 397,sgl-kernel-npu,python/sgl_kernel_npu/sgl_kernel_npu/moe/zero_experts_compute_identity.py,7,experts_compute_identity_kernel,VV,
 398,sgl-kernel-npu,python/sgl_kernel_npu/sgl_kernel_npu/norm/add_rmsnorm_bias.py,9,add_rmsnorm_bias_kernel,VV,sg031
 399,sgl-kernel-npu,python/sgl_kernel_npu/sgl_kernel_npu/norm/add_rmsnorm_bias.py,170,add_gemma_rms_norm_kernel,VV,K33-04
@@ -428,7 +428,7 @@ id,repo,path,line,kernel,kind,case
 427,vllm-ascend,vllm_ascend/ops/triton/fla/cumsum.py,22,chunk_local_cumsum_scalar_kernel,VV,
 428,vllm-ascend,vllm_ascend/ops/triton/fla/fused_qkvzba_split_reshape.py,21,fused_qkvzba_split_reshape_cat_kernel,VV,
 429,vllm-ascend,vllm_ascend/ops/triton/fla/l2norm.py,18,l2norm_fwd_kernel2_loop,VV,
-430,vllm-ascend,vllm_ascend/ops/triton/fla/layernorm_guard.py,22,layer_norm_fwd_kernel,VV,
+430,vllm-ascend,vllm_ascend/ops/triton/fla/layernorm_guard.py,22,layer_norm_fwd_kernel,VV,vl015
 431,vllm-ascend,vllm_ascend/ops/triton/fla/sigmoid_gating.py,180,fused_sigmoid_gating_delta_rule_update_kernel,VV,
 432,vllm-ascend,vllm_ascend/ops/triton/fla/solve_tril.py,22,solve_tril_16x16_kernel,VV,
 433,vllm-ascend,vllm_ascend/ops/triton/fla/solve_tril.py,138,merge_16x16_to_32x32_inverse_kernel,CV,

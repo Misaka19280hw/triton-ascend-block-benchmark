@@ -249,6 +249,37 @@ def prepare(n):
                     else:
                         tol = 0.0001 if val.dtype == torch.float16 else 1e-05
                         torch.testing.assert_close(val.double(), truth, atol=tol, rtol=tol)
+            if n in ('gc039', 'gc041', 'sg029', 'lk011', 'lk054'):
+                # Keep an independent CPU check in addition to bitwise F1 parity.
+                assert got == baseline
+                if n in ('gc039', 'gc041'):
+                    x = tensor('x' if n == 'gc039' else 'dy')
+                    result = -x.clone()
+                    if n == 'gc039':
+                        result[:, 1:] = x[:, :-1] - x[:, 1:]
+                        targets = {'y': result}
+                    else:
+                        result[:, :-1] = x[:, 1:] - x[:, :-1]
+                        targets = {'dx': result}
+                elif n == 'sg029':
+                    targets = {'output_ptr': tensor('input1_ptr') * r['args']['factor'] + tensor('input2_ptr')}
+                else:
+                    real, imag = tensor('freqs_complex_ptr').double()[None, :, None].unbind(-1)
+                    imag = imag * r['args']['imag_sign']
+                    targets = {}
+                    for key in ('q_ptr', 'k_ptr'):
+                        x = tensor(key).double()
+                        u, v = x[..., ::2], x[..., 1::2]
+                        targets[key] = torch.stack((u * real - v * imag, u * imag + v * real), -1).reshape_as(x)
+                assert set(got) == set(targets)
+                checked = info.setdefault('independent', {})[label] = {}
+                for key, truth in targets.items():
+                    val = slabs[key][guard:-guard].cpu().reshape_as(truth)
+                    checked[key] = dict(max_abs=float((val.double() - truth.double()).abs().max()))
+                    if n in ('lk011', 'lk054'):
+                        torch.testing.assert_close(val.double(), truth, atol=1e-6, rtol=1e-5)
+                    else:
+                        torch.testing.assert_close(val, truth, atol=0, rtol=0)
             own_ref[label] = got
             for _ in range(3):
                 launch(label)

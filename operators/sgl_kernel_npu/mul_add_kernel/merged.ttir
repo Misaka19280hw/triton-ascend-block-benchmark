@@ -1,0 +1,94 @@
+#loc = loc("sg029.py":6:0)
+#loc23 = loc("input1_ptr"(#loc))
+#loc24 = loc("input2_ptr"(#loc))
+#loc25 = loc("output_ptr"(#loc))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @mul_add_kernel(%input1_ptr: !tt.ptr<bf16> loc("input1_ptr"(#loc)), %input2_ptr: !tt.ptr<bf16> loc("input2_ptr"(#loc)), %output_ptr: !tt.ptr<bf16> loc("output_ptr"(#loc))) attributes {noinline = false} {
+    %cst = arith.constant dense<0.000000e+00> : tensor<32xbf16> loc(#loc1)
+    %c56_i32 = arith.constant 56 : i32 loc(#loc2)
+    %cst_0 = arith.constant dense<5.000000e-01> : tensor<32xbf16> loc(#loc1)
+    %valid_mask = arith.constant dense<32> : tensor<32xi32> loc(#loc26)
+    %c32_i32 = arith.constant 32 : i32 loc(#loc1)
+    %physical = tt.get_program_id x : i32 loc(#loc27)
+    %ngroups = tt.get_num_programs x : i32 loc(#loc28)
+    %factor = arith.constant 8 : i32
+    %row_start = arith.muli %physical, %factor : i32
+    %row_step = arith.muli %ngroups, %factor : i32
+    %cols = tt.make_range {end = 32 : i32, start = 0 : i32} : tensor<32xi32> loc(#loc29)
+    %valid_mask_1 = arith.cmpi slt, %cols, %valid_mask : tensor<32xi32> loc(#loc26)
+    %lanes = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32>
+    %width = tt.splat %c32_i32 : i32 -> tensor<8xi32>
+    %delta = arith.muli %lanes, %width : tensor<8xi32>
+    %perRow = tt.expand_dims %delta {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
+    %offsetRows = tt.broadcast %perRow : tensor<8x1xi32> -> tensor<8x32xi32>
+    %colVec1 = tt.expand_dims %cols {axis = 0 : i32} : tensor<32xi32> -> tensor<1x32xi32>
+    %colVec = tt.broadcast %colVec1 : tensor<1x32xi32> -> tensor<8x32xi32>
+    %valid1 = tt.expand_dims %valid_mask_1 {axis = 0 : i32} : tensor<32xi1> -> tensor<1x32xi1>
+    %valid = tt.broadcast %valid1 : tensor<1x32xi1> -> tensor<8x32xi1>
+    %scalarFactor1 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<32xbf16> -> tensor<1x32xbf16>
+    %scalarFactor = tt.broadcast %scalarFactor1 : tensor<1x32xbf16> -> tensor<8x32xbf16>
+    %zeroVec1 = tt.expand_dims %cst {axis = 0 : i32} : tensor<32xbf16> -> tensor<1x32xbf16>
+    %zeroVec = tt.broadcast %zeroVec1 : tensor<1x32xbf16> -> tensor<8x32xbf16>
+    %laneCols = arith.addi %offsetRows, %colVec : tensor<8x32xi32>
+    %input_offsets = arith.muli %row_start, %c32_i32 : i32 loc(#loc30)
+    %input_offsets_2 = tt.splat %input_offsets : i32 -> tensor<8x32xi32> loc(#loc31)
+    %input_offsets_3 = arith.addi %input_offsets_2, %laneCols : tensor<8x32xi32> loc(#loc31)
+    %routed_values = tt.splat %input1_ptr : !tt.ptr<bf16> -> tensor<8x32x!tt.ptr<bf16>> loc(#loc32)
+    %shared_values = tt.splat %input2_ptr : !tt.ptr<bf16> -> tensor<8x32x!tt.ptr<bf16>> loc(#loc33)
+    %input_offsets_4 = arith.muli %row_step, %c32_i32 : i32 loc(#loc34)
+    %input_offsets_5 = tt.splat %input_offsets_4 : i32 -> tensor<8x32xi32> loc(#loc35)
+    %input_offsets_6 = scf.for %row_idx = %row_start to %c56_i32 step %row_step iter_args(%input_offsets_7 = %input_offsets_3) -> (tensor<8x32xi32>)  : i32 {
+      %routed_values_8 = tt.addptr %routed_values, %input_offsets_7 : tensor<8x32x!tt.ptr<bf16>>, tensor<8x32xi32> loc(#loc32)
+      %routed_values_9 = tt.load %routed_values_8, %valid, %zeroVec : tensor<8x32x!tt.ptr<bf16>> loc(#loc37)
+      %shared_values_10 = tt.addptr %shared_values, %input_offsets_7 : tensor<8x32x!tt.ptr<bf16>>, tensor<8x32xi32> loc(#loc33)
+      %shared_values_11 = tt.load %shared_values_10, %valid, %zeroVec : tensor<8x32x!tt.ptr<bf16>> loc(#loc38)
+      %buffered_values = arith.mulf %routed_values_9, %scalarFactor : tensor<8x32xbf16> loc(#loc39)
+      %buffered_values_12 = arith.addf %buffered_values, %shared_values_11 : tensor<8x32xbf16> loc(#loc40)
+      %0 = arith.muli %row_idx, %c32_i32 : i32 loc(#loc17)
+      %1 = tt.addptr %output_ptr, %0 : !tt.ptr<bf16>, i32 loc(#loc18)
+      %2 = tt.splat %1 : !tt.ptr<bf16> -> tensor<8x32x!tt.ptr<bf16>> loc(#loc19)
+      %3 = tt.addptr %2, %laneCols : tensor<8x32x!tt.ptr<bf16>>, tensor<8x32xi32> loc(#loc19)
+      tt.store %3, %buffered_values_12, %valid : tensor<8x32x!tt.ptr<bf16>> loc(#loc20)
+      %input_offsets_13 = arith.addi %input_offsets_7, %input_offsets_5 : tensor<8x32xi32> loc(#loc35)
+      scf.yield %input_offsets_13 : tensor<8x32xi32> loc(#loc21)
+    } loc(#loc36)
+    tt.return loc(#loc22)
+  } loc(#loc)
+} loc(#loc)
+#loc1 = loc(unknown)
+#loc2 = loc("sg029.py":20:51)
+#loc3 = loc("sg029.py":18:24)
+#loc4 = loc("sg029.py":15:30)
+#loc5 = loc("sg029.py":16:31)
+#loc6 = loc("sg029.py":17:24)
+#loc7 = loc("sg029.py":19:32)
+#loc8 = loc("sg029.py":19:46)
+#loc9 = loc("sg029.py":21:45)
+#loc10 = loc("sg029.py":22:45)
+#loc11 = loc("sg029.py":30:36)
+#loc12 = loc("sg029.py":30:25)
+#loc13 = loc("sg029.py":21:32)
+#loc14 = loc("sg029.py":22:32)
+#loc15 = loc("sg029.py":23:42)
+#loc16 = loc("sg029.py":23:51)
+#loc17 = loc("sg029.py":25:35)
+#loc18 = loc("sg029.py":25:25)
+#loc19 = loc("sg029.py":25:49)
+#loc20 = loc("sg029.py":26:12)
+#loc21 = loc("sg029.py":30:8)
+#loc22 = loc("sg029.py":20:4)
+#loc26 = loc("valid_mask"(#loc3))
+#loc27 = loc("row_start"(#loc4))
+#loc28 = loc("row_step"(#loc5))
+#loc29 = loc("cols"(#loc6))
+#loc30 = loc("input_offsets"(#loc7))
+#loc31 = loc("input_offsets"(#loc8))
+#loc32 = loc("routed_values"(#loc9))
+#loc33 = loc("shared_values"(#loc10))
+#loc34 = loc("input_offsets"(#loc11))
+#loc35 = loc("input_offsets"(#loc12))
+#loc36 = loc("input_offsets"(#loc2))
+#loc37 = loc("routed_values"(#loc13))
+#loc38 = loc("shared_values"(#loc14))
+#loc39 = loc("buffered_values"(#loc15))
+#loc40 = loc("buffered_values"(#loc16))

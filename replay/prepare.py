@@ -80,8 +80,9 @@ def build(root, row, dest, case):
         files.extend([tag+".json", tag+".py"])
         cfg = read(base / (tag+".json"))
         require(cfg["grid"] == case["grid"], "Different F1 grid")
-        if "Path(tag+'.prev')" in source:
-            require(cfg["merged_grid"] == case["merged_grid"], "Different merge grid")
+        if "Path(tag+'.old')" in source:
+            if "Path(tag+'.prev')" in source:
+                require(cfg["merged_grid"] == case["merged_grid"], "Different merge grid")
             files.append(tag+".old")
         if "fla_pinned_cache" in (base/(tag+".py")).read_text(encoding="utf8"):
             files.append("fla_pinned_cache.py")
@@ -111,8 +112,14 @@ def main():
     root, out = args.archive.resolve(), args.destination.resolve()
     require(not out.is_relative_to(REPO), "Keep private runtime sources out of the repository")
     cases = {z["case"]:z for z in read(REPO / "data/manifest.json")["cases"]}
-    with (root / "native18/retained.csv").open(encoding="utf-8-sig",newline="") as f:
-        rows = {r['编号']:r for r in csv.DictReader(f)}
+    rows = {}
+    for batch in ("native18", "native19"):
+        path = root / batch / "retained.csv"
+        if path.is_file():
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    require(row["编号"] not in rows, "Duplicate archive case")
+                    rows[row["编号"]] = row
     names = list(dict.fromkeys(args.case)) if args.case else list(cases)
     require(names and all(n in cases and n in rows and re.fullmatch(r"[\w-]+",n)
                           for n in names), "Unknown or missing selection")

@@ -1,0 +1,119 @@
+#loc = loc("gc039.py":5:0)
+#loc26 = loc("x"(#loc))
+#loc27 = loc("y"(#loc))
+#loc28 = loc("T"(#loc))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @token_shift_fwd_kernel_long(%x: !tt.ptr<f32> loc("x"(#loc)), %y: !tt.ptr<f32> loc("y"(#loc)), %T: i32 loc("T"(#loc))) attributes {noinline = false} {
+    %c1_i32 = arith.constant 1 : i32 loc(#loc1)
+    %cst = arith.constant dense<0.000000e+00> : tensor<64xf32> loc(#loc2)
+    %cst_0 = arith.constant dense<64> : tensor<64xi32> loc(#loc2)
+    %c64_i32 = arith.constant 64 : i32 loc(#loc2)
+    %0 = tt.get_program_id x : i32 loc(#loc3)
+    %lpPid = tt.get_program_id y : i32 loc(#loc4)
+    %lpFactor = arith.constant 8 : i32
+    %lpBase = arith.muli %lpPid, %lpFactor : i32
+    %lpOffsets = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32>
+    %lp1 = tt.splat %lpBase : i32 -> tensor<8xi32>
+    %1 = arith.addi %lp1, %lpOffsets : tensor<8xi32>
+    %lp2 = tt.splat %T : i32 -> tensor<8xi32>
+    %2 = arith.muli %1, %lp2 : tensor<8xi32> loc(#loc5)
+    %t_start = arith.muli %0, %c64_i32 : i32 loc(#loc29)
+    %t_end = arith.addi %t_start, %c64_i32 : i32 loc(#loc30)
+    %t_end_1 = arith.minsi %t_end, %T : i32 loc(#loc31)
+    %o_d = tt.make_range {end = 64 : i32, start = 0 : i32} : tensor<64xi32> loc(#loc32)
+    %m_d = arith.cmpi slt, %o_d, %cst_0 : tensor<64xi32> loc(#loc33)
+    %b_x = tt.splat %x : !tt.ptr<f32> -> tensor<64x!tt.ptr<f32>> loc(#loc34)
+    %3 = tt.splat %y : !tt.ptr<f32> -> tensor<64x!tt.ptr<f32>> loc(#loc12)
+    scf.for %t = %t_start to %t_end_1 step %c1_i32  : i32 {
+      %lp3 = tt.splat %t : i32 -> tensor<8xi32>
+      %global_t = arith.addi %2, %lp3 : tensor<8xi32> loc(#loc35)
+      %lp4 = tt.splat %c64_i32 : i32 -> tensor<8xi32>
+      %offset = arith.muli %global_t, %lp4 : tensor<8xi32> loc(#loc36)
+      %lp5 = tt.expand_dims %offset {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
+      %offset_2 = tt.broadcast %lp5 : tensor<8x1xi32> -> tensor<8x64xi32> loc(#loc37)
+      %lp7 = tt.expand_dims %o_d {axis = 0 : i32} : tensor<64xi32> -> tensor<1x64xi32>
+      %lp6 = tt.broadcast %lp7 : tensor<1x64xi32> -> tensor<8x64xi32>
+      %offset_3 = arith.addi %offset_2, %lp6 : tensor<8x64xi32> loc(#loc37)
+      %lp9 = tt.expand_dims %b_x {axis = 0 : i32} : tensor<64x!tt.ptr<f32>> -> tensor<1x64x!tt.ptr<f32>>
+      %lp8 = tt.broadcast %lp9 : tensor<1x64x!tt.ptr<f32>> -> tensor<8x64x!tt.ptr<f32>>
+      %b_x_4 = tt.addptr %lp8, %offset_3 : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc34)
+      %lp11 = tt.expand_dims %m_d {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
+      %lp10 = tt.broadcast %lp11 : tensor<1x64xi1> -> tensor<8x64xi1>
+      %lp13 = tt.expand_dims %cst {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
+      %lp12 = tt.broadcast %lp13 : tensor<1x64xf32> -> tensor<8x64xf32>
+      %b_x_5 = tt.load %b_x_4, %lp10, %lp12 : tensor<8x64x!tt.ptr<f32>> loc(#loc38)
+      %is_first = arith.cmpi eq, %global_t, %2 : tensor<8xi32>
+      %boundaryCol = tt.expand_dims %is_first {axis = 1 : i32} : tensor<8xi1> -> tensor<8x1xi1>
+      %boundaryMask = tt.broadcast %boundaryCol : tensor<8x1xi1> -> tensor<8x64xi1>
+      %ones = arith.constant dense<true> : tensor<8x64xi1>
+      %interior = arith.xori %boundaryMask, %ones : tensor<8x64xi1>
+        %lp15 = tt.expand_dims %cst {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
+        %lp14 = tt.broadcast %lp15 : tensor<1x64xf32> -> tensor<8x64xf32>
+        %boundaryResult = arith.subf %lp14, %b_x_5 : tensor<8x64xf32> loc(#loc45)
+        %lp17 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<64xi32> -> tensor<1x64xi32>
+        %lp16 = tt.broadcast %lp17 : tensor<1x64xi32> -> tensor<8x64xi32>
+        %prev_off = arith.subi %offset_3, %lp16 : tensor<8x64xi32> loc(#loc41)
+        %lp19 = tt.expand_dims %b_x {axis = 0 : i32} : tensor<64x!tt.ptr<f32>> -> tensor<1x64x!tt.ptr<f32>>
+        %lp18 = tt.broadcast %lp19 : tensor<1x64x!tt.ptr<f32>> -> tensor<8x64x!tt.ptr<f32>>
+        %b_prev = tt.addptr %lp18, %prev_off : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc42)
+        %lp21 = tt.expand_dims %m_d {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
+        %lp20 = tt.broadcast %lp21 : tensor<1x64xi1> -> tensor<8x64xi1>
+        %lp23 = tt.expand_dims %cst {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
+        %lp22 = tt.broadcast %lp23 : tensor<1x64xf32> -> tensor<8x64xf32>
+        %readNeighbour = arith.andi %lp20, %interior : tensor<8x64xi1>
+        %b_prev_6 = tt.load %b_prev, %readNeighbour, %lp22 : tensor<8x64x!tt.ptr<f32>> loc(#loc43)
+        %delta = arith.subf %b_prev_6, %b_x_5 : tensor<8x64xf32> loc(#loc46)
+      %4 = arith.select %boundaryMask, %boundaryResult, %delta : tensor<8x64xi1>, tensor<8x64xf32>
+      %lp25 = tt.expand_dims %3 {axis = 0 : i32} : tensor<64x!tt.ptr<f32>> -> tensor<1x64x!tt.ptr<f32>>
+      %lp24 = tt.broadcast %lp25 : tensor<1x64x!tt.ptr<f32>> -> tensor<8x64x!tt.ptr<f32>>
+      %5 = tt.addptr %lp24, %offset_3 : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc12)
+      %lp27 = tt.expand_dims %m_d {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
+      %lp26 = tt.broadcast %lp27 : tensor<1x64xi1> -> tensor<8x64xi1>
+      tt.store %5, %4, %lp26 : tensor<8x64x!tt.ptr<f32>> loc(#loc24)
+    } loc(#loc1)
+    tt.return loc(#loc25)
+  } loc(#loc)
+} loc(#loc)
+#loc1 = loc("gc039.py":40:28)
+#loc2 = loc(unknown)
+#loc3 = loc("gc039.py":22:30)
+#loc4 = loc("gc039.py":22:48)
+#loc5 = loc("gc039.py":33:25)
+#loc6 = loc("gc039.py":34:24)
+#loc7 = loc("gc039.py":35:37)
+#loc8 = loc("gc039.py":35:41)
+#loc9 = loc("gc039.py":37:34)
+#loc10 = loc("gc039.py":38:16)
+#loc11 = loc("gc039.py":43:26)
+#loc12 = loc("gc039.py":58:21)
+#loc13 = loc("gc039.py":41:25)
+#loc14 = loc("gc039.py":42:28)
+#loc15 = loc("gc039.py":42:32)
+#loc16 = loc("gc039.py":43:22)
+#loc17 = loc("gc039.py":44:32)
+#loc18 = loc("gc039.py":45:11)
+#loc19 = loc("gc039.py":52:25)
+#loc20 = loc("gc039.py":54:32)
+#loc21 = loc("gc039.py":55:33)
+#loc22 = loc("gc039.py":55:29)
+#loc23 = loc("gc039.py":56:29)
+#loc24 = loc("gc039.py":58:29)
+#loc25 = loc("gc039.py":40:4)
+#loc29 = loc("t_start"(#loc6))
+#loc30 = loc("t_end"(#loc7))
+#loc31 = loc("t_end"(#loc8))
+#loc32 = loc("o_d"(#loc9))
+#loc33 = loc("m_d"(#loc10))
+#loc34 = loc("b_x"(#loc11))
+#loc35 = loc("global_t"(#loc13))
+#loc36 = loc("offset"(#loc14))
+#loc37 = loc("offset"(#loc15))
+#loc38 = loc("b_x"(#loc16))
+#loc39 = loc("is_first"(#loc17))
+#loc40 = loc("delta"(#loc19))
+#loc41 = loc("prev_off"(#loc20))
+#loc42 = loc("b_prev"(#loc21))
+#loc43 = loc("b_prev"(#loc22))
+#loc44 = loc("delta"(#loc23))
+#loc45 = loc("delta"(#loc40))
+#loc46 = loc("delta"(#loc44))

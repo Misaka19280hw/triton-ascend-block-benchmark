@@ -1,4 +1,69 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "sg029",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 19121,
+      "tensors": {
+        "input1_ptr": {
+          "shape": [
+            56,
+            32
+          ],
+          "stride": [
+            32,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "input2_ptr": {
+          "shape": [
+            56,
+            32
+          ],
+          "stride": [
+            32,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "output_ptr": {
+          "shape": [
+            56,
+            32
+          ],
+          "stride": [
+            32,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "output_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          7,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

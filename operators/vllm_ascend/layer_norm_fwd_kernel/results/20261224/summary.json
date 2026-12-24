@@ -1,0 +1,14 @@
+{
+  "case": "vl015",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 5.118761075747166,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "X 轴合并 64 行。逐行恢复原循环次数，用有效行及原列掩码保护访存。保留动态步长和原来两次行内归约，未手动指定执行模式。",
+  "mode_change": "simd → mix_simd_simt"
+}

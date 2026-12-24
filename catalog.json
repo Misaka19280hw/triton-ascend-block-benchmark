@@ -142,7 +142,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0011",
+      "id": "lk011",
       "definition_id": 11,
       "name": "_triton_llama4_rope_npu",
       "kernel_symbol": "_triton_llama4_rope_npu",
@@ -151,9 +151,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_triton_llama4_rope_npu",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "lk012",
@@ -744,7 +744,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0054",
+      "id": "lk054",
       "definition_id": 54,
       "name": "_llama4_rope_kernel",
       "kernel_symbol": "_llama4_rope_kernel",
@@ -753,9 +753,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_llama4_rope_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0055",
@@ -1654,7 +1654,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0119",
+      "id": "gc039",
       "definition_id": 119,
       "name": "token_shift_fwd_kernel_long",
       "kernel_symbol": "token_shift_fwd_kernel_long",
@@ -1663,9 +1663,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/token_shift_fwd_kernel_long",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc040",
@@ -1682,7 +1682,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0121",
+      "id": "gc041",
       "definition_id": 121,
       "name": "token_shift_bwd_kernel_long",
       "kernel_symbol": "token_shift_bwd_kernel_long",
@@ -1691,9 +1691,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/token_shift_bwd_kernel_long",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0122",
@@ -2368,7 +2368,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0170",
+      "id": "fl029",
       "definition_id": 170,
       "name": "fused_chunk_fwd_kernel",
       "kernel_symbol": "fused_chunk_fwd_kernel",
@@ -2377,9 +2377,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_chunk_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0171",
@@ -3222,7 +3222,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0231",
+      "id": "fl072",
       "definition_id": 231,
       "name": "chunk_generalized_iplr_delta_rule_fwd_kernel_o",
       "kernel_symbol": "chunk_generalized_iplr_delta_rule_fwd_kernel_o",
@@ -3231,9 +3231,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_generalized_iplr_delta_rule_fwd_kernel_o",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0232",
@@ -5532,7 +5532,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0396",
+      "id": "sg029",
       "definition_id": 396,
       "name": "mul_add_kernel",
       "kernel_symbol": "mul_add_kernel",
@@ -5541,9 +5541,9 @@
       "type": "vv",
       "repo": "sgl-kernel-npu",
       "path": "operators/sgl_kernel_npu/mul_add_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0397",
@@ -6008,7 +6008,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0430",
+      "id": "vl015",
       "definition_id": 430,
       "name": "layer_norm_fwd_kernel",
       "kernel_symbol": "layer_norm_fwd_kernel",
@@ -6017,9 +6017,9 @@
       "type": "vv",
       "repo": "vllm-ascend",
       "path": "operators/vllm_ascend/layer_norm_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_MIXED"
     },
     {
       "id": "SRC0431",

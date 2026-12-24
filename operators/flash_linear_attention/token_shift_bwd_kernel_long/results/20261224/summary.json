@@ -1,0 +1,14 @@
+{
+  "case": "gc041",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.68899258659172,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Y 轴并行合并 8 个序列。每个逻辑 PID 独立判断末行，分支按行掩码执行，保留原列掩码、两支减法和时间循环。",
+  "mode_change": null
+}

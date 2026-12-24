@@ -110,6 +110,9 @@ def generate(check=False):
                                 f"{pair['passed_pairs']}/10 组过线。[设备计时](results/20261224/timings.json)", ""])
             if entry["validation"] != "HISTORICAL_ONLY":
                 description.extend([f"[新入口验证](../../../docs/VALIDATION.md) · {entry['validation']}", ""])
+            if entry["validation"] in ("PAIRED_MIXED", "PAIRED_BELOW_THRESHOLD"):
+                description.extend(["有有效的设备复测低于门槛。可单独复现，未计入 retained。", ""])
+                metric += "（复测未全部过线）"
             if not same:
                 description.extend(["外层装饰器按固定分块实验调整。函数参数和函数体保留原样。", ""])
             if pair["mode_change"]:

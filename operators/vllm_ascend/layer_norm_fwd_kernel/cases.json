@@ -1,4 +1,103 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "vl015",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 14316,
+      "tensors": {
+        "X": {
+          "dtype": "torch.bfloat16",
+          "shape": [
+            4096,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "Y": {
+          "dtype": "torch.bfloat16",
+          "shape": [
+            4096,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "W": {
+          "dtype": "torch.bfloat16",
+          "shape": [
+            64
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "B": {
+          "dtype": "torch.bfloat16",
+          "shape": [
+            64
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "Mean": {
+          "dtype": "torch.float32",
+          "shape": [
+            4096
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "Rstd": {
+          "dtype": "torch.float32",
+          "shape": [
+            4096
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "Mean",
+        "Rstd",
+        "Y"
+      ],
+      "options": {
+        "num_warps": 1,
+        "num_ctas": 1,
+        "num_stages": null
+      },
+      "baseline": {
+        "grid": [
+          4096,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          64,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

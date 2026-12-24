@@ -1,5 +1,5 @@
 {
-  "id": "SRC0011",
+  "id": "lk011",
   "definition_id": 11,
   "name": "_triton_llama4_rope_npu",
   "kernel_symbol": "_triton_llama4_rope_npu",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "LigerKernel",
   "path": "operators/liger_kernel/_triton_llama4_rope_npu",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/LigerKernel",
     "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
@@ -21,6 +21,20 @@
     "sha256": "acc2f967d7e4ba7962dffd22f2db011b8782a608033991aaeebb7ca04485e46c",
     "repository_license": "BSD-2-Clause"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "a711dd65e1251675a6a42e5608ce674dbad6b503320702e16806a14ee3b8acbd",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

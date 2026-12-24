@@ -25,6 +25,11 @@ def case_path(name, root=ROOT):
     return root / entry["path"]
 
 
+def retained(entry):
+    """Exclude a case if a valid paired replay contradicted its archived pass."""
+    return bool(entry["runner"]) and entry["validation"] not in {"PAIRED_BELOW_THRESHOLD", "PAIRED_MIXED"}
+
+
 def select(query, root=ROOT):
     entries = catalog(root)
     chosen = {}
@@ -33,6 +38,8 @@ def select(query, root=ROOT):
         slug = ALIASES.get(value, value)
         if value == "all":
             matches = entries
+        elif value == "retained":
+            matches = [e for e in entries if retained(e)]
         elif slug in SLUGS.values() or value in {n.lower() for n in SLUGS}:
             matches = [e for e in entries if SLUGS[e["repo"]] == slug or e["repo"].lower() == value]
         elif value in {"cv", "vv", "executable"}:
@@ -65,7 +72,11 @@ def build(root=ROOT):
     for state in priority:
         for trial in evidence:
             if trial["status"] == state and trial["complete"] and trial["quiet"]:
-                validation[trial["case"]] = states[state]
+                name = trial["case"]
+                if state == "passed" and validation.get(name) in ("PAIRED_BELOW_THRESHOLD", "PAIRED_MIXED"):
+                    validation[name] = "PAIRED_MIXED"
+                else:
+                    validation[name] = states[state]
     counts = Counter((row["repo"], row["kernel"].lower()) for row in inv)
     result = []
     for row in inv:

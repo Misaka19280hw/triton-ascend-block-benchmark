@@ -1,6 +1,47 @@
 """Rebuild measured inputs, validate outputs and prepare the launch callback."""
 from reference import REFS, reference, validate
 
+def chunk_output_reference(torch, args, buffers, guard):
+    """Independent FP64 reference for the fixed-length IPLR chunk output."""
+    batch, tokens, heads, keys = args['q']['shape']
+    block = args['BT']
+    assert not args['IS_VARLEN'] and tokens % block == 0 and keys <= 256
+
+    def stream(key):
+        data = buffers[key][guard:-guard].double()
+        return data.reshape(batch, tokens // block, block, heads, -1).transpose(2, 3)
+
+    q, k, beta, v, u = map(stream, ('q', 'k', 'b', 'v', 'u'))
+    state = buffers['h'][guard:-guard].double().reshape(batch, tokens // block, heads, keys, args['V'])
+    value = q @ state
+    value += (q @ k.transpose(-1, -2)).tril() @ v
+    value += (q @ beta.transpose(-1, -2)).tril() @ u
+    return (value * args['scale']).transpose(2, 3).contiguous().view(-1)
+
+
+def fused_chunk_reference(torch, args, buffers, guard):
+    """FP64 check for FLA's fixed-length kernel, with the preprocessed gate."""
+    batch, tokens, heads, keys = args['q']['shape']
+    block = args['BT']
+    assert tokens % block == 0 and args['USE_G'] and args['BK'] == keys
+    assert not any(args[k] for k in ('USE_G_GAMMA', 'USE_INITIAL_STATE', 'STORE_FINAL_STATE', 'IS_VARLEN'))
+
+    def chunks(key):
+        data = buffers[key][guard:-guard].double()
+        return data.reshape(batch, tokens // block, block, heads, -1).transpose(2, 3)
+
+    q, k, v, gate = map(chunks, ('q', 'k', 'v', 'g'))
+    state = torch.zeros(batch, heads, keys, args['V'], dtype=torch.float64)
+    outputs = []
+    for i in range(tokens // block):
+        query, key, value, g = q[:, i] * args['scale'], k[:, i], v[:, i], gate[:, i]
+        scores = (query @ key.transpose(-1, -2)) * torch.exp2(g - g.transpose(-1, -2)).tril()
+        outputs.append((scores @ value + (query @ state) * torch.exp2(g)).transpose(1, 2))
+        last = g[:, :, -1:]
+        state = state * torch.exp2(last) + key.transpose(-1, -2) @ (value * torch.exp2(last - g))
+    return torch.cat(outputs, dim=1).contiguous().view(-1)
+
+
 def prepare(n):
     r = read(n + '.json')
     info = report['cases'][n] = dict(symbol=r['symbol'], grid=r['grid'], compiled={}, failures={}, arms=[], ref=r.get('ref'), start=time.time())
@@ -110,6 +151,10 @@ def prepare(n):
     if numeric:
         references = reference(n, torch, r, buffers, guard)
         info['numeric'] = {}
+    if n == 'fl072':
+        fp64 = chunk_output_reference(torch, r['args'], buffers, guard)
+    elif n == 'fl029':
+        fp64 = fused_chunk_reference(torch, r['args'], buffers, guard)
     for label in jobs:
         try:
             if label != 'f1':
@@ -127,6 +172,12 @@ def prepare(n):
             else:
                 changed = sorted((k for k in set(got) | set(baseline) if got.get(k) != baseline.get(k)))
                 assert baseline == got, ('output bits differ', changed)
+            if n in ('fl072', 'fl029'):
+                assert set(got) == {'o'} and baseline == got
+                val = slabs['o'].cpu()[guard:-guard].double()
+                torch.testing.assert_close(val, fp64, atol=1.2e-7, rtol=0.002)
+                info.setdefault('independent_fp64', {})[label] = dict(
+                    count=val.numel(), max_error=float((val - fp64).abs().max()), atol=1.2e-7, rtol=0.002)
             own_ref[label] = got
             for _ in range(3):
                 launch(label)

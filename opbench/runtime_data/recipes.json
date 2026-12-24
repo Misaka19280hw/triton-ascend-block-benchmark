@@ -22,6 +22,12 @@
       "RSTD_ptr"
     ]
   },
+  "lk011": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
   "lk012": {
     "arm": "merged",
     "fixture": "standard",
@@ -101,6 +107,12 @@
     "domain": true
   },
   "lk052": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "rotate",
+    "domain": true
+  },
+  "lk054": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate",
@@ -335,6 +347,30 @@
       "y"
     ]
   },
+  "gc039": {
+    "arm": "lane8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": true,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "IS_VARLEN",
+      "NB",
+      "ND",
+      "STORE_FINAL_STATE",
+      "T",
+      "USE_INITIAL_STATE",
+      "cache",
+      "cache_out",
+      "chunk_indices",
+      "cu_seqlens",
+      "x",
+      "y"
+    ],
+    "cache": true
+  },
   "gc040": {
     "arm": "merged",
     "fixture": "standard",
@@ -354,6 +390,30 @@
       "grad_cache_in",
       "grad_cache_out"
     ]
+  },
+  "gc041": {
+    "arm": "lane8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": true,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "HAS_DCACHE",
+      "IS_VARLEN",
+      "NB",
+      "ND",
+      "T",
+      "USE_INITIAL_STATE",
+      "chunk_indices",
+      "cu_seqlens",
+      "dx",
+      "dy",
+      "grad_cache_in",
+      "grad_cache_out"
+    ],
+    "cache": true
   },
   "gc057": {
     "arm": "merged",
@@ -468,6 +528,11 @@
     "fixture": "cv",
     "order": "rotate",
     "time_noop": false
+  },
+  "fl029": {
+    "arm": "merge2_x",
+    "fixture": "cv",
+    "order": "reverse"
   },
   "gc072": {
     "arm": "merged",
@@ -610,6 +675,11 @@
     "fixture": "cv",
     "order": "rotate",
     "time_noop": false
+  },
+  "fl072": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
   },
   "gc090": {
     "arm": "merged",
@@ -1146,6 +1216,12 @@
     "fixture": "standard",
     "order": "rotate"
   },
+  "sg029": {
+    "arm": "lane8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": true
+  },
   "sg031": {
     "arm": "merged",
     "fixture": "standard",
@@ -1190,6 +1266,12 @@
     "arm": "p16",
     "fixture": "v04",
     "order": "reverse"
+  },
+  "vl015": {
+    "arm": "merged",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": true
   },
   "V53-02": {
     "arm": "rows2",

@@ -1,6 +1,6 @@
 # flash-linear-attention
 
-292 个定义，其中 63 项可执行。[来源许可](LICENSE)
+292 个定义，其中 67 项可执行。[来源许可](LICENSE)
 
 在根目录执行 `python tools/run.py plan --operator {slug}` 查看规格。
 
@@ -50,9 +50,9 @@
 | SRC0116 | [layer_norm_bwd_kernel](layer_norm_bwd_kernel__0116/) | VV | 仅归档 |
 | SRC0117 | [rotary_embedding_kernel](rotary_embedding_kernel/) | VV | 仅归档 |
 | gc042 | [token_shift_fwd_kernel_short](token_shift_fwd_kernel_short/) | VV | 8.330× |
-| SRC0119 | [token_shift_fwd_kernel_long](token_shift_fwd_kernel_long/) | VV | 仅归档 |
+| gc039 | [token_shift_fwd_kernel_long](token_shift_fwd_kernel_long/) | VV | 3.591× |
 | gc040 | [token_shift_bwd_kernel_short](token_shift_bwd_kernel_short/) | VV | 8.042× |
-| SRC0121 | [token_shift_bwd_kernel_long](token_shift_bwd_kernel_long/) | VV | 仅归档 |
+| gc041 | [token_shift_bwd_kernel_long](token_shift_bwd_kernel_long/) | VV | 3.689× |
 | SRC0122 | [chunk_abc_fwd_kernel_h](chunk_abc_fwd_kernel_h/) | CV | 仅归档 |
 | SRC0123 | [chunk_abc_fwd_kernel_intra_K](chunk_abc_fwd_kernel_intra_K/) | CV | 仅归档 |
 | SRC0124 | [chunk_abc_fwd_kernel_K](chunk_abc_fwd_kernel_K/) | CV | 仅归档 |
@@ -101,7 +101,7 @@
 | fl027 | [chunk_bwd_kernel_dv](chunk_bwd_kernel_dv/) | CV | 2.501× |
 | SRC0168 | [chunk_bwd_kernel_dv_local](chunk_bwd_kernel_dv_local/) | CV | 仅归档 |
 | SRC0169 | [chunk_scaled_dot_kkt_fwd_kernel](chunk_scaled_dot_kkt_fwd_kernel__0169/) | CV | 仅归档 |
-| SRC0170 | [fused_chunk_fwd_kernel](fused_chunk_fwd_kernel/) | CV | 仅归档 |
+| fl029 | [fused_chunk_fwd_kernel](fused_chunk_fwd_kernel/) | CV | 2.143× |
 | SRC0171 | [fused_chunk_bwd_kernel](fused_chunk_bwd_kernel/) | CV | 仅归档 |
 | SRC0172 | [fused_recurrent_fwd_kernel](fused_recurrent_fwd_kernel__0172/) | VV | 仅归档 |
 | SRC0173 | [fused_recurrent_bwd_kernel](fused_recurrent_bwd_kernel__0173/) | VV | 仅归档 |
@@ -162,7 +162,7 @@
 | SRC0228 | [wu_fwd_kernel](wu_fwd_kernel__0228/) | CV | 仅归档 |
 | fl070 | [chunk_generalized_iplr_delta_rule_fwd_kernel_h](chunk_generalized_iplr_delta_rule_fwd_kernel_h/) | CV | 3.245× |
 | SRC0230 | [chunk_generalized_iplr_delta_rule_fwd_kernel_h_fp64](chunk_generalized_iplr_delta_rule_fwd_kernel_h_fp64/) | UNKNOWN | 仅归档 |
-| SRC0231 | [chunk_generalized_iplr_delta_rule_fwd_kernel_o](chunk_generalized_iplr_delta_rule_fwd_kernel_o/) | CV | 仅归档 |
+| fl072 | [chunk_generalized_iplr_delta_rule_fwd_kernel_o](chunk_generalized_iplr_delta_rule_fwd_kernel_o/) | CV | 2.262× |
 | SRC0232 | [fused_recurrent_fwd_kernel](fused_recurrent_fwd_kernel__0232/) | VV | 仅归档 |
 | SRC0233 | [fused_recurrent_bwd_kernel](fused_recurrent_bwd_kernel__0233/) | VV | 仅归档 |
 | SRC0234 | [prepare_wy_repr_fwd_kernel_chunk32](prepare_wy_repr_fwd_kernel_chunk32__0234/) | CV | 仅归档 |

@@ -1,0 +1,134 @@
+{
+  "order": [
+    "q",
+    "k",
+    "v",
+    "g",
+    "g_gamma",
+    "o",
+    "h0",
+    "ht",
+    "cu_seqlens",
+    "scale",
+    "T",
+    "B",
+    "H",
+    "K",
+    "V",
+    "BT",
+    "BK",
+    "BV",
+    "USE_G",
+    "USE_G_GAMMA",
+    "USE_INITIAL_STATE",
+    "STORE_FINAL_STATE",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        512,
+        4,
+        32
+      ],
+      "stride": [
+        65536,
+        128,
+        32,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        512,
+        4,
+        32
+      ],
+      "stride": [
+        65536,
+        128,
+        32,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "v": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        512,
+        4,
+        256
+      ],
+      "stride": [
+        524288,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        512,
+        4
+      ],
+      "stride": [
+        2048,
+        4,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g_gamma": null,
+    "o": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        512,
+        4,
+        256
+      ],
+      "stride": [
+        524288,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "h0": null,
+    "ht": null,
+    "cu_seqlens": null,
+    "scale": 0.1767766952966369,
+    "T": 512,
+    "B": 7,
+    "H": 4,
+    "K": 32,
+    "V": 256,
+    "BT": 64,
+    "BK": 32,
+    "BV": 64,
+    "USE_G": true,
+    "USE_G_GAMMA": false,
+    "USE_INITIAL_STATE": false,
+    "STORE_FINAL_STATE": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 2,
+    "num_stages": 4,
+    "num_ctas": 1
+  },
+  "writes": [
+    "o"
+  ],
+  "seed": 19107
+}

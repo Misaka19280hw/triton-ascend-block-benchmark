@@ -1,6 +1,6 @@
 # sgl-kernel-npu
 
-48 个定义，其中 11 项可执行。[来源许可](LICENSE)
+48 个定义，其中 12 项可执行。[来源许可](LICENSE)
 
 在根目录执行 `python tools/run.py plan --operator {slug}` 查看规格。
 
@@ -35,7 +35,7 @@
 | SRC0393 | [move_cache_dynamic_last_kernel_h_block](move_cache_dynamic_last_kernel_h_block/) | VV | 仅归档 |
 | SRC0394 | [_conv_state_rollback_kernel](_conv_state_rollback_kernel/) | VV | 仅归档 |
 | SRC0395 | [alloc_extend_kernel](alloc_extend_kernel/) | VV | 仅归档 |
-| SRC0396 | [mul_add_kernel](mul_add_kernel/) | VV | 仅归档 |
+| sg029 | [mul_add_kernel](mul_add_kernel/) | VV | 1.932× |
 | SRC0397 | [experts_compute_identity_kernel](experts_compute_identity_kernel/) | VV | 仅归档 |
 | sg031 | [add_rmsnorm_bias_kernel](add_rmsnorm_bias_kernel/) | VV | 1.670× |
 | K33-04 | [add_gemma_rms_norm_kernel](add_gemma_rms_norm_kernel/) | VV | 1.933× |

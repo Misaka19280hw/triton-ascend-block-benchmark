@@ -19,7 +19,7 @@ def execute(*args):
 class CatalogTests(unittest.TestCase):
     def test_scopes(self):
         for selector, count in {"all": 474, "fla": 292, "liger": 74, "vllm": 60, "sgl": 48,
-                                "cv": 19, "vv": 85, "executable": 104}.items():
+                                "cv": 21, "vv": 91, "executable": 112}.items():
             self.assertEqual(len(select(selector)), count)
         for selector in ("K33-04", "399", "add_gemma_rms_norm_kernel"):
             self.assertEqual(select(selector)[0]["definition_id"], 399)
@@ -29,8 +29,14 @@ class CatalogTests(unittest.TestCase):
 
     def test_all_plans(self):
         plans = plan(catalog(), "all", "all", [])
-        self.assertEqual(sum(p["status"] == "not_executable" for p in plans), 370)
-        self.assertEqual(sum(p["status"] == "ready" for p in plans), 104)
+        self.assertEqual(sum(p["status"] == "not_executable" for p in plans), 362)
+        self.assertEqual(sum(p["status"] == "ready" for p in plans), 112)
+
+    def test_mixed_replays_stay_runnable_but_not_retained(self):
+        active = {e["id"] for e in select("executable")}
+        retained = {e["id"] for e in select("retained")}
+        self.assertEqual(active - retained, {"vl015"})
+        self.assertEqual(select("vl015")[0]["validation"], "PAIRED_MIXED")
 
     def test_isolated_cli(self):
         cmd = execute("plan", "--operator", "V04-04", "--suite", "bf16", "--variants", "manual")

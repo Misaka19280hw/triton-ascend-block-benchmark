@@ -1,6 +1,6 @@
 # vllm-ascend
 
-60 个定义，其中 2 项可执行。[来源许可](LICENSE)
+60 个定义，其中 3 项可执行。[来源许可](LICENSE)
 
 在根目录执行 `python tools/run.py plan --operator {slug}` 查看规格。
 
@@ -21,7 +21,7 @@
 | SRC0427 | [chunk_local_cumsum_scalar_kernel](chunk_local_cumsum_scalar_kernel/) | VV | 仅归档 |
 | SRC0428 | [fused_qkvzba_split_reshape_cat_kernel](fused_qkvzba_split_reshape_cat_kernel/) | VV | 仅归档 |
 | SRC0429 | [l2norm_fwd_kernel2_loop](l2norm_fwd_kernel2_loop/) | VV | 仅归档 |
-| SRC0430 | [layer_norm_fwd_kernel](layer_norm_fwd_kernel/) | VV | 仅归档 |
+| vl015 | [layer_norm_fwd_kernel](layer_norm_fwd_kernel/) | VV | 5.119×（复测未全部过线） |
 | SRC0431 | [fused_sigmoid_gating_delta_rule_update_kernel](fused_sigmoid_gating_delta_rule_update_kernel/) | VV | 仅归档 |
 | SRC0432 | [solve_tril_16x16_kernel](solve_tril_16x16_kernel/) | VV | 仅归档 |
 | SRC0433 | [merge_16x16_to_32x32_inverse_kernel](merge_16x16_to_32x32_inverse_kernel/) | CV | 仅归档 |

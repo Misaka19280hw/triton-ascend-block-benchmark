@@ -6,17 +6,19 @@
 
 ## 算子库
 
-2026-12-24 归档 474 个按代码位置和符号区分的定义。104 项有独立输入构造、输出检查和手改 TTIR，另外 370 项仅保存原函数。相同名称在不同文件中可对应多个定义。
+2026-12-24 归档 474 个按代码位置和符号区分的定义。**112 项可执行，111 项计入达标**。其中 104 项沿用上批结果，本批新增 7 项。另有 1 项在不同批次中出现退化，保留用于复现。其余 362 项仅保存原函数。
 
-| 来源目录 | 全部定义 | 可执行 | CV ≥ 2× | VV ≥ 1.5× | 仅归档 |
+F1 从 `kernels.py` 中抽出的 Triton 函数直接编译，校验生成的 TTIR 与 `f1.ttir` 正文相同。原样重编对照使用 F1 TTIR，合并版直接编译 `merged.ttir`。两端共用同一份输入、编译选项和原始分块，合并后按物理 PID 覆盖原有逻辑网格。
+
+| 来源目录 | 全部定义 | 可执行 | 计入 CV ≥ 2× | 计入 VV ≥ 1.5× | 仅归档 |
 |---|---:|---:|---:|---:|---:|
-| [LigerKernel](operators/liger_kernel/) | 74 | 28 | 0 | 28 | 46 |
-| [flash-linear-attention](operators/flash_linear_attention/) | 292 | 63 | 18 | 45 | 229 |
-| [sgl-kernel-npu](operators/sgl_kernel_npu/) | 48 | 11 | 1 | 10 | 37 |
-| [vllm-ascend](operators/vllm_ascend/) | 60 | 2 | 0 | 2 | 58 |
-| **合计** | **474** | **104** | **19** | **85** | **370** |
+| [LigerKernel](operators/liger_kernel/) | 74 | 30 | 0 | 30 | 44 |
+| [flash-linear-attention](operators/flash_linear_attention/) | 292 | 67 | 20 | 47 | 225 |
+| [sgl-kernel-npu](operators/sgl_kernel_npu/) | 48 | 12 | 1 | 11 | 36 |
+| [vllm-ascend](operators/vllm_ascend/) | 60 | 3 | 0 | 2 | 57 |
+| **合计** | **474** | **112** | **21** | **90** | **362** |
 
-历史达标覆盖率为 **21.94%**。每项仅保留一个通过范围审核、在该规格达标的方案。只用这 104 项评估门槛会产生选择偏差。其余 370 项未入选的原因各不相同，不能据此判断性能。单内核的结果不保证其它规格或完整模型同样加速。
+当前计入达标的比例是 **111/474（23.42%）**。用 `--operator retained` 选择这些样本。fl029 复测为 2.003×，处于 CV 门槛附近。[vl015](operators/vllm_ascend/layer_norm_fwd_kernel/) 在两批有效复测中分别得到 0.946× 和 4.991×，可单独运行。只用达标样本评估入口门槛会产生选择偏差。单内核的结果不能保证其它规格或完整模型同样加速。
 
 ## 快速上手
 
@@ -37,9 +39,9 @@ python -I tools/run.py run --operator K33-04,fl019 --variants all \
 python bench.py compare runs/first/summary.json
 ```
 
-每次运行会新建目录并写入汇总和逐项日志。仅测基线可传 `--variants baseline`，只查正确性可加 `--correctness-only`。使用 `--operator executable` 串行运行全部 104 项。
+每次运行会新建目录并写入汇总和逐项日志。仅测基线可传 `--variants baseline`，只查正确性可加 `--correctness-only`。使用 `--operator executable` 串行运行全部 112 项。
 
-新入口已在 A5 上抽查 9 个定义，其中 5 个完成配对计时，1 个仅测 F1，3 个只做正确性检查。其余 95 个可执行条目完成了离线运行包构建，性能沿用历史记录。[验证范围与失败记录](docs/VALIDATION.md)
+新入口已在 A5 上抽查 17 个定义，其中 13 个完成配对计时，1 个仅测 F1，3 个只做正确性检查。其余 95 个可执行条目完成了离线运行包构建，性能沿用历史记录。[验证范围与失败记录](docs/VALIDATION.md)
 
 ## 一个算子存什么
 
@@ -52,7 +54,7 @@ python bench.py compare runs/first/summary.json
 | `f1.ttir`、`merged.ttir` | 同规格的原始和手改 TTIR，源位置已去除绝对路径 |
 | `results/20261224/` | 历史实测摘要和逐组设备 Duration |
 
-每项的输入与校验由 [opbench/runtime_data](opbench/runtime_data/) 的共享适配器提供。104 项函数签名与函数体均核对原仓源码。61 项为固定配置运行调整了外层装饰器，未复现上游所有自动调优过程。仅归档项会在计划中显示 `not_executable`。
+每项的输入与校验由 [opbench/runtime_data](opbench/runtime_data/) 的共享适配器提供。112 项函数签名与函数体均核对原仓源码。66 项为固定配置运行调整了外层装饰器，未复现上游所有自动调优过程。仅归档项会在计划中显示 `not_executable`。
 
 ## 历史计时
 

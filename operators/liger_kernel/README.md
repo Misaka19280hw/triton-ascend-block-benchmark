@@ -1,6 +1,6 @@
 # LigerKernel
 
-74 个定义，其中 28 项可执行。[来源许可](LICENSE)
+74 个定义，其中 30 项可执行。[来源许可](LICENSE)
 
 在根目录执行 `python tools/run.py plan --operator {slug}` 查看规格。
 
@@ -16,7 +16,7 @@
 | SRC0008 | [_geglu_backward_kernel_flat](_geglu_backward_kernel_flat/) | VV | 仅归档 |
 | L09-05 | [_layer_norm_forward_kernel_npu](_layer_norm_forward_kernel_npu/) | VV | 1.666× |
 | SRC0010 | [_layer_norm_backward_kernel](_layer_norm_backward_kernel__0010/) | VV | 仅归档 |
-| SRC0011 | [_triton_llama4_rope_npu](_triton_llama4_rope_npu/) | VV | 仅归档 |
+| lk011 | [_triton_llama4_rope_npu](_triton_llama4_rope_npu/) | VV | 1.672× |
 | lk012 | [_poly_norm_forward_kernel](_poly_norm_forward_kernel__0012/) | VV | 1.827× |
 | SRC0013 | [_poly_norm_backward_kernel](_poly_norm_backward_kernel__0013/) | VV | 仅归档 |
 | SRC0014 | [_triton_qwen2vl_mrope_npu](_triton_qwen2vl_mrope_npu/) | VV | 仅归档 |
@@ -59,7 +59,7 @@
 | lk051 | [_kldiv_kernel_backward](_kldiv_kernel_backward/) | VV | 2.848× |
 | lk052 | [_layer_norm_forward_kernel](_layer_norm_forward_kernel/) | VV | 2.555× |
 | SRC0053 | [_layer_norm_backward_kernel](_layer_norm_backward_kernel__0053/) | VV | 仅归档 |
-| SRC0054 | [_llama4_rope_kernel](_llama4_rope_kernel/) | VV | 仅归档 |
+| lk054 | [_llama4_rope_kernel](_llama4_rope_kernel/) | VV | 2.293× |
 | SRC0055 | [_mask_fwd_kernel](_mask_fwd_kernel/) | VV | 仅归档 |
 | SRC0056 | [_mask_bwd_kernel](_mask_bwd_kernel/) | VV | 仅归档 |
 | lk057 | [_poly_norm_forward_kernel](_poly_norm_forward_kernel__0057/) | VV | 2.322× |

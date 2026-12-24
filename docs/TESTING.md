@@ -15,6 +15,7 @@ python -m unittest discover -s tests -v
 
 - 可按清单 ID、数字定义号、唯一内核名、算子目录或别名选择。多个选择用逗号分隔。重名时使用清单 ID。
 - `liger`、`fla`、`sgl`、`vllm` 选择来源。这里的 vllm 指 vllm-ascend。`cv`、`vv` 和 `executable` 只选可运行项。`all` 遍历全部定义，仅归档条目记为 `not_executable`。
+- `retained` 选择本次统计计入的用例。新入口存在有效配对未达到门槛的用例仍在 `executable` 中。历史结果和当前统计分别见 `data/results.csv` 中的 `passed` 和 `retained`。
 - 每个可执行条目目前有一个已审核规格。`--suite smoke` 与 `all` 使用相同登记尺寸，不缩小输入。精度筛选支持 fp32、bf16、fp16、other。混合类型优先按输入中的 BF16、FP16、FP32 顺序归类，实际输入及输出类型见每项 spec.json。
 - `baseline` 只执行原始 F1。`manual` 和 `all` 均包含作为精度和性能对照的 F1。候选仅使用冻结的 merged.ttir，原始分块、数学运算和逻辑任务保持不变。
 

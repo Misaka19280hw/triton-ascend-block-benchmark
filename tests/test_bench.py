@@ -61,7 +61,7 @@ class SnapshotTests(unittest.TestCase):
     def test_rebuilds_checked_in_results(self):
         inventory, result = verify()
         self.assertEqual(len(inventory), 474)
-        self.assertEqual(Counter(r["kind"] for r in result), {"CV": 19, "VV": 85})
+        self.assertEqual(Counter(r["kind"] for r in result), {"CV": 21, "VV": 91})
         with (ROOT / "data/results.csv").open(encoding="utf-8-sig", newline="") as f:
             saved = list(csv.DictReader(f))
         self.assertEqual(saved, [{k: "" if v is None else str(v) for k, v in r.items()} for r in result])
@@ -75,6 +75,67 @@ class SnapshotTests(unittest.TestCase):
             ir = (case_path(name) / "merged.ttir").read_text("utf-8")
             for key in keys:
                 self.assertIn("tt.splat %" + key + " ", ir)
+
+    def test_new_pairs_match_both_frozen_binaries(self):
+        data = json.loads((ROOT / "data/manifest.json").read_bytes())["cases"]
+        pairs = {r["case"]: r for r in data}
+        evidence = json.loads((ROOT / "docs/device-validation.json").read_bytes())
+        for name in ("lk011", "lk054", "sg029", "gc039", "gc041", "fl029", "fl072", "vl015"):
+            record = pairs[name]
+            trials = [t for t in evidence if t["case"] == name and t["mode"] == "paired"
+                      and t["complete"] and t["quiet"]]
+            expected = {"passed", "below_threshold"} if name == "vl015" else {"passed"}
+            self.assertEqual({t["status"] for t in trials}, expected, name)
+            for trial in trials:
+                hashes = trial["binaries"]
+                self.assertEqual(hashes["f1"], record["f1"]["binary_sha256"])
+                self.assertEqual(hashes["noop"], hashes["f1"])
+                self.assertEqual([h for k, h in hashes.items() if k not in ("noop", "f1")],
+                                 [record["merged"]["binary_sha256"]])
+
+    def test_fla_column_merge_round_trip(self):
+        for name, factor, zero in (("fl029", 2, "%cst_2"), ("fl072", 4, "%cst")):
+            folder = case_path(name)
+            original = (folder / "f1.ttir").read_text("utf-8")
+            merged = (folder / "merged.ttir").read_text("utf-8")
+            pid = ("%mergedx = tt.get_program_id x : i32\n"
+                   f"    %factorx = arith.constant {factor} : i32\n"
+                   "    %0 = arith.muli %mergedx, %factorx : i32")
+            self.assertEqual(merged.count(pid), 1)
+            initial, = [s for s in merged.splitlines(True) if s.strip().startswith("%zWide =")]
+            self.assertIn("arith.constant dense<0.000000e+00>", initial)
+            self.assertIn(initial.replace("%zWide", zero).replace(f"x{64*factor}x", "x64x"), original)
+            restored = merged.replace(pid, "%0 = tt.get_program_id x : i32")
+            restored = restored.replace(initial, "").replace("%zWide", zero).replace(f"x{64*factor}x", "x64x")
+            self.assertEqual(restored, original, name)
+
+    def test_logical_pid_checks(self):
+        def merged(name):
+            return (case_path(name) / "merged.ttir").read_text("utf-8")
+
+        for name, boundary in (("gc039", "%2"), ("gc041", "%5")):
+            text = merged(name)
+            self.assertIn(f"arith.cmpi eq, %global_t, {boundary} : tensor<8xi32>", text)
+            self.assertIn("arith.cmpi slt, %o_d,", text)
+            self.assertIn(", %readNeighbour,", text)
+            self.assertIn("arith.select %boundaryMask", text)
+        self.assertIn("arith.cmpi slt, %cols, %valid_mask : tensor<32xi32>", merged("sg029"))
+        self.assertIn("to %c56_i32 step %row_step", merged("sg029"))
+        rope = merged("lk011")
+        for j in range(8):
+            self.assertIn(f"%valid{j} = arith.cmpi slt, %batch{j},", rope)
+        self.assertIn("scf.if %all7", rope)
+        self.assertIn("scf.if %valid", rope)
+        self.assertIn("arith.remsi %pid_bs", merged("lk054"))
+        self.assertIn("arith.cmpi slt, %batch_idx, %batch_limit", merged("lk054"))
+        norm = merged("vl015")
+        self.assertIn("arith.cmpi slt, %mRows, %mRem", norm)
+        self.assertIn("arith.andi %mActiveB, %mMask", norm)
+        self.assertEqual(norm.count('"tt.reduce"'), 2)
+        chunk = merged("fl072")
+        self.assertEqual(chunk.count("tt.dot "), 5)
+        self.assertEqual(sum("tt.dot " in line and "-> tensor<64x256xf32>" in line
+                             for line in chunk.splitlines()), 3)
 
     def test_protected_semantics(self):
         mean = (case_path("V04-04") / "merged.ttir").read_text("utf-8")
