@@ -1,4 +1,127 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "lk053_2",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 2901,
+      "tensors": {
+        "X_ptr": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "W_ptr": {
+          "shape": [
+            64
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "Mean_ptr": {
+          "shape": [
+            56
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "RSTD_ptr": {
+          "shape": [
+            56
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "DX_ptr": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "DW_ptr": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "DB_ptr": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "DY_ptr": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "DX_ptr",
+        "DW_ptr",
+        "DB_ptr"
+      ],
+      "options": {
+        "num_warps": 4
+      },
+      "baseline": {
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          7,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

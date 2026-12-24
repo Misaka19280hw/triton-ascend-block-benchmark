@@ -12,6 +12,8 @@
 
 [历史配对中位数](results/20261224/summary.json) **2.593×**，10/10 组过线。[设备计时](results/20261224/timings.json)
 
+[合并版 Triton Python](merged_kernel.py) · [反抽与验证说明](../../../docs/RECONSTRUCTED.md)。上面的计时来自手改 TTIR。
+
 编译器自动切换模式 simd → mix_simd_simt。
 
 在仓库根目录查看本例的执行计划。

@@ -1,0 +1,14 @@
+{
+  "case": "lk003_4",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.752155508070941,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "原仓 112 行、1280 列，单块保留 1×2048。沿 X 合并四个逻辑 PID，以物理块数乘 4 还原行步长。每行保留各自的掩码、归约和 S、RSTD、Y 三个输出。",
+  "mode_change": null
+}

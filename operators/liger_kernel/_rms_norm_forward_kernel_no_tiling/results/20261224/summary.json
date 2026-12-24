@@ -1,0 +1,14 @@
+{
+  "case": "lk015_0",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.530191549765627,
+  "passed_pairs": 8,
+  "threshold": 1.5,
+  "review": "沿 X 分组处理 4 个连续的双行逻辑块。用原网格计算下一轮的行步长，保留每行 640 个有效列的掩码、1024 列归约和均方根倒数写回。",
+  "mode_change": null
+}

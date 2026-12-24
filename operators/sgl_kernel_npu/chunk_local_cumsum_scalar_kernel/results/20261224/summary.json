@@ -1,0 +1,14 @@
+{
+  "case": "sg010",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.3428058941522796,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "SGL 分段前缀和，公开入口 chunk_size=256，形状 8×14336×4。沿 X 合并 8 个完整程序，8 个分段各自沿 256 项扫描。上层调用当前固定使用 64，不能外推为默认路径收益。",
+  "mode_change": null
+}

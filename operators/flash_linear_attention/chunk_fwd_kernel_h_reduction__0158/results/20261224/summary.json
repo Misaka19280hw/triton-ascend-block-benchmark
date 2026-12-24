@@ -1,0 +1,14 @@
+{
+  "case": "fl023",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.521193910062048,
+  "passed_pairs": 9,
+  "threshold": 1.5,
+  "review": "沿 Y 合并四个连续的 128 列状态块，保持每块 32 行与原边界检查。按原时间顺序执行标量门控及状态更新，每次测量前还原 h。",
+  "mode_change": null
+}

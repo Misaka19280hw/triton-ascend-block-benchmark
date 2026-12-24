@@ -9,76 +9,56 @@ module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
     %c64_i32 = arith.constant 64 : i32 loc(#loc1)
     %c1_i32 = arith.constant 1 : i32 loc(#loc1)
     %0 = tt.get_program_id x : i32 loc(#loc2)
-    %lpPid = tt.get_program_id y : i32 loc(#loc3)
-    %lpFactor = arith.constant 8 : i32
-    %lpBase = arith.muli %lpPid, %lpFactor : i32
-    %lpOffsets = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32>
-    %lp1 = tt.splat %lpBase : i32 -> tensor<8xi32>
-    %1 = arith.addi %lp1, %lpOffsets : tensor<8xi32>
-    %lp2 = tt.splat %T : i32 -> tensor<8xi32>
-    %2 = arith.muli %1, %lp2 : tensor<8xi32> loc(#loc4)
-    %lp3 = tt.splat %c1_i32 : i32 -> tensor<8xi32>
-    %3 = arith.addi %1, %lp3 : tensor<8xi32> loc(#loc5)
-    %lp4 = tt.splat %T : i32 -> tensor<8xi32>
-    %4 = arith.muli %3, %lp4 : tensor<8xi32> loc(#loc6)
+    %yPhysical = tt.get_program_id y : i32
+    %yFactor = arith.constant 8 : i32
+    %1 = arith.muli %yPhysical, %yFactor : i32 loc(#loc3)
+    %2 = arith.muli %1, %T : i32 loc(#loc4)
+    %3 = arith.addi %1, %c1_i32 : i32 loc(#loc5)
+    %4 = arith.muli %3, %T : i32 loc(#loc6)
     %t_start = arith.muli %0, %c64_i32 : i32 loc(#loc33)
     %t_end = arith.addi %t_start, %c64_i32 : i32 loc(#loc34)
     %t_end_1 = arith.minsi %t_end, %T : i32 loc(#loc35)
     %o_d = tt.make_range {end = 64 : i32, start = 0 : i32} : tensor<64xi32> loc(#loc36)
     %m_d = arith.cmpi slt, %o_d, %cst_0 : tensor<64xi32> loc(#loc37)
-    %b_dy = tt.splat %dy : !tt.ptr<f32> -> tensor<64x!tt.ptr<f32>> loc(#loc38)
-    %lp5 = tt.splat %c1_i32 : i32 -> tensor<8xi32>
-    %5 = arith.subi %4, %lp5 : tensor<8xi32> loc(#loc13)
-    %6 = tt.splat %dx : !tt.ptr<f32> -> tensor<64x!tt.ptr<f32>> loc(#loc14)
+    %b_dy = tt.splat %dy : !tt.ptr<f32> -> tensor<8x64x!tt.ptr<f32>> loc(#loc38)
+    %5 = arith.subi %4, %c1_i32 : i32 loc(#loc13)
+    %6 = tt.splat %dx : !tt.ptr<f32> -> tensor<8x64x!tt.ptr<f32>> loc(#loc14)
+    %batchLanes = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32>
+    %batchStride = arith.muli %T, %c64_i32 : i32
+    %batchWidth = tt.splat %batchStride : i32 -> tensor<8xi32>
+    %batchStep = arith.muli %batchLanes, %batchWidth : tensor<8xi32>
+    %batchStep1 = tt.expand_dims %batchStep {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
+    %batchDelta = tt.broadcast %batchStep1 : tensor<8x1xi32> -> tensor<8x64xi32>
+    %batchMask1 = tt.expand_dims %m_d {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
+    %batchMask = tt.broadcast %batchMask1 : tensor<1x64xi1> -> tensor<8x64xi1>
+    %batchZero1 = tt.expand_dims %cst {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
+    %batchZero = tt.broadcast %batchZero1 : tensor<1x64xf32> -> tensor<8x64xf32>
+    %batchHop1 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<64xi32> -> tensor<1x64xi32>
+    %batchHop = tt.broadcast %batchHop1 : tensor<1x64xi32> -> tensor<8x64xi32>
     scf.for %t = %t_start to %t_end_1 step %c1_i32  : i32 {
-      %lp6 = tt.splat %t : i32 -> tensor<8xi32>
-      %global_t = arith.addi %2, %lp6 : tensor<8xi32> loc(#loc39)
-      %lp7 = tt.splat %c64_i32 : i32 -> tensor<8xi32>
-      %offset = arith.muli %global_t, %lp7 : tensor<8xi32> loc(#loc40)
-      %lp8 = tt.expand_dims %offset {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
-      %offset_2 = tt.broadcast %lp8 : tensor<8x1xi32> -> tensor<8x64xi32> loc(#loc41)
-      %lp10 = tt.expand_dims %o_d {axis = 0 : i32} : tensor<64xi32> -> tensor<1x64xi32>
-      %lp9 = tt.broadcast %lp10 : tensor<1x64xi32> -> tensor<8x64xi32>
-      %offset_3 = arith.addi %offset_2, %lp9 : tensor<8x64xi32> loc(#loc41)
-      %lp12 = tt.expand_dims %b_dy {axis = 0 : i32} : tensor<64x!tt.ptr<f32>> -> tensor<1x64x!tt.ptr<f32>>
-      %lp11 = tt.broadcast %lp12 : tensor<1x64x!tt.ptr<f32>> -> tensor<8x64x!tt.ptr<f32>>
-      %b_dy_4 = tt.addptr %lp11, %offset_3 : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc38)
-      %lp14 = tt.expand_dims %m_d {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
-      %lp13 = tt.broadcast %lp14 : tensor<1x64xi1> -> tensor<8x64xi1>
-      %lp16 = tt.expand_dims %cst {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
-      %lp15 = tt.broadcast %lp16 : tensor<1x64xf32> -> tensor<8x64xf32>
-      %b_dy_5 = tt.load %b_dy_4, %lp13, %lp15 : tensor<8x64x!tt.ptr<f32>> loc(#loc42)
-      %7 = arith.cmpi eq, %global_t, %5 : tensor<8xi32>
-      %boundaryCol = tt.expand_dims %7 {axis = 1 : i32} : tensor<8xi1> -> tensor<8x1xi1>
-      %boundaryMask = tt.broadcast %boundaryCol : tensor<8x1xi1> -> tensor<8x64xi1>
-      %ones = arith.constant dense<true> : tensor<8x64xi1>
-      %interior = arith.xori %boundaryMask, %ones : tensor<8x64xi1>
-        %lp18 = tt.expand_dims %cst {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
-        %lp17 = tt.broadcast %lp18 : tensor<1x64xf32> -> tensor<8x64xf32>
-        %boundaryResult = arith.subf %lp17, %b_dy_5 : tensor<8x64xf32> loc(#loc49)
-        %lp20 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<64xi32> -> tensor<1x64xi32>
-        %lp19 = tt.broadcast %lp20 : tensor<1x64xi32> -> tensor<8x64xi32>
-        %next_off = arith.addi %offset_3, %lp19 : tensor<8x64xi32> loc(#loc44)
-        %lp22 = tt.expand_dims %cst {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
-        %lp21 = tt.broadcast %lp22 : tensor<1x64xf32> -> tensor<8x64xf32>
-        %b_dx = arith.subf %lp21, %b_dy_5 : tensor<8x64xf32> loc(#loc45)
-        %lp24 = tt.expand_dims %b_dy {axis = 0 : i32} : tensor<64x!tt.ptr<f32>> -> tensor<1x64x!tt.ptr<f32>>
-        %lp23 = tt.broadcast %lp24 : tensor<1x64x!tt.ptr<f32>> -> tensor<8x64x!tt.ptr<f32>>
-        %b_dx_6 = tt.addptr %lp23, %next_off : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc46)
-        %lp26 = tt.expand_dims %m_d {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
-        %lp25 = tt.broadcast %lp26 : tensor<1x64xi1> -> tensor<8x64xi1>
-        %lp28 = tt.expand_dims %cst {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
-        %lp27 = tt.broadcast %lp28 : tensor<1x64xf32> -> tensor<8x64xf32>
-        %readNeighbour = arith.andi %lp25, %interior : tensor<8x64xi1>
-        %b_dx_7 = tt.load %b_dx_6, %readNeighbour, %lp27 : tensor<8x64x!tt.ptr<f32>> loc(#loc47)
+      %global_t = arith.addi %2, %t : i32 loc(#loc39)
+      %offset = arith.muli %global_t, %c64_i32 : i32 loc(#loc40)
+      %offset_2 = tt.splat %offset : i32 -> tensor<64xi32> loc(#loc41)
+      %offset_3 = arith.addi %offset_2, %o_d : tensor<64xi32> loc(#loc41)
+      %batchOffset1 = tt.expand_dims %offset_3 {axis = 0 : i32} : tensor<64xi32> -> tensor<1x64xi32>
+      %batchOffsetB = tt.broadcast %batchOffset1 : tensor<1x64xi32> -> tensor<8x64xi32>
+      %batchOffset = arith.addi %batchOffsetB, %batchDelta : tensor<8x64xi32>
+      %b_dy_4 = tt.addptr %b_dy, %batchOffset : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc38)
+      %b_dy_5 = tt.load %b_dy_4, %batchMask, %batchZero : tensor<8x64x!tt.ptr<f32>> loc(#loc42)
+      %7 = arith.cmpi eq, %global_t, %5 : i32 loc(#loc20)
+      %8 = scf.if %7 -> (tensor<8x64xf32>) {
+        %b_dx = arith.subf %batchZero, %b_dy_5 : tensor<8x64xf32> loc(#loc49)
+        scf.yield %b_dx : tensor<8x64xf32> loc(#loc49)
+      } else {
+        %next_off = arith.addi %batchOffset, %batchHop : tensor<8x64xi32> loc(#loc44)
+        %b_dx = arith.subf %batchZero, %b_dy_5 : tensor<8x64xf32> loc(#loc45)
+        %b_dx_6 = tt.addptr %b_dy, %next_off : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc46)
+        %b_dx_7 = tt.load %b_dx_6, %batchMask, %batchZero : tensor<8x64x!tt.ptr<f32>> loc(#loc47)
         %b_dx_8 = arith.addf %b_dx, %b_dx_7 : tensor<8x64xf32> loc(#loc50)
-      %8 = arith.select %boundaryMask, %boundaryResult, %b_dx_8 : tensor<8x64xi1>, tensor<8x64xf32>
-      %lp30 = tt.expand_dims %6 {axis = 0 : i32} : tensor<64x!tt.ptr<f32>> -> tensor<1x64x!tt.ptr<f32>>
-      %lp29 = tt.broadcast %lp30 : tensor<1x64x!tt.ptr<f32>> -> tensor<8x64x!tt.ptr<f32>>
-      %9 = tt.addptr %lp29, %offset_3 : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc14)
-      %lp32 = tt.expand_dims %m_d {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
-      %lp31 = tt.broadcast %lp32 : tensor<1x64xi1> -> tensor<8x64xi1>
-      tt.store %9, %8, %lp31 : tensor<8x64x!tt.ptr<f32>> loc(#loc28)
+        scf.yield %b_dx_8 : tensor<8x64xf32> loc(#loc48)
+      } loc(#loc21)
+      %9 = tt.addptr %6, %batchOffset : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc14)
+      tt.store %9, %8, %batchMask : tensor<8x64x!tt.ptr<f32>> loc(#loc28)
     } loc(#loc15)
     tt.return loc(#loc29)
   } loc(#loc)

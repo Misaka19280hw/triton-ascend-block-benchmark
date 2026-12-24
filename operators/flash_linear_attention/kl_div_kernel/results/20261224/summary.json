@@ -1,0 +1,14 @@
+{
+  "case": "gc020",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 8.927236485182567,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 32 个样本。每行仍按原词表宽度独立计算 KL 散度和梯度，每次启动前还原 logits。",
+  "mode_change": null
+}

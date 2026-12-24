@@ -1,0 +1,14 @@
+{
+  "case": "fl095",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 8.529110680381013,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 合并 16 个 batch，使用原始 s_b 计算各自的状态地址。保留每个 batch 的两个时间块、首行分支和 dx、dg 写回。每次启动前还原 dx。仅验证特征维为 1 的规格。",
+  "mode_change": null
+}

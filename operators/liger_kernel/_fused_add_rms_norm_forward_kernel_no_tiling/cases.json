@@ -1,4 +1,103 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "lk003_4",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 4101,
+      "tensors": {
+        "Y_ptr": {
+          "shape": [
+            112,
+            1280
+          ],
+          "stride": [
+            1280,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "S_ptr": {
+          "shape": [
+            112,
+            1280
+          ],
+          "stride": [
+            1280,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "X_ptr": {
+          "shape": [
+            112,
+            1280
+          ],
+          "stride": [
+            1280,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "R_ptr": {
+          "shape": [
+            112,
+            1280
+          ],
+          "stride": [
+            1280,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "W_ptr": {
+          "shape": [
+            1280
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "RSTD_ptr": {
+          "shape": [
+            112
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "Y_ptr",
+        "RSTD_ptr",
+        "S_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          112,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          28,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

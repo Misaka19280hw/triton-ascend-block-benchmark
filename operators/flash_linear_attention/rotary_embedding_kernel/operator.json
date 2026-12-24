@@ -1,5 +1,5 @@
 {
-  "id": "SRC0117",
+  "id": "gc038",
   "definition_id": 117,
   "name": "rotary_embedding_kernel",
   "kernel_symbol": "rotary_embedding_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "flash-linear-attention",
   "path": "operators/flash_linear_attention/rotary_embedding_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/flash-linear-attention",
     "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
@@ -21,6 +21,20 @@
     "sha256": "53f8533be5473bd0c65cb3bfd29938088a2d87f177f21154cb0c73487a5a6b5f",
     "repository_license": "MIT"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "dfadaaaa6fadda2082330c0b862fc5f05660bc12b9deb6109f5107e3ce2eba50",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

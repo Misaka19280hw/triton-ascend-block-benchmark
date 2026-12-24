@@ -1,0 +1,131 @@
+{
+  "order": [
+    "dY_ptr",
+    "dY_row_stride",
+    "dS_out_ptr",
+    "dS_out_row_stride",
+    "dX_ptr",
+    "dX_row_stride",
+    "X_ptr",
+    "X_row_stride",
+    "X_dtype",
+    "W_ptr",
+    "W_row_stride",
+    "RSTD_ptr",
+    "RSTD_row_stride",
+    "dW_ptr",
+    "dW_row_stride",
+    "n_rows",
+    "n_cols",
+    "offset",
+    "rows_per_program",
+    "casting_mode",
+    "BLOCK_SIZE",
+    "has_dS_out"
+  ],
+  "args": {
+    "dY_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "dY_row_stride": 64,
+    "dS_out_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "dS_out_row_stride": 64,
+    "dX_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "dX_row_stride": 64,
+    "X_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "X_row_stride": 64,
+    "X_dtype": "triton.language.fp32",
+    "W_ptr": {
+      "shape": [
+        64
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "W_row_stride": 1,
+    "RSTD_ptr": {
+      "shape": [
+        56
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "RSTD_row_stride": 1,
+    "dW_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "dW_row_stride": 64,
+    "n_rows": 56,
+    "n_cols": 64,
+    "offset": 0.0,
+    "rows_per_program": 1,
+    "casting_mode": 0,
+    "BLOCK_SIZE": 64,
+    "has_dS_out": true
+  },
+  "options": {
+    "num_warps": 4
+  },
+  "writes": [
+    "dX_ptr",
+    "dW_ptr"
+  ],
+  "seed": 2901
+}

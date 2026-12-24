@@ -1,0 +1,14 @@
+{
+  "case": "gc129",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.6107373825927587,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 16 条短序列，使用组内最大的循环上界，每行仍按原序列长度限制写入。沿用上游 NPU 测试直接启动的 128 元素块。常用 Python 接口未调用这个内核。",
+  "mode_change": "simd → mix_simd_simt"
+}

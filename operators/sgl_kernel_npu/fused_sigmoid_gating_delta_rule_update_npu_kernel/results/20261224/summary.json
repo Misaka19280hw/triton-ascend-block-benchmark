@@ -1,0 +1,14 @@
+{
+  "case": "sg013_32_8_512_8",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.354525688293757,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个相邻的 V 块，保留各自门控、状态索引和递推。每次启动前还原状态。",
+  "mode_change": null
+}

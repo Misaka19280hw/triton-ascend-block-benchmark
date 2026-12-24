@@ -1,0 +1,14 @@
+{
+  "case": "gc119",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.262318174540968,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 4 个 64 列的 V 块。保持 K 归约、RWKV7 时间递推和每步的乘加、状态写回。",
+  "mode_change": null
+}

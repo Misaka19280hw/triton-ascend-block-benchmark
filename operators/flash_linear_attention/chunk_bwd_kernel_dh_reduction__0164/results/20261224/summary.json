@@ -1,0 +1,14 @@
+{
+  "case": "gc068",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.7787909518555804,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 3 个相邻的 64 行状态梯度块，保持每块 32 列。每个位置的逆序递推、门控、分段和尾段写回边界不变。",
+  "mode_change": null
+}

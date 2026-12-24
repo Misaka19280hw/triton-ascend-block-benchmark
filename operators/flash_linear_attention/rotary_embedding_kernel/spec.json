@@ -1,0 +1,105 @@
+{
+  "order": [
+    "x",
+    "cos",
+    "sin",
+    "y",
+    "cu_seqlens",
+    "chunk_indices",
+    "seq_offsets",
+    "T",
+    "B",
+    "H",
+    "D",
+    "R",
+    "TR",
+    "BT",
+    "BD",
+    "IS_SEQLEN_OFFSETS_TENSOR",
+    "IS_VARLEN",
+    "INTERLEAVED",
+    "CONJUGATE"
+  ],
+  "args": {
+    "x": {
+      "dtype": "torch.float32",
+      "shape": [
+        32,
+        16,
+        16,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        16384,
+        1024,
+        64,
+        1
+      ]
+    },
+    "cos": {
+      "dtype": "torch.float32",
+      "shape": [
+        16,
+        32
+      ],
+      "storage_offset": 0,
+      "stride": [
+        32,
+        1
+      ]
+    },
+    "sin": {
+      "dtype": "torch.float32",
+      "shape": [
+        16,
+        32
+      ],
+      "storage_offset": 0,
+      "stride": [
+        32,
+        1
+      ]
+    },
+    "y": {
+      "dtype": "torch.float32",
+      "shape": [
+        32,
+        16,
+        16,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        16384,
+        1024,
+        64,
+        1
+      ]
+    },
+    "cu_seqlens": null,
+    "chunk_indices": null,
+    "seq_offsets": 0,
+    "T": 16,
+    "B": 32,
+    "H": 16,
+    "D": 64,
+    "R": 32,
+    "TR": 16,
+    "BT": 1,
+    "BD": 64,
+    "IS_SEQLEN_OFFSETS_TENSOR": false,
+    "IS_VARLEN": false,
+    "INTERLEAVED": false,
+    "CONJUGATE": false
+  },
+  "options": {
+    "num_warps": 2,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "writes": [
+    "y"
+  ],
+  "seed": 21124
+}

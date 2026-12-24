@@ -1,0 +1,14 @@
+{
+  "case": "lk002_4",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.8783602309046472,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Ascend embedding 反向，单个 token、28672 列。沿 X 合并八块，保持每轮原逻辑网格步长和原子累加，逐次清零梯度。",
+  "mode_change": null
+}

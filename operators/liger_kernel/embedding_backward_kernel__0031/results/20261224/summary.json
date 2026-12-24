@@ -1,0 +1,14 @@
+{
+  "case": "lk031_0",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 4.519010630938636,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 16 个原始 M 块，每块 4 行。保留每个元素的原子加法、索引和掩码，启动前还原梯度表。直接调用原仓 experimental/embedding.py，与厂商版定义分开计数。",
+  "mode_change": null
+}

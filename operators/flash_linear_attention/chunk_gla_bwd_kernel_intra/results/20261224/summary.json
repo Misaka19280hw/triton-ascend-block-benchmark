@@ -1,0 +1,14 @@
+{
+  "case": "fl083",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.409393094229168,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "GLA 块内反向，沿特征列合并 4 个 64 列的输出块。保留 16 个时间步的点积收缩维及每个子块内的门控和掩码，分别核对 dq 和 dk。",
+  "mode_change": null
+}

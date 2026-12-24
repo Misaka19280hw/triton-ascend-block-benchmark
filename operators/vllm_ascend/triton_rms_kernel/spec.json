@@ -1,0 +1,47 @@
+{
+  "order": [
+    "hidden_state_ptr",
+    "hidden_state_stride_bs",
+    "norm_output_ptr",
+    "variance_epsilon",
+    "TOTAL_BATCH",
+    "DIM",
+    "BLOCK_M"
+  ],
+  "args": {
+    "hidden_state_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        64,
+        16
+      ],
+      "stride": [
+        16,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "hidden_state_stride_bs": 16,
+    "norm_output_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        64,
+        16
+      ],
+      "stride": [
+        16,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "variance_epsilon": 1e-06,
+    "TOTAL_BATCH": 64,
+    "DIM": 16,
+    "BLOCK_M": 2
+  },
+  "options": {},
+  "writes": [
+    "norm_output_ptr"
+  ],
+  "seed": 20225
+}

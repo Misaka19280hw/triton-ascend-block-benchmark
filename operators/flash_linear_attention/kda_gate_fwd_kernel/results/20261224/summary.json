@@ -1,0 +1,14 @@
+{
+  "case": "fl104",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 6.148248782201684,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "按 Y 轴并行合并 32 个 head 的原始 PID。保持原 BT=128、D=1 和时间步长，每个 head 各自读 A_log 和偏置，逐元素保留原分支、指数、对数与乘法。仅确认单列规格。",
+  "mode_change": null
+}

@@ -1,4 +1,19 @@
 {
+  "lk001_4": {
+    "arm": "n8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk002_4": {
+    "arm": "n8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk003_4": {
+    "arm": "v4",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
   "L09-05": {
     "arm": "dynamic4",
     "fixture": "liger",
@@ -22,6 +37,11 @@
       "RSTD_ptr"
     ]
   },
+  "lk010_0": {
+    "arm": "g8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
   "lk011": {
     "arm": "merged",
     "fixture": "standard",
@@ -34,11 +54,68 @@
     "order": "rotate",
     "domain": true
   },
+  "lk015_0": {
+    "arm": "u4",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
   "lk016": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate",
     "domain": true
+  },
+  "lk019_6": {
+    "arm": "p8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk020_9": {
+    "arm": "p8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk022_0": {
+    "arm": "p8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk026_9": {
+    "arm": "p8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk027_0": {
+    "arm": "p16",
+    "fixture": "liger20",
+    "order": "rotate",
+    "input_order": [
+      "X_ptr",
+      "X_stride",
+      "Y_ptr",
+      "Y_stride",
+      "weight_ptr",
+      "loss_ptr",
+      "z_loss_ptr",
+      "loss_stride",
+      "token_accuracy_ptr",
+      "token_accuracy_stride",
+      "n_cols",
+      "n_non_ignore",
+      "sum_non_ignore_weight",
+      "ignore_index",
+      "weight_sum",
+      "lse_square_scale",
+      "label_smoothing",
+      "reduction",
+      "softcap",
+      "RETURN_Z_LOSS",
+      "RETURN_TOKEN_ACCURACY",
+      "BLOCK_SIZE",
+      "HAS_WEIGHT",
+      "HAS_SOFTCAPPING",
+      "HAS_GRADIENTS"
+    ]
   },
   "DyT_1024_beta1": {
     "arm": "merged",
@@ -46,17 +123,57 @@
     "order": "rotate",
     "domain": true
   },
+  "lk029_0": {
+    "arm": "m4",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk030_0": {
+    "arm": "p16",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk031_0": {
+    "arm": "p16",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
   "lk033": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate",
     "domain": true
   },
+  "lk034_0": {
+    "arm": "g8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
   "lk035": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate",
     "domain": true
+  },
+  "lk037_1": {
+    "arm": "z4",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk038_2": {
+    "arm": "z4",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk039_3": {
+    "arm": "z4",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
+  "lk040_4": {
+    "arm": "z4",
+    "fixture": "liger20",
+    "order": "rotate"
   },
   "lk042": {
     "arm": "merged",
@@ -112,6 +229,11 @@
     "order": "rotate",
     "domain": true
   },
+  "lk053_2": {
+    "arm": "g8",
+    "fixture": "liger20",
+    "order": "rotate"
+  },
   "lk054": {
     "arm": "merged",
     "fixture": "standard",
@@ -135,6 +257,11 @@
     "fixture": "standard",
     "order": "rotate",
     "domain": true
+  },
+  "lk061_1": {
+    "arm": "g8",
+    "fixture": "liger20",
+    "order": "rotate"
   },
   "lk062": {
     "arm": "merged",
@@ -216,6 +343,80 @@
       "y"
     ]
   },
+  "gc019": {
+    "arm": "guardx8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BLOCK_SIZE",
+      "HAS_SMOOTHING",
+      "HAS_SOFTCAPPING",
+      "SPLIT",
+      "class_start_idx",
+      "ignore_index",
+      "label_smoothing",
+      "labels_ptr",
+      "logit_scale",
+      "logit_softcapping",
+      "logits_ptr",
+      "logits_row_stride",
+      "loss_ptr",
+      "lse_ptr",
+      "lse_square_scale",
+      "n_cols",
+      "n_rows",
+      "total_classes",
+      "z_loss_ptr"
+    ],
+    "extra_reference": true
+  },
+  "gc018": {
+    "arm": "guardx8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BLOCK_SIZE",
+      "HAS_SMOOTHING",
+      "HAS_SOFTCAPPING",
+      "class_start_idx",
+      "dlogits_ptr",
+      "dlogits_row_stride",
+      "dloss_ptr",
+      "dloss_row_stride",
+      "ignore_index",
+      "label_smoothing",
+      "labels_ptr",
+      "logit_scale",
+      "logit_softcapping",
+      "logits_ptr",
+      "logits_row_stride",
+      "lse_ptr",
+      "lse_square_scale",
+      "n_cols",
+      "total_classes"
+    ],
+    "extra_reference": true
+  },
+  "gc020": {
+    "arm": "vecx32",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BV",
+      "N",
+      "V",
+      "logits",
+      "loss",
+      "reduction",
+      "s_logits",
+      "s_loss",
+      "target_logits"
+    ],
+    "extra_reference": true
+  },
   "gc021": {
     "arm": "merged",
     "fixture": "standard",
@@ -232,6 +433,27 @@
     "fixture": "standard",
     "order": "rotate",
     "domain": true
+  },
+  "gc023": {
+    "arm": "lossx4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BV",
+      "V",
+      "ignore_index",
+      "label_smoothing",
+      "logit_scale",
+      "logit_softcapping",
+      "logits",
+      "loss",
+      "lse",
+      "reduction",
+      "target",
+      "total"
+    ],
+    "extra_reference": true
   },
   "gc022": {
     "arm": "merged",
@@ -268,6 +490,37 @@
       "x",
       "y"
     ]
+  },
+  "gc029": {
+    "arm": "pack8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "extra_reference": true
+  },
+  "gc028": {
+    "arm": "groupx16",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "dloss_ptr",
+      "dlogits_ptr",
+      "logits_ptr",
+      "ref_logp_ptr",
+      "input_ids_ptr",
+      "advantages_ptr",
+      "completion_mask_ptr",
+      "lse_ptr",
+      "beta",
+      "B",
+      "N",
+      "L",
+      "BLOCK_SIZE",
+      "start_idx"
+    ],
+    "cache": true,
+    "extra_reference": true
   },
   "gc031": {
     "arm": "merged",
@@ -325,6 +578,35 @@
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate"
+  },
+  "gc038": {
+    "arm": "vecz16",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "B",
+      "BD",
+      "BT",
+      "CONJUGATE",
+      "D",
+      "H",
+      "INTERLEAVED",
+      "IS_SEQLEN_OFFSETS_TENSOR",
+      "IS_VARLEN",
+      "R",
+      "T",
+      "TR",
+      "chunk_indices",
+      "cos",
+      "cu_seqlens",
+      "seq_offsets",
+      "sin",
+      "x",
+      "y"
+    ],
+    "cache": true,
+    "extra_reference": true
   },
   "gc042": {
     "arm": "merged",
@@ -415,6 +697,41 @@
     ],
     "cache": true
   },
+  "gc044": {
+    "arm": "merge6_y",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc055": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc046": {
+    "arm": "merge6_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc047": {
+    "arm": "merge4_y",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc049": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc052": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc054": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
   "gc057": {
     "arm": "merged",
     "fixture": "standard",
@@ -481,11 +798,82 @@
     "order": "rotate",
     "domain": true
   },
+  "fl023": {
+    "arm": "panely4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "cache": true,
+    "extra_reference": true
+  },
+  "gc064": {
+    "arm": "panely4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BK",
+      "BT",
+      "BV",
+      "H",
+      "HQ",
+      "IS_VARLEN",
+      "K",
+      "NG",
+      "STORE_INITIAL_STATE_GRADIENT",
+      "T",
+      "USE_G",
+      "USE_GK",
+      "USE_GV",
+      "V",
+      "chunk_offsets",
+      "cu_seqlens",
+      "dh",
+      "dh0",
+      "doq0",
+      "g",
+      "gk",
+      "gv"
+    ],
+    "cache": true,
+    "extra_reference": true
+  },
   "fl024": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate",
     "domain": true
+  },
+  "gc066": {
+    "arm": "panelx3",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BK",
+      "BT",
+      "BV",
+      "H",
+      "IS_VARLEN",
+      "K",
+      "S",
+      "STORE_FINAL_STATE",
+      "T",
+      "USE_G",
+      "USE_GK",
+      "USE_GV",
+      "V",
+      "cu_seqlens",
+      "g",
+      "gk",
+      "gv",
+      "hr",
+      "hs",
+      "ht",
+      "split_offsets"
+    ],
+    "cache": true,
+    "extra_reference": true
   },
   "gc067": {
     "arm": "merged",
@@ -523,6 +911,44 @@
       "split_indices"
     ]
   },
+  "gc068": {
+    "arm": "panelx3",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BK",
+      "BT",
+      "BV",
+      "H",
+      "HQ",
+      "IS_VARLEN",
+      "K",
+      "NG",
+      "S",
+      "STORE_INITIAL_STATE_GRADIENT",
+      "T",
+      "USE_G",
+      "USE_GK",
+      "USE_GV",
+      "V",
+      "cu_seqlens",
+      "dh0",
+      "dhr",
+      "dhs",
+      "g",
+      "gk",
+      "gv",
+      "split_offsets"
+    ],
+    "cache": true,
+    "extra_reference": true
+  },
+  "fl025": {
+    "arm": "merge3_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
   "fl027": {
     "arm": "merge4_x",
     "fixture": "cv",
@@ -533,6 +959,14 @@
     "arm": "merge2_x",
     "fixture": "cv",
     "order": "reverse"
+  },
+  "fl031": {
+    "arm": "recurx4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "cache": true,
+    "extra_reference": true
   },
   "gc072": {
     "arm": "merged",
@@ -561,6 +995,49 @@
       "u",
       "v"
     ]
+  },
+  "gc071": {
+    "arm": "deltaz16",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "B",
+      "BK",
+      "BV",
+      "H",
+      "IS_BETA_HEADWISE",
+      "IS_VARLEN",
+      "K",
+      "NK",
+      "T",
+      "USE_FINAL_STATE_GRADIENT",
+      "USE_INITIAL_STATE",
+      "V",
+      "beta",
+      "cu_seqlens",
+      "db",
+      "dh0",
+      "dht",
+      "dk",
+      "do",
+      "dq",
+      "dv",
+      "h0",
+      "k",
+      "q",
+      "scale",
+      "v"
+    ],
+    "extra_reference": true
+  },
+  "fl036": {
+    "arm": "batchy4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "cache": true,
+    "extra_reference": true
   },
   "fl042": {
     "arm": "merge4_x",
@@ -614,6 +1091,55 @@
     "fixture": "cv",
     "order": "rotate",
     "time_noop": false
+  },
+  "fl052": {
+    "arm": "merge4_y_rows",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "fl056": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "fl058": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc080": {
+    "arm": "vecy8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "B",
+      "BK",
+      "BV",
+      "H",
+      "HV",
+      "IS_BETA_HEADWISE",
+      "IS_VARLEN",
+      "K",
+      "STORE_FINAL_STATE",
+      "T",
+      "USE_GV",
+      "USE_INITIAL_STATE",
+      "USE_K_L2NORM",
+      "USE_Q_L2NORM",
+      "V",
+      "beta",
+      "cu_seqlens",
+      "gv",
+      "h0",
+      "ht",
+      "k",
+      "o",
+      "q",
+      "scale",
+      "v"
+    ],
+    "extra_reference": true
   },
   "gc084": {
     "arm": "merge8_y",
@@ -670,6 +1196,57 @@
     "order": "rotate",
     "domain": true
   },
+  "gc086": {
+    "arm": "valuex4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "B",
+      "BK",
+      "BV",
+      "H",
+      "IS_VARLEN",
+      "K",
+      "REVERSE",
+      "STORE_FINAL_STATE",
+      "T",
+      "USE_INITIAL_STATE",
+      "V",
+      "a",
+      "b",
+      "cu_seqlens",
+      "gk",
+      "h0",
+      "ht",
+      "k",
+      "o",
+      "q",
+      "scale",
+      "v"
+    ],
+    "cache": true,
+    "extra_reference": true
+  },
+  "gc087": {
+    "arm": "wyy32",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "A_ab",
+      "A_ab_inv",
+      "BC",
+      "BT",
+      "H",
+      "IS_VARLEN",
+      "T",
+      "chunk_indices",
+      "cu_seqlens"
+    ],
+    "cache": true,
+    "extra_reference": true
+  },
   "fl070": {
     "arm": "merge8_y",
     "fixture": "cv",
@@ -680,6 +1257,45 @@
     "arm": "merge4_x",
     "fixture": "cv",
     "order": "reverse"
+  },
+  "gc088": {
+    "arm": "celly32",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "B",
+      "BK",
+      "BV",
+      "H",
+      "IS_VARLEN",
+      "K",
+      "T",
+      "USE_DH0",
+      "USE_DHT",
+      "USE_INITIAL_STATE",
+      "V",
+      "a",
+      "b",
+      "cu_seqlens",
+      "da",
+      "db",
+      "dh0",
+      "dha",
+      "dht",
+      "dk",
+      "do",
+      "dq",
+      "dv",
+      "h0",
+      "ha",
+      "k",
+      "q",
+      "scale",
+      "v"
+    ],
+    "cache": true,
+    "extra_reference": true
   },
   "gc090": {
     "arm": "merged",
@@ -701,21 +1317,81 @@
       "cu_seqlens"
     ]
   },
+  "fl083": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
   "fl085": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate",
     "domain": true
   },
+  "fl087": {
+    "arm": "merge6_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "fl088": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "fl091": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc091": {
+    "arm": "vecx16",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BK",
+      "BV",
+      "K",
+      "M",
+      "NG",
+      "V",
+      "g",
+      "hk0",
+      "hkt",
+      "hv0",
+      "hvt",
+      "k",
+      "o",
+      "q",
+      "s",
+      "scale",
+      "v"
+    ],
+    "extra_reference": true
+  },
   "fl092": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate"
   },
+  "fl093": {
+    "arm": "stacky8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "extra_reference": true
+  },
   "fl094": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate"
+  },
+  "fl095": {
+    "arm": "stacky16",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "extra_reference": true
   },
   "fl096": {
     "arm": "merged",
@@ -726,6 +1402,48 @@
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate"
+  },
+  "gc092": {
+    "arm": "heady8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "Akk",
+      "Aqk",
+      "BC",
+      "BH",
+      "BT",
+      "H",
+      "HV",
+      "IS_VARLEN",
+      "K",
+      "N",
+      "T",
+      "beta",
+      "cu_seqlens",
+      "g",
+      "k",
+      "q",
+      "scale"
+    ],
+    "cache": true,
+    "extra_reference": true
+  },
+  "fl103": {
+    "arm": "kdavx8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "extra_reference": true
+  },
+  "fl104": {
+    "arm": "kday32",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "cache": true,
+    "extra_reference": true
   },
   "gc093": {
     "arm": "merged",
@@ -781,6 +1499,175 @@
       "scale"
     ]
   },
+  "gc096": {
+    "arm": "batchx4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BT",
+      "H",
+      "IS_VARLEN",
+      "K",
+      "L",
+      "T",
+      "V",
+      "cu_seqlens",
+      "g",
+      "g_prev",
+      "k",
+      "k_prev",
+      "level_scales",
+      "level_scales_prev",
+      "offsets",
+      "q",
+      "q_prev",
+      "v",
+      "v_prev"
+    ],
+    "extra_reference": true
+  },
+  "gc098": {
+    "arm": "merge16_x",
+    "fixture": "cv",
+    "order": "reverse",
+    "input_order": [
+      "BC",
+      "BK",
+      "BS",
+      "BV",
+      "G",
+      "H",
+      "HQ",
+      "IS_VARLEN",
+      "K",
+      "T",
+      "V",
+      "chunk_offsets",
+      "cu_seqlens",
+      "k",
+      "lse",
+      "o",
+      "q",
+      "scale",
+      "token_indices",
+      "v"
+    ]
+  },
+  "fl124": {
+    "arm": "merge8_x",
+    "fixture": "cv",
+    "order": "reverse"
+  },
+  "gc100": {
+    "arm": "anyz32",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BS",
+      "H",
+      "NS",
+      "S",
+      "T",
+      "USE_BLOCK_COUNTS",
+      "block_counts",
+      "block_indices",
+      "block_mask"
+    ]
+  },
+  "gc102": {
+    "arm": "vecx8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BLOCK_SIZE_C",
+      "chans",
+      "k_ptr",
+      "k_s_b",
+      "k_s_c",
+      "k_s_t",
+      "state_out_ptr",
+      "state_out_s_abe",
+      "state_out_s_b",
+      "state_out_s_c",
+      "state_out_s_t",
+      "state_ptr",
+      "state_s_abe",
+      "state_s_b",
+      "state_s_c",
+      "tsz",
+      "u_ptr",
+      "u_s_c",
+      "v_ptr",
+      "v_s_b",
+      "v_s_c",
+      "v_s_t",
+      "w_ptr",
+      "w_s_c",
+      "wkv_ptr",
+      "wkv_s_b",
+      "wkv_s_c",
+      "wkv_s_t"
+    ],
+    "extra_reference": true
+  },
+  "gc101": {
+    "arm": "vecx8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BLOCK_SIZE_C",
+      "chans",
+      "gk_ptr",
+      "gk_s_b",
+      "gk_s_c",
+      "gk_s_t",
+      "gstate_out_ptr",
+      "gstate_out_s_abe",
+      "gstate_out_s_b",
+      "gstate_out_s_c",
+      "gstate_ptr",
+      "gstate_s_abe",
+      "gstate_s_b",
+      "gstate_s_c",
+      "gu_ptr",
+      "gu_s_b",
+      "gu_s_c",
+      "gv_ptr",
+      "gv_s_b",
+      "gv_s_c",
+      "gv_s_t",
+      "gw_ptr",
+      "gw_s_b",
+      "gw_s_c",
+      "gwkv_ptr",
+      "gwkv_s_b",
+      "gwkv_s_c",
+      "gwkv_s_t",
+      "k_ptr",
+      "k_s_b",
+      "k_s_c",
+      "k_s_t",
+      "state_ptr",
+      "state_s_abe",
+      "state_s_b",
+      "state_s_c",
+      "state_s_t",
+      "tsz",
+      "u_ptr",
+      "u_s_c",
+      "v_ptr",
+      "v_s_b",
+      "v_s_c",
+      "v_s_t",
+      "w_ptr",
+      "w_s_c"
+    ],
+    "extra_reference": true
+  },
   "gc105": {
     "arm": "merged",
     "fixture": "standard",
@@ -806,6 +1693,11 @@
     "fixture": "standard",
     "order": "rotate",
     "domain": true
+  },
+  "fl143": {
+    "arm": "merge4_x",
+    "fixture": "cv",
+    "order": "reverse"
   },
   "gc107": {
     "arm": "merged",
@@ -861,6 +1753,65 @@
       "v",
       "w"
     ]
+  },
+  "gc114": {
+    "arm": "timey4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "T",
+      "T_OFFSET",
+      "delta",
+      "hidden",
+      "ixa",
+      "ixg",
+      "ixk",
+      "ixr",
+      "ixv",
+      "ixw",
+      "oxa",
+      "oxg",
+      "oxk",
+      "oxr",
+      "oxv",
+      "oxw",
+      "use_xg"
+    ],
+    "cache": true
+  },
+  "gc113": {
+    "arm": "timey4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BD",
+      "BT",
+      "D",
+      "DTYPE",
+      "T",
+      "T_OFFSET",
+      "dxa",
+      "dxg",
+      "dxk",
+      "dxr",
+      "dxv",
+      "dxw",
+      "ghidden",
+      "gx",
+      "ixa",
+      "ixg",
+      "ixk",
+      "ixr",
+      "ixv",
+      "ixw",
+      "use_xg"
+    ],
+    "cache": true
   },
   "gc117": {
     "arm": "merged",
@@ -943,6 +1894,39 @@
       "ka"
     ]
   },
+  "gc119": {
+    "arm": "valuex4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "B",
+      "BK",
+      "BV",
+      "H",
+      "IS_DECODE",
+      "IS_VARLEN",
+      "K",
+      "REVERSE",
+      "STORE_FINAL_STATE",
+      "T",
+      "USE_INITIAL_STATE",
+      "V",
+      "a",
+      "cu_seqlens",
+      "h0",
+      "ht",
+      "k",
+      "kk",
+      "o",
+      "r",
+      "scale",
+      "v",
+      "w"
+    ],
+    "cache": true,
+    "extra_reference": true
+  },
   "gc121": {
     "arm": "merged",
     "fixture": "standard",
@@ -1005,6 +1989,11 @@
       "r_t_stride",
       "v_ptr"
     ]
+  },
+  "fl147": {
+    "arm": "merge3_x",
+    "fixture": "cv",
+    "order": "reverse"
   },
   "gc127": {
     "arm": "merged",
@@ -1096,6 +2085,19 @@
       "scale"
     ]
   },
+  "gc129": {
+    "arm": "raggedx16",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "B",
+      "cu_seqlens",
+      "y"
+    ],
+    "cache": true,
+    "extra_reference": true
+  },
   "gc131": {
     "arm": "merged",
     "fixture": "standard",
@@ -1110,6 +2112,23 @@
       "x",
       "z"
     ]
+  },
+  "gc133": {
+    "arm": "group16x4",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "BD",
+      "D",
+      "PACK",
+      "PADDING_SIDE",
+      "S",
+      "cu_seqlens",
+      "x",
+      "y"
+    ],
+    "cache": true
   },
   "gc134": {
     "arm": "merged",
@@ -1171,10 +2190,37 @@
       "p"
     ]
   },
+  "gc140": {
+    "arm": "triangley32",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "input_order": [
+      "A",
+      "Ai",
+      "BT",
+      "DOT_PRECISION",
+      "H",
+      "IS_VARLEN",
+      "T",
+      "USE_TMA",
+      "chunk_indices",
+      "cu_seqlens"
+    ],
+    "cache": true,
+    "extra_reference": true
+  },
   "sg002": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate"
+  },
+  "sg010": {
+    "arm": "scanx8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "extra_reference": true
   },
   "sg011": {
     "arm": "merged",
@@ -1200,6 +2246,11 @@
       "dt_bias"
     ]
   },
+  "sg013_32_8_512_8": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
+  },
   "l2": {
     "arm": "merged",
     "fixture": "standard",
@@ -1211,16 +2262,33 @@
     "fixture": "standard",
     "order": "reverse"
   },
+  "sg024": {
+    "arm": "convy2",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "extra_reference": true
+  },
   "sg025": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate"
+  },
+  "sg027_1024_64_2_8": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
   },
   "sg029": {
     "arm": "lane8",
     "fixture": "standard",
     "order": "reverse",
     "domain": true
+  },
+  "sg030_2048_128_8": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
   },
   "sg031": {
     "arm": "merged",
@@ -1257,21 +2325,70 @@
     "order": "rotate",
     "domain": true
   },
+  "sg035_56_8_8": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
+  },
   "sg036": {
     "arm": "merged",
     "fixture": "standard",
     "order": "rotate"
+  },
+  "sg045_56_128_4": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
   },
   "V04-04": {
     "arm": "p16",
     "fixture": "v04",
     "order": "reverse"
   },
+  "vl006_56_4096_8": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
+  },
+  "vl012": {
+    "arm": "scanx8",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "extra_reference": true
+  },
   "vl015": {
     "arm": "merged",
     "fixture": "standard",
     "order": "reverse",
     "domain": true
+  },
+  "vl016_32_8_512_8": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
+  },
+  "vl023_14336_8": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
+  },
+  "vl024": {
+    "arm": "normrowx16",
+    "fixture": "standard",
+    "order": "reverse",
+    "domain": false,
+    "extra_reference": true
+  },
+  "vl043_1x64_16_8_pid": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
+  },
+  "vl046_217_8": {
+    "arm": "merged",
+    "fixture": "serving20",
+    "order": "reverse"
   },
   "V53-02": {
     "arm": "rows2",

@@ -1,0 +1,278 @@
+#loc = loc("gc133.py":5:0)
+#loc30 = loc("x"(#loc))
+#loc31 = loc("y"(#loc))
+#loc32 = loc("cu_seqlens"(#loc))
+#loc33 = loc("S"(#loc))
+#loc34 = loc("D"(#loc))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @packunpack_sequence_kernel(%x: !tt.ptr<f32> loc("x"(#loc)), %y: !tt.ptr<f32> loc("y"(#loc)), %cu_seqlens: !tt.ptr<i64> loc("cu_seqlens"(#loc)), %S: i32 loc("S"(#loc)), %D: i32 loc("D"(#loc))) attributes {noinline = false} {
+    %cst = arith.constant dense<0.000000e+00> : tensor<256xf32> loc(#loc1)
+    %c256_i32 = arith.constant 256 : i32 loc(#loc1)
+    %c1_i32 = arith.constant 1 : i32 loc(#loc2)
+    %0 = tt.get_program_id x : i32 loc(#loc3)
+    %phys = tt.get_program_id y : i32 loc(#loc4)
+    %2 = tt.get_program_id z : i32 loc(#loc5)
+    %3 = tt.addptr %cu_seqlens, %2 : !tt.ptr<i64>, i32 loc(#loc6)
+    %4 = tt.load %3 : !tt.ptr<i64> loc(#loc7)
+    %5 = tt.addptr %3, %c1_i32 : !tt.ptr<i64>, i32 loc(#loc2)
+    %6 = tt.load %5 : !tt.ptr<i64> loc(#loc8)
+    %T = arith.subi %6, %4 : i64 loc(#loc35)
+    %NP = arith.extsi %S : i32 to i64 loc(#loc36)
+    %NP_0 = arith.subi %NP, %T : i64 loc(#loc36)
+    %extent = arith.constant 16 : i32
+    %base = arith.muli %phys, %extent : i32
+    %zero = arith.constant 0 : i32
+    %one = arith.constant 1 : i32
+    %off0 = arith.constant 0 : i32
+    %id0 = arith.addi %base, %off0 : i32
+    %long0 = arith.extsi %id0 : i32 to i64
+    %invalid0 = arith.cmpi slt, %long0, %NP_0 : i64
+    %off1 = arith.constant 1 : i32
+    %id1 = arith.addi %base, %off1 : i32
+    %long1 = arith.extsi %id1 : i32 to i64
+    %invalid1 = arith.cmpi slt, %long1, %NP_0 : i64
+    %any1 = arith.ori %invalid0, %invalid1 : i1
+    %off2 = arith.constant 2 : i32
+    %id2 = arith.addi %base, %off2 : i32
+    %long2 = arith.extsi %id2 : i32 to i64
+    %invalid2 = arith.cmpi slt, %long2, %NP_0 : i64
+    %any2 = arith.ori %any1, %invalid2 : i1
+    %off3 = arith.constant 3 : i32
+    %id3 = arith.addi %base, %off3 : i32
+    %long3 = arith.extsi %id3 : i32 to i64
+    %invalid3 = arith.cmpi slt, %long3, %NP_0 : i64
+    %any3 = arith.ori %any2, %invalid3 : i1
+    %off4 = arith.constant 4 : i32
+    %id4 = arith.addi %base, %off4 : i32
+    %long4 = arith.extsi %id4 : i32 to i64
+    %invalid4 = arith.cmpi slt, %long4, %NP_0 : i64
+    %any4 = arith.ori %any3, %invalid4 : i1
+    %off5 = arith.constant 5 : i32
+    %id5 = arith.addi %base, %off5 : i32
+    %long5 = arith.extsi %id5 : i32 to i64
+    %invalid5 = arith.cmpi slt, %long5, %NP_0 : i64
+    %any5 = arith.ori %any4, %invalid5 : i1
+    %off6 = arith.constant 6 : i32
+    %id6 = arith.addi %base, %off6 : i32
+    %long6 = arith.extsi %id6 : i32 to i64
+    %invalid6 = arith.cmpi slt, %long6, %NP_0 : i64
+    %any6 = arith.ori %any5, %invalid6 : i1
+    %off7 = arith.constant 7 : i32
+    %id7 = arith.addi %base, %off7 : i32
+    %long7 = arith.extsi %id7 : i32 to i64
+    %invalid7 = arith.cmpi slt, %long7, %NP_0 : i64
+    %any7 = arith.ori %any6, %invalid7 : i1
+    %off8 = arith.constant 8 : i32
+    %id8 = arith.addi %base, %off8 : i32
+    %long8 = arith.extsi %id8 : i32 to i64
+    %invalid8 = arith.cmpi slt, %long8, %NP_0 : i64
+    %any8 = arith.ori %any7, %invalid8 : i1
+    %off9 = arith.constant 9 : i32
+    %id9 = arith.addi %base, %off9 : i32
+    %long9 = arith.extsi %id9 : i32 to i64
+    %invalid9 = arith.cmpi slt, %long9, %NP_0 : i64
+    %any9 = arith.ori %any8, %invalid9 : i1
+    %off10 = arith.constant 10 : i32
+    %id10 = arith.addi %base, %off10 : i32
+    %long10 = arith.extsi %id10 : i32 to i64
+    %invalid10 = arith.cmpi slt, %long10, %NP_0 : i64
+    %any10 = arith.ori %any9, %invalid10 : i1
+    %off11 = arith.constant 11 : i32
+    %id11 = arith.addi %base, %off11 : i32
+    %long11 = arith.extsi %id11 : i32 to i64
+    %invalid11 = arith.cmpi slt, %long11, %NP_0 : i64
+    %any11 = arith.ori %any10, %invalid11 : i1
+    %off12 = arith.constant 12 : i32
+    %id12 = arith.addi %base, %off12 : i32
+    %long12 = arith.extsi %id12 : i32 to i64
+    %invalid12 = arith.cmpi slt, %long12, %NP_0 : i64
+    %any12 = arith.ori %any11, %invalid12 : i1
+    %off13 = arith.constant 13 : i32
+    %id13 = arith.addi %base, %off13 : i32
+    %long13 = arith.extsi %id13 : i32 to i64
+    %invalid13 = arith.cmpi slt, %long13, %NP_0 : i64
+    %any13 = arith.ori %any12, %invalid13 : i1
+    %off14 = arith.constant 14 : i32
+    %id14 = arith.addi %base, %off14 : i32
+    %long14 = arith.extsi %id14 : i32 to i64
+    %invalid14 = arith.cmpi slt, %long14, %NP_0 : i64
+    %any14 = arith.ori %any13, %invalid14 : i1
+    %off15 = arith.constant 15 : i32
+    %id15 = arith.addi %base, %off15 : i32
+    %long15 = arith.extsi %id15 : i32 to i64
+    %invalid15 = arith.cmpi slt, %long15, %NP_0 : i64
+    %any15 = arith.ori %any14, %invalid15 : i1
+    scf.if %any15 {
+      %subwidth = arith.constant 4 : i32
+      scf.for %firstRow = %zero to %extent step %subwidth : i32 {
+        %subbase = arith.addi %base, %firstRow : i32
+        %tile_off0 = arith.constant 0 : i32
+        %tile_id0 = arith.addi %subbase, %tile_off0 : i32
+        %tile_long0 = arith.extsi %tile_id0 : i32 to i64
+        %tile_invalid0 = arith.cmpi slt, %tile_long0, %NP_0 : i64
+        %tile_off1 = arith.constant 1 : i32
+        %tile_id1 = arith.addi %subbase, %tile_off1 : i32
+        %tile_long1 = arith.extsi %tile_id1 : i32 to i64
+        %tile_invalid1 = arith.cmpi slt, %tile_long1, %NP_0 : i64
+        %tile_any1 = arith.ori %tile_invalid0, %tile_invalid1 : i1
+        %tile_off2 = arith.constant 2 : i32
+        %tile_id2 = arith.addi %subbase, %tile_off2 : i32
+        %tile_long2 = arith.extsi %tile_id2 : i32 to i64
+        %tile_invalid2 = arith.cmpi slt, %tile_long2, %NP_0 : i64
+        %tile_any2 = arith.ori %tile_any1, %tile_invalid2 : i1
+        %tile_off3 = arith.constant 3 : i32
+        %tile_id3 = arith.addi %subbase, %tile_off3 : i32
+        %tile_long3 = arith.extsi %tile_id3 : i32 to i64
+        %tile_invalid3 = arith.cmpi slt, %tile_long3, %NP_0 : i64
+        %tile_any3 = arith.ori %tile_any2, %tile_invalid3 : i1
+        scf.if %tile_any3 {
+          scf.for %j = %zero to %subwidth step %one : i32 {
+            %tile_1 = arith.addi %subbase, %j : i32
+            %tile_7 = arith.extsi %tile_1 : i32 to i64
+            %tile_8 = arith.cmpi slt, %tile_7, %NP_0 : i64
+            scf.if %tile_8 {
+            } else {
+              %tile_i_t = arith.subi %tile_7, %NP_0 : i64 loc(#loc37)
+              %tile_i_t_1 = arith.addi %4, %tile_i_t : i64 loc(#loc38)
+              %tile_o_d = arith.muli %0, %c256_i32 : i32 loc(#loc39)
+              %tile_o_d_2 = tt.make_range {end = 256 : i32, start = 0 : i32} : tensor<256xi32> loc(#loc40)
+              %tile_o_d_3 = tt.splat %tile_o_d : i32 -> tensor<256xi32> loc(#loc41)
+              %tile_o_d_4 = arith.addi %tile_o_d_3, %tile_o_d_2 : tensor<256xi32> loc(#loc41)
+              %tile_mask = tt.splat %D : i32 -> tensor<256xi32> loc(#loc42)
+              %tile_mask_5 = arith.cmpi slt, %tile_o_d_4, %tile_mask : tensor<256xi32> loc(#loc42)
+              %tile_b_x = arith.muli %2, %S : i32 loc(#loc43)
+              %tile_b_x_6 = arith.addi %tile_b_x, %tile_1 : i32 loc(#loc44)
+              %tile_b_x_7 = arith.muli %tile_b_x_6, %D : i32 loc(#loc45)
+              %tile_b_x_8 = tt.addptr %x, %tile_b_x_7 : !tt.ptr<f32>, i32 loc(#loc46)
+              %tile_b_x_9 = tt.splat %tile_b_x_8 : !tt.ptr<f32> -> tensor<256x!tt.ptr<f32>> loc(#loc47)
+              %tile_b_x_10 = tt.addptr %tile_b_x_9, %tile_o_d_4 : tensor<256x!tt.ptr<f32>>, tensor<256xi32> loc(#loc47)
+              %tile_b_x_11 = tt.load %tile_b_x_10, %tile_mask_5, %cst : tensor<256x!tt.ptr<f32>> loc(#loc48)
+              %tile_9 = arith.extsi %D : i32 to i64 loc(#loc25)
+              %tile_10 = arith.muli %tile_i_t_1, %tile_9 : i64 loc(#loc25)
+              %tile_11 = tt.addptr %y, %tile_10 : !tt.ptr<f32>, i64 loc(#loc26)
+              %tile_12 = tt.splat %tile_11 : !tt.ptr<f32> -> tensor<256x!tt.ptr<f32>> loc(#loc27)
+              %tile_13 = tt.addptr %tile_12, %tile_o_d_4 : tensor<256x!tt.ptr<f32>>, tensor<256xi32> loc(#loc27)
+              tt.store %tile_13, %tile_b_x_11, %tile_mask_5 : tensor<256x!tt.ptr<f32>> loc(#loc28)
+            }
+          }
+        } else {
+          %tile_1 = arith.addi %subbase, %zero : i32
+          %tile_7 = arith.extsi %tile_1 : i32 to i64
+          %tile_i_t = arith.subi %tile_7, %NP_0 : i64 loc(#loc37)
+          %tile_i_t_1 = arith.addi %4, %tile_i_t : i64 loc(#loc38)
+          %tile_o_d = arith.muli %0, %c256_i32 : i32 loc(#loc39)
+          %tile_o_d_2 = tt.make_range {end = 256 : i32, start = 0 : i32} : tensor<256xi32> loc(#loc40)
+          %tile_o_d_3 = tt.splat %tile_o_d : i32 -> tensor<256xi32> loc(#loc41)
+          %tile_o_d_4 = arith.addi %tile_o_d_3, %tile_o_d_2 : tensor<256xi32> loc(#loc41)
+          %tile_mask = tt.splat %D : i32 -> tensor<256xi32> loc(#loc42)
+          %tile_mask_5 = arith.cmpi slt, %tile_o_d_4, %tile_mask : tensor<256xi32> loc(#loc42)
+          %tile_lanes = tt.make_range {end = 4 : i32, start = 0 : i32} : tensor<4xi32>
+          %tile_stride = tt.splat %D : i32 -> tensor<4xi32>
+          %tile_delta = arith.muli %tile_lanes, %tile_stride : tensor<4xi32>
+          %tile_deltas = tt.expand_dims %tile_delta {axis = 1 : i32} : tensor<4xi32> -> tensor<4x1xi32>
+          %tile_disp = tt.broadcast %tile_deltas : tensor<4x1xi32> -> tensor<4x256xi32>
+          %tile_col0 = tt.expand_dims %tile_o_d_4 {axis = 0 : i32} : tensor<256xi32> -> tensor<1x256xi32>
+          %tile_col = tt.broadcast %tile_col0 : tensor<1x256xi32> -> tensor<4x256xi32>
+          %tile_valid0 = tt.expand_dims %tile_mask_5 {axis = 0 : i32} : tensor<256xi1> -> tensor<1x256xi1>
+          %tile_valid = tt.broadcast %tile_valid0 : tensor<1x256xi1> -> tensor<4x256xi1>
+          %tile_zeroTile0 = tt.expand_dims %cst {axis = 0 : i32} : tensor<256xf32> -> tensor<1x256xf32>
+          %tile_zeroTile = tt.broadcast %tile_zeroTile0 : tensor<1x256xf32> -> tensor<4x256xf32>
+          %tile_offs = arith.addi %tile_disp, %tile_col : tensor<4x256xi32>
+          %tile_b_x = arith.muli %2, %S : i32 loc(#loc43)
+          %tile_b_x_6 = arith.addi %tile_b_x, %tile_1 : i32 loc(#loc44)
+          %tile_b_x_7 = arith.muli %tile_b_x_6, %D : i32 loc(#loc45)
+          %tile_b_x_8 = tt.addptr %x, %tile_b_x_7 : !tt.ptr<f32>, i32 loc(#loc46)
+          %tile_b_x_9 = tt.splat %tile_b_x_8 : !tt.ptr<f32> -> tensor<4x256x!tt.ptr<f32>> loc(#loc47)
+          %tile_b_x_10 = tt.addptr %tile_b_x_9, %tile_offs : tensor<4x256x!tt.ptr<f32>>, tensor<4x256xi32> loc(#loc47)
+          %tile_b_x_11 = tt.load %tile_b_x_10, %tile_valid, %tile_zeroTile : tensor<4x256x!tt.ptr<f32>> loc(#loc48)
+          %tile_9 = arith.extsi %D : i32 to i64 loc(#loc25)
+          %tile_10 = arith.muli %tile_i_t_1, %tile_9 : i64 loc(#loc25)
+          %tile_11 = tt.addptr %y, %tile_10 : !tt.ptr<f32>, i64 loc(#loc26)
+          %tile_12 = tt.splat %tile_11 : !tt.ptr<f32> -> tensor<4x256x!tt.ptr<f32>> loc(#loc27)
+          %tile_13 = tt.addptr %tile_12, %tile_offs : tensor<4x256x!tt.ptr<f32>>, tensor<4x256xi32> loc(#loc27)
+          tt.store %tile_13, %tile_b_x_11, %tile_valid : tensor<4x256x!tt.ptr<f32>> loc(#loc28)
+        }
+      }
+    } else {
+      %1 = arith.addi %base, %zero : i32
+      %7 = arith.extsi %1 : i32 to i64
+      %i_t = arith.subi %7, %NP_0 : i64 loc(#loc37)
+      %i_t_1 = arith.addi %4, %i_t : i64 loc(#loc38)
+      %o_d = arith.muli %0, %c256_i32 : i32 loc(#loc39)
+      %o_d_2 = tt.make_range {end = 256 : i32, start = 0 : i32} : tensor<256xi32> loc(#loc40)
+      %o_d_3 = tt.splat %o_d : i32 -> tensor<256xi32> loc(#loc41)
+      %o_d_4 = arith.addi %o_d_3, %o_d_2 : tensor<256xi32> loc(#loc41)
+      %mask = tt.splat %D : i32 -> tensor<256xi32> loc(#loc42)
+      %mask_5 = arith.cmpi slt, %o_d_4, %mask : tensor<256xi32> loc(#loc42)
+      %lanes = tt.make_range {end = 16 : i32, start = 0 : i32} : tensor<16xi32>
+      %stride = tt.splat %D : i32 -> tensor<16xi32>
+      %delta = arith.muli %lanes, %stride : tensor<16xi32>
+      %deltas = tt.expand_dims %delta {axis = 1 : i32} : tensor<16xi32> -> tensor<16x1xi32>
+      %disp = tt.broadcast %deltas : tensor<16x1xi32> -> tensor<16x256xi32>
+      %col0 = tt.expand_dims %o_d_4 {axis = 0 : i32} : tensor<256xi32> -> tensor<1x256xi32>
+      %col = tt.broadcast %col0 : tensor<1x256xi32> -> tensor<16x256xi32>
+      %valid0 = tt.expand_dims %mask_5 {axis = 0 : i32} : tensor<256xi1> -> tensor<1x256xi1>
+      %valid = tt.broadcast %valid0 : tensor<1x256xi1> -> tensor<16x256xi1>
+      %zeroTile0 = tt.expand_dims %cst {axis = 0 : i32} : tensor<256xf32> -> tensor<1x256xf32>
+      %zeroTile = tt.broadcast %zeroTile0 : tensor<1x256xf32> -> tensor<16x256xf32>
+      %offs = arith.addi %disp, %col : tensor<16x256xi32>
+      %b_x = arith.muli %2, %S : i32 loc(#loc43)
+      %b_x_6 = arith.addi %b_x, %1 : i32 loc(#loc44)
+      %b_x_7 = arith.muli %b_x_6, %D : i32 loc(#loc45)
+      %b_x_8 = tt.addptr %x, %b_x_7 : !tt.ptr<f32>, i32 loc(#loc46)
+      %b_x_9 = tt.splat %b_x_8 : !tt.ptr<f32> -> tensor<16x256x!tt.ptr<f32>> loc(#loc47)
+      %b_x_10 = tt.addptr %b_x_9, %offs : tensor<16x256x!tt.ptr<f32>>, tensor<16x256xi32> loc(#loc47)
+      %b_x_11 = tt.load %b_x_10, %valid, %zeroTile : tensor<16x256x!tt.ptr<f32>> loc(#loc48)
+      %9 = arith.extsi %D : i32 to i64 loc(#loc25)
+      %10 = arith.muli %i_t_1, %9 : i64 loc(#loc25)
+      %11 = tt.addptr %y, %10 : !tt.ptr<f32>, i64 loc(#loc26)
+      %12 = tt.splat %11 : !tt.ptr<f32> -> tensor<16x256x!tt.ptr<f32>> loc(#loc27)
+      %13 = tt.addptr %12, %offs : tensor<16x256x!tt.ptr<f32>>, tensor<16x256xi32> loc(#loc27)
+      tt.store %13, %b_x_11, %valid : tensor<16x256x!tt.ptr<f32>> loc(#loc28)
+    }
+    tt.return loc(#loc29)
+  } loc(#loc)
+} loc(#loc)
+#loc1 = loc(unknown)
+#loc2 = loc("gc133.py":16:69)
+#loc3 = loc("gc133.py":15:34)
+#loc4 = loc("gc133.py":15:52)
+#loc5 = loc("gc133.py":15:70)
+#loc6 = loc("gc133.py":16:36)
+#loc7 = loc("gc133.py":16:23)
+#loc8 = loc("gc133.py":16:50)
+#loc9 = loc("gc133.py":18:14)
+#loc10 = loc("gc133.py":20:17)
+#loc11 = loc("gc133.py":21:17)
+#loc12 = loc("gc133.py":22:12)
+#loc13 = loc("gc133.py":23:27)
+#loc14 = loc("gc133.py":23:21)
+#loc15 = loc("gc133.py":29:16)
+#loc16 = loc("gc133.py":29:34)
+#loc17 = loc("gc133.py":29:21)
+#loc18 = loc("gc133.py":30:17)
+#loc19 = loc("gc133.py":33:33)
+#loc20 = loc("gc133.py":33:37)
+#loc21 = loc("gc133.py":33:44)
+#loc22 = loc("gc133.py":33:26)
+#loc23 = loc("gc133.py":33:48)
+#loc24 = loc("gc133.py":33:22)
+#loc25 = loc("gc133.py":34:27)
+#loc26 = loc("gc133.py":34:21)
+#loc27 = loc("gc133.py":34:31)
+#loc28 = loc("gc133.py":34:36)
+#loc29 = loc("gc133.py":32:4)
+#loc35 = loc("T"(#loc9))
+#loc36 = loc("NP"(#loc10))
+#loc37 = loc("i_t"(#loc13))
+#loc38 = loc("i_t"(#loc14))
+#loc39 = loc("o_d"(#loc15))
+#loc40 = loc("o_d"(#loc16))
+#loc41 = loc("o_d"(#loc17))
+#loc42 = loc("mask"(#loc18))
+#loc43 = loc("b_x"(#loc19))
+#loc44 = loc("b_x"(#loc20))
+#loc45 = loc("b_x"(#loc21))
+#loc46 = loc("b_x"(#loc22))
+#loc47 = loc("b_x"(#loc23))
+#loc48 = loc("b_x"(#loc24))

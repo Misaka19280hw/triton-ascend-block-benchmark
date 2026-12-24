@@ -1,5 +1,5 @@
 {
-  "id": "SRC0038",
+  "id": "lk038_2",
   "definition_id": 38,
   "name": "_fused_neighborhood_attention_grad_qk_kernel",
   "kernel_symbol": "_fused_neighborhood_attention_grad_qk_kernel",
@@ -8,9 +8,9 @@
   "type": "cv",
   "repo": "LigerKernel",
   "path": "operators/liger_kernel/_fused_neighborhood_attention_grad_qk_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "UNDER_REVIEW",
   "source": {
     "repository": "TritonAscendTest/LigerKernel",
     "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
@@ -21,6 +21,20 @@
     "sha256": "1c38952b2bb8cbd6160628760fc72bf890297544c808330ebcb666f527e9bb67",
     "repository_license": "BSD-2-Clause"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "995a67bb04cbcfe987b85b352fc2ed322125486b07c45ee88534926727cfb4ba",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

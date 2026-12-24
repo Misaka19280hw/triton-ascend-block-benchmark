@@ -1,4 +1,131 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "lk029_0",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 2806,
+      "tensors": {
+        "DY": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "DX": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "DA": {
+          "shape": [
+            56,
+            1
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "DG": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "DB": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "X": {
+          "shape": [
+            56,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "Alpha": {
+          "shape": [
+            1
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "Gamma": {
+          "shape": [
+            64
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "DX",
+        "DA",
+        "DG",
+        "DB"
+      ],
+      "options": {
+        "num_warps": 8,
+        "num_stages": 2
+      },
+      "baseline": {
+        "grid": [
+          1,
+          56,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          1,
+          14,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

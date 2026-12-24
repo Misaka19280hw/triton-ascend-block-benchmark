@@ -1,5 +1,5 @@
 {
-  "id": "SRC0431",
+  "id": "vl016_32_8_512_8",
   "definition_id": 431,
   "name": "fused_sigmoid_gating_delta_rule_update_kernel",
   "kernel_symbol": "fused_sigmoid_gating_delta_rule_update_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "vllm-ascend",
   "path": "operators/vllm_ascend/fused_sigmoid_gating_delta_rule_update_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/vllm-ascend",
     "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
@@ -21,6 +21,20 @@
     "sha256": "fec4991519a134aa3ed36c6b3b9f10f0a6fb74e55f685c020bf7823d5c1e50d0",
     "repository_license": "Apache-2.0"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "594b1746e72aa311760131951ff4ae11bf0bed9f8e77dbd9a30a513a65d92937",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "bf16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

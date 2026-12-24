@@ -65,7 +65,17 @@ def profile(launches):
         assert all((row['Name'] in ('aclnnInplaceCopy_TensorMove', 'aclnnInplaceCopy_TensorMoveAiCore_TensorMove') or 'memcpy' in row['Name'].lower() or 'memcpy' in str(row.get('Type', '')).lower() for row in extra)), report['reset_kinds']
         for (n, a, i), row in zip(order, (x for x in rows if x['Name'] in names), strict=True):
             assert row['Name'] == report['cases'][n]['symbol'], (n, row['Name'])
-            assert row['Device_id'] == card and 1 <= int(row['Block Num']) <= 56 and (row['Accelerator Core'] in ('AI_CORE', 'MIX_AIC', 'AI_VECTOR_CORE'))
+            assert row['Device_id'] == card and row['Accelerator Core'] in ('AI_CORE', 'MIX_AIC', 'AI_VECTOR_CORE')
+            blocks = int(row['Block Num'])
+            if (n, row['Name']) in {
+                ('lk002_4', 'embedding_backward_kernel'),
+                ('lk031_0', 'embedding_backward_kernel'),
+                ('vl006_56_4096_8', 'token_bin_counts_and_mask_kernel'),
+            }:
+                # These atomic scatter launches expose the full per-arm grid in CANN.
+                assert blocks == math.prod(report['cases'][n]['compiled'][a]['grid'])
+            else:
+                assert 1 <= blocks <= 56
             ids.append(int(row['Task ID']))
             streams.add(row['Stream ID'])
             val = float(row['Duration(us)'])
@@ -87,6 +97,14 @@ if __name__ == '__main__':
         report.update(arch=torch.npu.get_device_name(0), torch=torch.__version__, torch_npu=torch_npu.__version__)
         from triton._C import libtriton
         assert sha(Path(libtriton.__file__).read_bytes()) == cfg['lib']
+        if any(n.startswith('sg045_') for n in names):
+            import triton
+            cores = triton.runtime.driver.active.utils.get_device_properties(0)['num_vectorcore']
+            report['actual_vector_cores'] = int(cores)
+            for n in names:
+                if n.startswith('sg045_'):
+                    spec = read(n + '.json')
+                    assert spec['grid'] == [min(spec['args']['batch_size'], cores), 1, 1]
         launches = {}
         calls = report['bundle_calls'] = {'compile_auto_bundle': 0, 'compile_bundle': 0}
 

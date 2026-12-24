@@ -1,6 +1,89 @@
 """Rebuild measured inputs, validate outputs and prepare the launch callback."""
 from domain import correct
 
+REFS = {'gc100', 'gc133', 'gc113', 'gc114'}
+if cfg.get('extra_reference'):
+    REFS.update(EXTRA_CHECKS)
+
+
+def reference(n, torch, r, buffers, guard):
+    args = r['args']
+
+    def get(key):
+        return buffers[key][guard:-guard].reshape(args[key]['shape'])
+
+    if cfg.get('extra_reference'):
+        return reference21(n, torch, args, get)
+    if n == 'gc100':
+        indices = get('block_indices')
+        col = torch.arange(args['NS'])
+        selected = (indices.unsqueeze(-1) == col).any(-2)
+        causal = col * args['BS'] <= torch.arange(args['T']).view(1, -1, 1, 1)
+        return {'block_mask': selected & causal}
+    if n == 'gc133':
+        lengths = get('cu_seqlens').diff().tolist()
+        return {'y': torch.cat([x[-size:] for size, x in zip(lengths, get('x')) if size])}
+    if n == 'gc114':
+        return {'ox' + k: get('hidden').double() + get('delta').double() * get('ix' + k).double()
+                for k in 'rwkvag'}
+    if n == 'gc113':
+        return {'ghidden': sum(get('dx' + k).double() for k in 'rwkvag'),
+                'gx': sum(get('dx' + k).double() * get('ix' + k).double() for k in 'rwkvag')}
+    raise KeyError(n)
+
+
+def validate(n, torch, refs, slabs, gold, guard, same):
+    assert same, "output differs from F1"
+    outputs = {}
+    for name, expected in refs.items():
+        actual = slabs[name].cpu()[guard:-guard].reshape(expected.shape)
+        if n == 'gc028':
+            assert name == 'logits_ptr'
+            validate40(torch, actual, expected)
+            outputs[name] = dict(numel=actual.numel(), nonzero=actual.count_nonzero().item())
+            continue
+        if n == 'gc029':
+            validate41(torch, name, actual, expected, refs)
+            outputs[name] = dict(numel=actual.numel(), nonzero=actual.count_nonzero().item())
+            continue
+        if n == 'gc020':
+            torch.testing.assert_close(actual.double(), expected, atol=1e-9, rtol=1e-5)
+        elif n == 'gc092' and name == 'Aqk':
+            torch.testing.assert_close(actual.double(), expected, atol=1e-6, rtol=1e-3)
+        elif n in ('sg024', 'vl029') and name == 'conv_state_ptr':
+            assert torch.equal(actual.float(), expected), 'state differs from exact CPU update'
+        elif n in ('sg024', 'vl029') and name == 'x_ptr':
+            torch.testing.assert_close(actual.double(), expected, atol=1e-3, rtol=5e-3)
+        elif n in ('gc088', 'gc108'):
+            if (n == 'gc088' and name == 'dha') or (n == 'gc108' and name in ('dk', 'dk1', 'dv')):
+                torch.testing.assert_close(actual.double(), expected, atol=1e-6, rtol=1e-5)
+            else:
+                torch.testing.assert_close(actual.double(), expected, atol=5e-5, rtol=0.002)
+        elif n == 'gc071' and name != 'dh0':
+            torch.testing.assert_close(actual.double(), expected, atol=5e-5, rtol=0.002)
+        elif n == 'vl024' and name == 'Y':
+            torch.testing.assert_close(actual.double(), expected, atol=2e-6, rtol=0.008)
+        elif n == 'gc080' and name == 'o':
+            torch.testing.assert_close(actual.double(), expected, atol=1e-7, rtol=0.008)
+        elif n in ('gc140', 'gc087'):
+            torch.testing.assert_close(actual.double(), expected, atol=1e-7, rtol=1e-5)
+        elif n in ('sg010', 'vl012'):
+            torch.testing.assert_close(actual.double(), expected, atol=5e-6, rtol=1e-5)
+        elif n in ('gc080', 'vl024'):
+            torch.testing.assert_close(actual.double(), expected, atol=1e-6, rtol=1e-5)
+        elif n == 'fl103':
+            torch.testing.assert_close(actual.double(), expected, atol=1e-7, rtol=0.001)
+        elif n in ('gc018', 'gc019', 'gc023', 'gc038', 'fl023', 'gc064', 'gc066', 'gc068', 'gc101', 'gc102', 'gc086',
+                   'gc119', 'gc092', 'fl093', 'fl095', 'fl031', 'gc091', 'fl104', 'gc071'):
+            torch.testing.assert_close(actual.double(), expected, atol=1e-6, rtol=1e-5)
+        elif n in ('gc113', 'gc114'):
+            torch.testing.assert_close(actual.double(), expected, atol=1e-5, rtol=1e-5)
+        else:
+            assert actual.dtype == expected.dtype and torch.equal(actual, expected)
+        outputs[name] = dict(numel=actual.numel(), nonzero=actual.count_nonzero().item())
+    return dict(exact=same, outputs=outputs)
+
+
 def prepare(n):
     r = read(n + '.json')
     info = report['cases'][n] = dict(symbol=r['symbol'], grid=r['grid'], compiled={}, failures={}, arms=[], ref=r.get('ref'), start=time.time())
@@ -73,6 +156,9 @@ def prepare(n):
 
     def tensor(k):
         return buffers[k][guard:-guard].view(r['args'][k]['shape'])
+    if cfg.get('extra_reference'):
+        assert n in EXTRA_CHECKS
+        prepare21(n, torch, r, tensor)
     if n == 'gc015':
         tensor('dh0').zero_()
     if n in ('gc090', 'gc105'):
@@ -104,6 +190,10 @@ def prepare(n):
         del buffers[right], slabs[right]
     for k in slabs:
         slabs[k].copy_(buffers[k])
+    if n == 'gc028':
+        assert cfg['extra_reference'] and cfg['restore'][n] == ['logits_ptr']
+        assert tensors['logits_ptr'].data_ptr() == tensors['dlogits_ptr'].data_ptr()
+        info['inplace40'] = True
     jobs = compile_inputs(n, r, info, tensors)
     info['compiled_at'] = time.time()
     values = [tensors.get(k, r['args'][k]) for k in r['order']]
@@ -155,6 +245,12 @@ def prepare(n):
             if label == 'f1':
                 baseline = got
                 info['outputs'] = got
+                if n == 'gc028' and seed in GRPO_CHECKPOINTS:
+                    assert got == {'logits_ptr': GRPO_CHECKPOINTS[seed]}, 'gc028 F1 checkpoint changed'
+                    info['matched_checkpoint_seed'] = seed
+                if n == 'gc029' and seed in GRPO_FWD_CHECKPOINTS:
+                    assert got == GRPO_FWD_CHECKPOINTS[seed], 'gc029 F1 checkpoint changed'
+                    info['matched_checkpoint_seed'] = seed
                 saved_cpu = {k: slabs[k].cpu() for k in got}
             if numeric:
                 assert set(got) == set(references), (list(got), list(references))

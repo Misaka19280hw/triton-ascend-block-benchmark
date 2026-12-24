@@ -1,5 +1,5 @@
 {
-  "id": "SRC0031",
+  "id": "lk031_0",
   "definition_id": 31,
   "name": "embedding_backward_kernel__0031",
   "kernel_symbol": "embedding_backward_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "LigerKernel",
   "path": "operators/liger_kernel/embedding_backward_kernel__0031",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/LigerKernel",
     "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
@@ -21,6 +21,20 @@
     "sha256": "2ee519fd49c883ea166367262fdf6706bc4db61f41c22ef35a7f091b210c9628",
     "repository_license": "BSD-2-Clause"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "644aa2dbd7edd8a405e5843909222fd44aea9e3f199527adef666aedafe1fa03",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

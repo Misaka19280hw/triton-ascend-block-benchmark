@@ -1,5 +1,5 @@
 {
-  "id": "SRC0095",
+  "id": "gc023",
   "definition_id": 95,
   "name": "cross_entropy_kernel",
   "kernel_symbol": "cross_entropy_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "flash-linear-attention",
   "path": "operators/flash_linear_attention/cross_entropy_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/flash-linear-attention",
     "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
@@ -21,6 +21,20 @@
     "sha256": "31784755418ebea9b9fc7a68a998bb70f2f9a2f162221cf32d9a1ad2f910f363",
     "repository_license": "MIT"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "a96ccfe7d1ba5ff116092f5e5b8cf7809eb15ccf6ec95ec4183bd6d004f234d7",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

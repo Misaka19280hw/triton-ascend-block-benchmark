@@ -1,5 +1,5 @@
 {
-  "id": "SRC0458",
+  "id": "vl043_1x64_16_8_pid",
   "definition_id": 458,
   "name": "triton_rms_kernel",
   "kernel_symbol": "triton_rms_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "vllm-ascend",
   "path": "operators/vllm_ascend/triton_rms_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/vllm-ascend",
     "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
@@ -21,6 +21,20 @@
     "sha256": "1fc2b626492e245171376ff733b93dbf931d839c94f15b7808a1b86ad8500975",
     "repository_license": "Apache-2.0"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "83574e6df5d2c81dd9eef78f31792d3b4ae5ad0ea02659117b26f23eeb235d96",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

@@ -1,5 +1,5 @@
 {
-  "id": "SRC0439",
+  "id": "vl024",
   "definition_id": 439,
   "name": "_layer_norm_fwd_1pass_kernel_npu",
   "kernel_symbol": "_layer_norm_fwd_1pass_kernel_npu",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "vllm-ascend",
   "path": "operators/vllm_ascend/_layer_norm_fwd_1pass_kernel_npu",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/vllm-ascend",
     "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
@@ -21,6 +21,20 @@
     "sha256": "94c8d7f8f4cd45171569216f3db7ab59c058011cdab40aca283fef752374f1a3",
     "repository_license": "Apache-2.0"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "c8c9988e3c7203cd7f5e08e7c1ce907fcc55194b047ace8c56645aeeef62a16d",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "bf16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

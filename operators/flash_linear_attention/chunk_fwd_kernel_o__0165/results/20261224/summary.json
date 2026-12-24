@@ -1,0 +1,14 @@
+{
+  "case": "fl025",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.7931607993322496,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "按 Simple GLA 上层 T=16 的规则确定 BT=16。原仓调优选中 BK=128、BV=128。沿 X 合并 3 个连续 V 块，共享相同的 QK 点积和因果门控，保留两个 K 分块、全部加法顺序和输出精度。",
+  "mode_change": null
+}

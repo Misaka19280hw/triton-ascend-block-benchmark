@@ -1,0 +1,14 @@
+{
+  "case": "fl036",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.7345759079031342,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 合并 4 个 batch/head。每个头仍向自身矩阵写回原来的 32×32 对角块，其余位置不变。",
+  "mode_change": null
+}

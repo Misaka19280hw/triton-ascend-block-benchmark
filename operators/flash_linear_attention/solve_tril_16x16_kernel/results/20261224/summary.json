@@ -1,0 +1,14 @@
+{
+  "case": "gc140",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5877794617629033,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 合并每个 batch 内的 32 个头。输入与输出的行跨度均为 512 个 FP32 元素，组内保持 32 个独立的 16×16 下三角块。保留 14 轮递推和每列 16 行归约。",
+  "mode_change": null
+}

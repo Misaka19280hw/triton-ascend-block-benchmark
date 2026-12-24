@@ -1,0 +1,257 @@
+{
+  "order": [
+    "w_ptr",
+    "w_s_c",
+    "u_ptr",
+    "u_s_c",
+    "k_ptr",
+    "k_s_b",
+    "k_s_t",
+    "k_s_c",
+    "v_ptr",
+    "v_s_b",
+    "v_s_t",
+    "v_s_c",
+    "state_ptr",
+    "state_s_b",
+    "state_s_abe",
+    "state_s_t",
+    "state_s_c",
+    "gwkv_ptr",
+    "gwkv_s_b",
+    "gwkv_s_t",
+    "gwkv_s_c",
+    "gstate_out_ptr",
+    "gstate_out_s_b",
+    "gstate_out_s_abe",
+    "gstate_out_s_c",
+    "gw_ptr",
+    "gw_s_b",
+    "gw_s_c",
+    "gu_ptr",
+    "gu_s_b",
+    "gu_s_c",
+    "gk_ptr",
+    "gk_s_b",
+    "gk_s_t",
+    "gk_s_c",
+    "gv_ptr",
+    "gv_s_b",
+    "gv_s_t",
+    "gv_s_c",
+    "gstate_ptr",
+    "gstate_s_b",
+    "gstate_s_abe",
+    "gstate_s_c",
+    "tsz",
+    "chans",
+    "BLOCK_SIZE_C"
+  ],
+  "args": {
+    "w_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "w_s_c": 1,
+    "u_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "u_s_c": 1,
+    "k_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        128,
+        1
+      ]
+    },
+    "k_s_b": 1024,
+    "k_s_t": 128,
+    "k_s_c": 1,
+    "v_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        128,
+        1
+      ]
+    },
+    "v_s_b": 1024,
+    "v_s_t": 128,
+    "v_s_c": 1,
+    "state_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        3,
+        9,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        3456,
+        1152,
+        128,
+        1
+      ]
+    },
+    "state_s_b": 3456,
+    "state_s_abe": 1152,
+    "state_s_t": 128,
+    "state_s_c": 1,
+    "gwkv_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        128,
+        1
+      ]
+    },
+    "gwkv_s_b": 1024,
+    "gwkv_s_t": 128,
+    "gwkv_s_c": 1,
+    "gstate_out_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        3,
+        1,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        384,
+        128,
+        128,
+        1
+      ]
+    },
+    "gstate_out_s_b": 384,
+    "gstate_out_s_abe": 128,
+    "gstate_out_s_c": 1,
+    "gw_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        128,
+        1
+      ]
+    },
+    "gw_s_b": 128,
+    "gw_s_c": 1,
+    "gu_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        128,
+        1
+      ]
+    },
+    "gu_s_b": 128,
+    "gu_s_c": 1,
+    "gk_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        128,
+        1
+      ]
+    },
+    "gk_s_b": 1024,
+    "gk_s_t": 128,
+    "gk_s_c": 1,
+    "gv_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        128,
+        1
+      ]
+    },
+    "gv_s_b": 1024,
+    "gv_s_t": 128,
+    "gv_s_c": 1,
+    "gstate_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        3,
+        1,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        384,
+        128,
+        128,
+        1
+      ]
+    },
+    "gstate_s_b": 384,
+    "gstate_s_abe": 128,
+    "gstate_s_c": 1,
+    "tsz": 8,
+    "chans": 128,
+    "BLOCK_SIZE_C": 128
+  },
+  "options": {},
+  "writes": [
+    "gk_ptr",
+    "gv_ptr",
+    "gstate_ptr",
+    "gw_ptr",
+    "gu_ptr"
+  ],
+  "seed": 21125
+}

@@ -1,0 +1,14 @@
+{
+  "case": "gc064",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5114753452156964,
+  "passed_pairs": 7,
+  "threshold": 1.5,
+  "review": "沿 Y 合并四个连续的 128 列状态梯度块，保持每块 32 行与原边界检查。按原时间逆序执行标量门控及梯度更新，每次测量前还原 dh。",
+  "mode_change": null
+}

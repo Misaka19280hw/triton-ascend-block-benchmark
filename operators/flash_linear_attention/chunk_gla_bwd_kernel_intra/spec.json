@@ -1,0 +1,138 @@
+{
+  "order": [
+    "q",
+    "k",
+    "g",
+    "dA",
+    "dq",
+    "dk",
+    "cu_seqlens",
+    "chunk_indices",
+    "T",
+    "H",
+    "K",
+    "BT",
+    "BC",
+    "BK",
+    "NC",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        128,
+        4,
+        256
+      ],
+      "stride": [
+        131072,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        7,
+        128,
+        4,
+        256
+      ],
+      "stride": [
+        131072,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        128,
+        4,
+        256
+      ],
+      "stride": [
+        131072,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dA": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        128,
+        4,
+        64
+      ],
+      "stride": [
+        32768,
+        256,
+        64,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dq": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        128,
+        4,
+        256
+      ],
+      "stride": [
+        131072,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dk": {
+      "dtype": "torch.float32",
+      "shape": [
+        7,
+        128,
+        4,
+        256
+      ],
+      "stride": [
+        131072,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "cu_seqlens": null,
+    "chunk_indices": null,
+    "T": 128,
+    "H": 4,
+    "K": 256,
+    "BT": 64,
+    "BC": 16,
+    "BK": 64,
+    "NC": 4,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 8,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dq",
+    "dk"
+  ],
+  "seed": 28102
+}

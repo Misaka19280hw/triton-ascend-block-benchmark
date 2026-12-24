@@ -1,5 +1,5 @@
 {
-  "id": "SRC0003",
+  "id": "lk003_4",
   "definition_id": 3,
   "name": "_fused_add_rms_norm_forward_kernel_no_tiling",
   "kernel_symbol": "_fused_add_rms_norm_forward_kernel_no_tiling",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "LigerKernel",
   "path": "operators/liger_kernel/_fused_add_rms_norm_forward_kernel_no_tiling",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/LigerKernel",
     "revision": "4f3092a0d783e9536a546b5271749484443fc0b5",
@@ -21,6 +21,20 @@
     "sha256": "21586f9c4195718f775d4c80f73652a6393475885c1c5b9b5c9f29f5fcbb8abc",
     "repository_license": "BSD-2-Clause"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "98885be4e97d2ea30b213194f010ad3066145a95c26e087a6072b91bdee96ae3",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

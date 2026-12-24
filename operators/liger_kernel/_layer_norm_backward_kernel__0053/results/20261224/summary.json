@@ -1,0 +1,14 @@
+{
+  "case": "lk053_2",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.1362930729130927,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个逻辑 PID，以组末行是否越界选择路径。完整组并行执行原循环，尾组逐块运行原始循环。保留原列掩码、归约宽度和 56 份参数梯度的原始下标。",
+  "mode_change": null
+}

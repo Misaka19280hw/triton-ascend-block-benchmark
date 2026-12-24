@@ -1,0 +1,240 @@
+{
+  "order": [
+    "ixr",
+    "ixw",
+    "ixk",
+    "ixv",
+    "ixa",
+    "ixg",
+    "dxr",
+    "dxw",
+    "dxk",
+    "dxv",
+    "dxa",
+    "dxg",
+    "ghidden",
+    "gx",
+    "use_xg",
+    "T",
+    "T_OFFSET",
+    "BT",
+    "D",
+    "BD",
+    "DTYPE"
+  ],
+  "args": {
+    "ixr": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        1
+      ]
+    },
+    "ixw": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        1
+      ]
+    },
+    "ixk": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        1
+      ]
+    },
+    "ixv": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        1
+      ]
+    },
+    "ixa": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        1
+      ]
+    },
+    "ixg": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        1,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        1
+      ]
+    },
+    "dxr": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        1024,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        65536,
+        64,
+        1
+      ]
+    },
+    "dxw": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        1024,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        65536,
+        64,
+        1
+      ]
+    },
+    "dxk": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        1024,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        65536,
+        64,
+        1
+      ]
+    },
+    "dxv": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        1024,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        65536,
+        64,
+        1
+      ]
+    },
+    "dxa": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        1024,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        65536,
+        64,
+        1
+      ]
+    },
+    "dxg": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        1024,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        65536,
+        64,
+        1
+      ]
+    },
+    "ghidden": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        1024,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        65536,
+        64,
+        1
+      ]
+    },
+    "gx": {
+      "dtype": "torch.float32",
+      "shape": [
+        8,
+        1024,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        65536,
+        64,
+        1
+      ]
+    },
+    "use_xg": true,
+    "T": 1024,
+    "T_OFFSET": 0,
+    "BT": 8,
+    "D": 64,
+    "BD": 64,
+    "DTYPE": "triton.language.fp32"
+  },
+  "options": {
+    "num_warps": 4,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "gx",
+    "ghidden"
+  ],
+  "seed": 20006
+}

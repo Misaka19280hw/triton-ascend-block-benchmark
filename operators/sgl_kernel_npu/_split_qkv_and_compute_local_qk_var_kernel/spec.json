@@ -1,0 +1,93 @@
+{
+  "order": [
+    "input_ptr",
+    "q_out_ptr",
+    "k_out_ptr",
+    "v_out_ptr",
+    "qk_var_ptr",
+    "batch_size",
+    "q_cols",
+    "k_cols",
+    "PAD_Q",
+    "PAD_K",
+    "KV_BLOCK_SIZE",
+    "Q_BLOCK_SIZE"
+  ],
+  "args": {
+    "input_ptr": {
+      "shape": [
+        56,
+        384
+      ],
+      "stride": [
+        384,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "q_out_ptr": {
+      "shape": [
+        56,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "k_out_ptr": {
+      "shape": [
+        56,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "v_out_ptr": {
+      "shape": [
+        56,
+        128
+      ],
+      "stride": [
+        128,
+        1
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0
+    },
+    "qk_var_ptr": {
+      "shape": [
+        56,
+        2
+      ],
+      "stride": [
+        2,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "batch_size": 56,
+    "q_cols": 128,
+    "k_cols": 128,
+    "PAD_Q": 128,
+    "PAD_K": 128,
+    "KV_BLOCK_SIZE": 128,
+    "Q_BLOCK_SIZE": 128
+  },
+  "options": {},
+  "writes": [
+    "q_out_ptr",
+    "k_out_ptr",
+    "v_out_ptr",
+    "qk_var_ptr"
+  ],
+  "seed": 20321
+}

@@ -1,4 +1,128 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc102",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 21125,
+      "tensors": {
+        "w_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            128
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1
+          ]
+        },
+        "u_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            128
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1
+          ]
+        },
+        "k_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            256,
+            8,
+            128
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1024,
+            128,
+            1
+          ]
+        },
+        "v_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            256,
+            8,
+            128
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1024,
+            128,
+            1
+          ]
+        },
+        "state_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            256,
+            3,
+            1,
+            128
+          ],
+          "storage_offset": 0,
+          "stride": [
+            384,
+            128,
+            128,
+            1
+          ]
+        },
+        "wkv_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            256,
+            8,
+            128
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1024,
+            128,
+            1
+          ]
+        },
+        "state_out_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            256,
+            3,
+            8,
+            128
+          ],
+          "storage_offset": 0,
+          "stride": [
+            3072,
+            1024,
+            128,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "wkv_ptr",
+        "state_out_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          256,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          32,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

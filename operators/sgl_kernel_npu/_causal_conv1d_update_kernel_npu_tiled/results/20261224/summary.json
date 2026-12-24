@@ -1,0 +1,14 @@
+{
+  "case": "sg024",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5062153768803328,
+  "passed_pairs": 7,
+  "threshold": 1.5,
+  "review": "SGLang 因果卷积更新，沿 Y 合并相邻两个 512 通道块。原仓每个批次块处理两个序列，每序列四个 token，保留输入与输出的地址别名，每次调用前恢复输入及卷积缓存。",
+  "mode_change": null
+}

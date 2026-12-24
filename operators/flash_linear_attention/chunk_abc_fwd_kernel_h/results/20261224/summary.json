@@ -1,0 +1,14 @@
+{
+  "case": "gc044",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.2918953387624827,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "沿 Y 合并相邻的 6 个 64 元素分块，覆盖 384 个独立位置，生成状态 h。保持每段 64 个时间步、16 个槽位和原始点积收缩维。",
+  "mode_change": null
+}

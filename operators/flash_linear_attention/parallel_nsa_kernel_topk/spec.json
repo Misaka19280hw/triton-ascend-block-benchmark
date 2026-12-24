@@ -1,0 +1,112 @@
+{
+  "order": [
+    "q",
+    "k",
+    "lse",
+    "scale",
+    "block_indices",
+    "cu_seqlens",
+    "token_indices",
+    "chunk_offsets",
+    "T",
+    "H",
+    "HQ",
+    "G",
+    "K",
+    "S",
+    "BC",
+    "BS",
+    "BK",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        4,
+        512,
+        16,
+        64
+      ],
+      "stride": [
+        524288,
+        1024,
+        64,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        4,
+        16,
+        1,
+        64
+      ],
+      "stride": [
+        1024,
+        64,
+        64,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "lse": {
+      "dtype": "torch.float32",
+      "shape": [
+        4,
+        512,
+        16
+      ],
+      "stride": [
+        8192,
+        16,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "scale": 0.125,
+    "block_indices": {
+      "dtype": "torch.int32",
+      "shape": [
+        4,
+        512,
+        1,
+        8
+      ],
+      "stride": [
+        4096,
+        8,
+        8,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "cu_seqlens": null,
+    "token_indices": null,
+    "chunk_offsets": null,
+    "T": 512,
+    "H": 1,
+    "HQ": 16,
+    "G": 16,
+    "K": 64,
+    "S": 8,
+    "BC": 32,
+    "BS": 32,
+    "BK": 64,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 4,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "index_values": {
+    "block_indices": 0
+  },
+  "writes": [
+    "block_indices"
+  ],
+  "seed": 21104
+}

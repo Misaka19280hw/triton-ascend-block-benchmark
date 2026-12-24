@@ -1,0 +1,14 @@
+{
+  "case": "gc114",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.403276009021301,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 轴合并 4 个相邻时间块。保留原始 BT=8 和全部特征列，物理 PID 映射至首个逻辑 PID，将 4 组时间索引并排，保留各路计算与边界判断。",
+  "mode_change": null
+}

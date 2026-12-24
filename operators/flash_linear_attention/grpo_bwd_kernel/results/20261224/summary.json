@@ -1,0 +1,14 @@
+{
+  "case": "gc028",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.305985787864495,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "GRPO 反向，合并 X 轴相邻 16 个完成位置。组内全部激活时并行，含跳过位置时逐行执行原分支。保留每行的词表掩码、屏障、原地 logits 写回和跳过行的清零，每次调用前恢复输入。",
+  "mode_change": "simd → mix_simd_simt"
+}

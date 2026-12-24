@@ -1,5 +1,5 @@
 {
-  "id": "SRC0092",
+  "id": "gc020",
   "definition_id": 92,
   "name": "kl_div_kernel",
   "kernel_symbol": "kl_div_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "flash-linear-attention",
   "path": "operators/flash_linear_attention/kl_div_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/flash-linear-attention",
     "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
@@ -21,6 +21,20 @@
     "sha256": "2abe591096417982812cc603fe377aff6fe76e47fac6c9dd92237afad9b9260a",
     "repository_license": "MIT"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "ecb699cecf12109d9d4970f8d90897cbf0684a48ad5d1fc62c14db2a364d4101",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "fp32"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

@@ -1,0 +1,706 @@
+{
+  "fl093-ea33bfd653": {
+    "manifest": {
+      "case": "fl093",
+      "id": 256,
+      "repo": "flash-linear-attention",
+      "kernel": "chunk_hgrn_fwd_kernel_o",
+      "kind": "VV",
+      "grid": [
+        1,
+        896,
+        1
+      ],
+      "merged_grid": [
+        1,
+        112,
+        1
+      ],
+      "review": "沿 Y 合并 8 个 batch。保留各自的时间块、前一块末行索引、特征掩码与回写。每次启动前还原原地更新的 o。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "ed681ff40fba7dc94aa0daf8ccd67eefeaa65220c23429ab428a0cba343a9368",
+        "original_sha256": "9955f737ca683291d4b0881c241ab3ec13a16e6e6ba2b5334583b7eb09b1b863",
+        "binary_sha256": "fd044ea11a7db119f999f0a0af3f3f84583e13ec64db9c914b79d9c33aca06bc"
+      },
+      "merged": {
+        "sha256": "e383c176e2262f9821f6a6e0b6c84650e9468462a9e5086897f995a0843d2ef4",
+        "original_sha256": "77a36609336a2c49844ca07a228db0efd939fe02480ac130f94627b7809c0deb",
+        "binary_sha256": "ea33bfd653090cea9f20e808e45cf23f87a0adba6712c2d91c0fcc4828e3b283"
+      },
+      "recompiled_binary_sha256": "fd044ea11a7db119f999f0a0af3f3f84583e13ec64db9c914b79d9c33aca06bc",
+      "spec_sha256": "f54238a004fab10b1f3128515fd315290694aa7b4fcc5feec83d45368f20bf00",
+      "timings_sha256": "0377731b79ebe1ce25de18a4e5c4d8b8449923924996e7c60a2b492a97713824",
+      "speedup": 1.79482448132376,
+      "passed_pairs": 10
+    },
+    "evidence": [
+      {
+        "seed": 21205,
+        "input_tag": "fl093",
+        "physical_card": "3",
+        "profiler_sha256": "36ed29f6f177a2f4c278dca220e35c4fc97620d8c227f8e42de73e5fc6f97aad",
+        "report_sha256": "62439376e8277900e4221dcdbcfb3cff614074607159a0cbb9b1e86cc645898d",
+        "binary_sha256": {
+          "f1": "fd044ea11a7db119f999f0a0af3f3f84583e13ec64db9c914b79d9c33aca06bc",
+          "noop": "fd044ea11a7db119f999f0a0af3f3f84583e13ec64db9c914b79d9c33aca06bc",
+          "merged": "ea33bfd653090cea9f20e808e45cf23f87a0adba6712c2d91c0fcc4828e3b283"
+        },
+        "outputs": {
+          "o": "c32c22d6293768dcece8a49f2f5f477a5587aed9b1e378582c7bb3b1e909f68e"
+        },
+        "differences": {},
+        "independent": {
+          "exact": true,
+          "outputs": {
+            "o": {
+              "numel": 458752,
+              "nonzero": 458752
+            }
+          }
+        },
+        "group_medians_us": {
+          "f1": [
+            11.622,
+            11.4295,
+            11.432500000000001,
+            11.4785,
+            11.43,
+            11.5505,
+            11.588000000000001,
+            11.5495,
+            11.247,
+            11.51
+          ],
+          "noop": [
+            11.478000000000002,
+            11.539,
+            11.651499999999999,
+            11.485,
+            11.561499999999999,
+            11.5085,
+            11.535,
+            11.5215,
+            11.555,
+            11.5655
+          ],
+          "merged": [
+            6.4895,
+            6.3145,
+            6.295999999999999,
+            6.3345,
+            6.3275,
+            6.492,
+            6.556,
+            6.4615,
+            6.2895,
+            6.5815
+          ]
+        },
+        "f1_speedup": 1.7895557201531243,
+        "noop_speedup": 1.7980934811568137,
+        "passing_groups": 10
+      },
+      {
+        "seed": 21215,
+        "input_tag": "fl093",
+        "physical_card": "3",
+        "profiler_sha256": "ad1d3ca680ca3f10df159ca81c49e2f4c90644052c96d2dd4a526c072869bfc4",
+        "report_sha256": "3e47edc0447deec514f6d420eeb020c86de9664b94bd851c7f1cf812637b8d9e",
+        "binary_sha256": {
+          "f1": "fd044ea11a7db119f999f0a0af3f3f84583e13ec64db9c914b79d9c33aca06bc",
+          "noop": "fd044ea11a7db119f999f0a0af3f3f84583e13ec64db9c914b79d9c33aca06bc",
+          "merged": "ea33bfd653090cea9f20e808e45cf23f87a0adba6712c2d91c0fcc4828e3b283"
+        },
+        "outputs": {
+          "o": "92eb5637837cf7f523e4aaafa25f5168e1ee592c5ab9954e8cddef9db614258f"
+        },
+        "differences": {},
+        "independent": {
+          "exact": true,
+          "outputs": {
+            "o": {
+              "numel": 458752,
+              "nonzero": 458752
+            }
+          }
+        },
+        "group_medians_us": {
+          "f1": [
+            11.5535,
+            11.628499999999999,
+            11.5175,
+            11.6915,
+            11.462,
+            11.5275,
+            11.463999999999999,
+            11.5625,
+            11.3525,
+            11.589500000000001
+          ],
+          "noop": [
+            11.597000000000001,
+            11.51,
+            11.560500000000001,
+            11.560500000000001,
+            11.5195,
+            11.2445,
+            11.482,
+            11.512,
+            11.531500000000001,
+            11.41
+          ],
+          "merged": [
+            6.5504999999999995,
+            6.452999999999999,
+            6.4565,
+            6.3825,
+            6.483499999999999,
+            6.3875,
+            6.413,
+            6.401,
+            6.3735,
+            6.3215
+          ]
+        },
+        "f1_speedup": 1.79482448132376,
+        "noop_speedup": 1.7904734390036676,
+        "passing_groups": 10
+      }
+    ]
+  },
+  "lk020_6-079ef3dad7": {
+    "manifest": {
+      "case": "lk020_6",
+      "id": 20,
+      "repo": "LigerKernel",
+      "kernel": "_softmax_single_block_forward_kernel",
+      "kind": "VV",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "review": "沿 X 合并 8 个相邻行的 softmax 正向计算。保留原仓 Ascend 实现选择的 256 列分块和 64 个有效列的掩码。56 个原始逻辑 PID 分成 7 组，每行独立归约。直接调用 Ascend 源文件中的内核定义。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "c116daeba25cf17e075bf23935d1b49e12dfe74fb959556d5ac770175b7a1130",
+        "original_sha256": "d4fdd9002c532d87473ea2ea7557e7013a48b99ac85db44f2e897e1f1eb4e3c5",
+        "binary_sha256": "f0a6ae54c63122d9a13db7dca6f969e90a5cbb8e6c82905e0ee7de9cbe610655"
+      },
+      "merged": {
+        "sha256": "11a90424714e6400ddf25256c639e5cc753c85add63b54b45092cbf82c84e295",
+        "original_sha256": "684bc71e51f3367872e55a95c7a93b9a64b3f5b2d6f05eb7f2095c5570485762",
+        "binary_sha256": "079ef3dad720c20a65634fb6f16e41b19a44d3dfd7ca24bb6c940f2e22b7a260"
+      },
+      "recompiled_binary_sha256": "f0a6ae54c63122d9a13db7dca6f969e90a5cbb8e6c82905e0ee7de9cbe610655",
+      "spec_sha256": "a9ec2b0f02233c4a89b4be4e6f6155f93aec6eb18775b3d3f8cad29f3c0c0586",
+      "timings_sha256": "067cb2ff86eb8182646c9c239250444e5bc171c244606f689b6af4af46f5bfd4",
+      "speedup": 1.61741273180614,
+      "passed_pairs": 10
+    },
+    "evidence": [
+      {
+        "seed": 2805,
+        "input_tag": "lk020_6",
+        "physical_card": "3",
+        "profiler_sha256": "12f1198b34a60861371b1cb08600fe39b7b279e3ab0c06c517476c9387ebd498",
+        "report_sha256": "16c027983318299535c434f772deae2136653d589bab132541541cb0d91bffdc",
+        "binary_sha256": {
+          "f1": "f0a6ae54c63122d9a13db7dca6f969e90a5cbb8e6c82905e0ee7de9cbe610655",
+          "noop": "f0a6ae54c63122d9a13db7dca6f969e90a5cbb8e6c82905e0ee7de9cbe610655",
+          "merged": "079ef3dad720c20a65634fb6f16e41b19a44d3dfd7ca24bb6c940f2e22b7a260"
+        },
+        "outputs": {
+          "Y_ptr": "8e682bab155c9e3aeb9e86d50f7a8f1e53dca6aac2e6a89fc225584828f32478"
+        },
+        "differences": {},
+        "independent": {
+          "Y_ptr": {
+            "max_abs": 2.323202834969562e-09
+          }
+        },
+        "group_medians_us": {
+          "f1": [
+            3.075,
+            2.567,
+            2.9045,
+            2.677,
+            2.6475,
+            2.709,
+            2.5515,
+            2.6755,
+            2.6845,
+            2.8195
+          ],
+          "noop": [
+            2.826,
+            2.677,
+            2.6635,
+            2.852,
+            2.614,
+            2.8575,
+            2.484,
+            2.863,
+            2.604,
+            2.635
+          ],
+          "merged": [
+            1.6764999999999999,
+            1.659,
+            1.6615,
+            1.656,
+            1.681,
+            1.674,
+            1.673,
+            1.6355,
+            1.664,
+            1.6545
+          ]
+        },
+        "f1_speedup": 1.61741273180614,
+        "noop_speedup": 1.6083460898768096,
+        "passing_groups": 10
+      },
+      {
+        "seed": 2807,
+        "input_tag": "lk020_6",
+        "physical_card": "3",
+        "profiler_sha256": "442990c7b7730d6d3e6ff2e9ee5a2f56da0244f995ce01f2cb6fdbaa10e1349a",
+        "report_sha256": "ac2fed70484c0429d762ce93e84993ac3c7aab54d3628147908538626fd44ba7",
+        "binary_sha256": {
+          "f1": "f0a6ae54c63122d9a13db7dca6f969e90a5cbb8e6c82905e0ee7de9cbe610655",
+          "noop": "f0a6ae54c63122d9a13db7dca6f969e90a5cbb8e6c82905e0ee7de9cbe610655",
+          "merged": "079ef3dad720c20a65634fb6f16e41b19a44d3dfd7ca24bb6c940f2e22b7a260"
+        },
+        "outputs": {
+          "Y_ptr": "8d2e7916e3ad89e0a94d347d9cbb01684762e70617ffab547157a02ac2b427f7"
+        },
+        "differences": {},
+        "independent": {
+          "Y_ptr": {
+            "max_abs": 2.765743977589663e-09
+          }
+        },
+        "group_medians_us": {
+          "f1": [
+            2.6565000000000003,
+            3.1189999999999998,
+            2.6125,
+            2.784,
+            2.5564999999999998,
+            2.641,
+            2.7025,
+            2.5505,
+            2.6915,
+            2.5300000000000002
+          ],
+          "noop": [
+            2.6155,
+            2.643,
+            2.5795000000000003,
+            2.638,
+            2.6145,
+            2.6695,
+            2.641,
+            2.5545,
+            2.686,
+            2.5605
+          ],
+          "merged": [
+            1.6655,
+            1.646,
+            1.6615,
+            1.6465,
+            1.6669999999999998,
+            1.6735,
+            1.674,
+            1.6629999999999998,
+            1.6675,
+            1.6640000000000001
+          ]
+        },
+        "f1_speedup": 1.586573089958908,
+        "noop_speedup": 1.5740287914802011,
+        "passing_groups": 10
+      }
+    ]
+  },
+  "vl024-ab22c54957": {
+    "manifest": {
+      "case": "vl024",
+      "id": 439,
+      "repo": "vllm-ascend",
+      "kernel": "_layer_norm_fwd_1pass_kernel_npu",
+      "kind": "VV",
+      "grid": [
+        896,
+        1,
+        1
+      ],
+      "merged_grid": [
+        56,
+        1,
+        1
+      ],
+      "review": "沿 X 合并 16 个连续的 64 行块，896 个逻辑块映射到 56 个物理块。每行仍按 8 列计算并分别写回 Y、Mean、Rstd。仅确认 57344 行的规格。",
+      "mode_change": null,
+      "f1": {
+        "sha256": "eb355aecb8ceae34f2e8f683bb16eded3c53afd4fb5cc6a02ff8e81c94b25435",
+        "original_sha256": "a4bd8a3d43ef8d4d1e1f06ca3d8a55fc378e6e63eb6390fbe3a27e06e63210e9",
+        "binary_sha256": "491abbcfe6db446dc22e195f506c58d61076cf95fc3f9f73c05bb53346445c3b"
+      },
+      "merged": {
+        "sha256": "e7f57a9e9b1759bf010069436ebaf415a46217cce53e78a00547a104f29f052a",
+        "original_sha256": "bd97d92c788ddca497599696f1f787d5896caedceae2cb7d1060cbf06f995e2e",
+        "binary_sha256": "019c2f6e67066062d0a6e4d4157db018dc587811c5801a084dd6b5bf2f7d3c48"
+      },
+      "recompiled_binary_sha256": "491abbcfe6db446dc22e195f506c58d61076cf95fc3f9f73c05bb53346445c3b",
+      "spec_sha256": "ab22c549578f9dbe270ca95403fb11c9ba2a47585205e19344ff89c2f48c6142",
+      "timings_sha256": "2da0629fad1cb7e733f9c759143865740e1064ea8b4fa3c4c4b6b08a3acb7366",
+      "speedup": 1.5737678675838582,
+      "passed_pairs": 10
+    },
+    "evidence": [
+      {
+        "seed": 21281,
+        "input_tag": "vl024",
+        "physical_card": "0",
+        "profiler_sha256": "a3b33d16ea8b086d8cb4f8b515b3f708827fac35d70ff9751d1bc96e1e638538",
+        "report_sha256": "52417f7eff11d30cfdebc8e83feccf07ea5ef1d3cd5772137d4b71a91521ffe7",
+        "binary_sha256": {
+          "f1": "491abbcfe6db446dc22e195f506c58d61076cf95fc3f9f73c05bb53346445c3b",
+          "noop": "491abbcfe6db446dc22e195f506c58d61076cf95fc3f9f73c05bb53346445c3b",
+          "merged": "019c2f6e67066062d0a6e4d4157db018dc587811c5801a084dd6b5bf2f7d3c48"
+        },
+        "outputs": {
+          "Y": "49d6df2b3e47a5e5c35a61879167699e124f238664c70736d51091055ec6d2ff",
+          "Mean": "1db45c96cf57244d3ce4b014113ff687e45792b1d3fb359e1f79d97c055f9bfd",
+          "Rstd": "7a590cc816c4233e3212f1bdb081ba2a1e98437cda7de598f6983caa548d6832"
+        },
+        "differences": {},
+        "independent": {
+          "exact": true,
+          "outputs": {
+            "Y": {
+              "numel": 458752,
+              "nonzero": 458752
+            },
+            "Mean": {
+              "numel": 57344,
+              "nonzero": 57300
+            },
+            "Rstd": {
+              "numel": 57344,
+              "nonzero": 57344
+            }
+          }
+        },
+        "group_medians_us": {
+          "f1": [
+            15.183499999999999,
+            15.004,
+            14.921,
+            15.2615,
+            15.1685,
+            14.9575,
+            15.077,
+            15.3445,
+            15.054,
+            15.3525
+          ],
+          "noop": [
+            15.215,
+            15.3355,
+            15.14,
+            15.122499999999999,
+            14.9585,
+            15.235,
+            15.153,
+            15.1945,
+            15.225000000000001,
+            15.194500000000001
+          ],
+          "merged": [
+            9.774000000000001,
+            9.774000000000001,
+            9.867999999999999,
+            9.6785,
+            9.8,
+            9.746500000000001,
+            9.886500000000002,
+            9.713000000000001,
+            9.786000000000001,
+            9.696000000000002
+          ]
+        },
+        "f1_speedup": 1.543063085749321,
+        "noop_speedup": 1.5595824231760322,
+        "passing_groups": 10
+      },
+      {
+        "seed": 21285,
+        "input_tag": "vl024",
+        "physical_card": "0",
+        "profiler_sha256": "26faacd45c37997efdc0a391689fdadccb2bd7e2aef64bd3266340da1e9faedf",
+        "report_sha256": "3542da98937c11689eb2d67408fbb665a9d38c7ff261cdbf3d3871d6cd205f47",
+        "binary_sha256": {
+          "f1": "491abbcfe6db446dc22e195f506c58d61076cf95fc3f9f73c05bb53346445c3b",
+          "noop": "491abbcfe6db446dc22e195f506c58d61076cf95fc3f9f73c05bb53346445c3b",
+          "merged": "019c2f6e67066062d0a6e4d4157db018dc587811c5801a084dd6b5bf2f7d3c48"
+        },
+        "outputs": {
+          "Y": "aa76a47064e4a5ea448d68027ff60438fffe3130b75c157a2e2f507580c94d23",
+          "Mean": "df8cde75680dc25053f5274e82fa2101218923dea1c97f37fc55c5520359c5c9",
+          "Rstd": "4d6df2ec8c470dbbd824d9806ceb644357f958bfd54ecbfa6f7068edea88be2d"
+        },
+        "differences": {},
+        "independent": {
+          "exact": true,
+          "outputs": {
+            "Y": {
+              "numel": 458752,
+              "nonzero": 458752
+            },
+            "Mean": {
+              "numel": 57344,
+              "nonzero": 57286
+            },
+            "Rstd": {
+              "numel": 57344,
+              "nonzero": 57344
+            }
+          }
+        },
+        "group_medians_us": {
+          "f1": [
+            15.0175,
+            15.108,
+            15.2105,
+            15.006,
+            15.422,
+            15.343499999999999,
+            15.3885,
+            15.259,
+            15.120999999999999,
+            15.198
+          ],
+          "noop": [
+            15.061,
+            15.3045,
+            15.1765,
+            15.2735,
+            14.879000000000001,
+            15.161,
+            15.131,
+            14.993,
+            15.129999999999999,
+            15.210999999999999
+          ],
+          "merged": [
+            9.661000000000001,
+            9.59,
+            9.675,
+            9.745999999999999,
+            9.67,
+            9.695,
+            9.600999999999999,
+            9.643999999999998,
+            9.696,
+            9.672
+          ]
+        },
+        "f1_speedup": 1.5737678675838582,
+        "noop_speedup": 1.5654757636118313,
+        "passing_groups": 10
+      }
+    ]
+  },
+  "lk027_0-aff104aa77": {
+    "manifest": {
+      "case": "lk027_0",
+      "id": 27,
+      "repo": "LigerKernel",
+      "kernel": "liger_cross_entropy_kernel",
+      "kind": "VV",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "review": "按 8 行一组计算交叉熵。保留每个标签的忽略判断和原来的写零行为，逐行保护索引与输出。仅验证原仓不求梯度路径。",
+      "mode_change": "simd → mix_simd_simt",
+      "f1": {
+        "sha256": "c989a8c9c220436e7aa7eef9046d7b5829914b574d26124ae2310c9398311058",
+        "original_sha256": "263f05b029938f3300b26496e30918ba7a23144a4da59ed6c0b258724ded6f05",
+        "binary_sha256": "ef0a3a6ef6bfc0060db5678e6490e8109d706381f8ef7759f22e22b3ae82c1f3"
+      },
+      "merged": {
+        "sha256": "5db8b00dd077a29575bacd7478235cfd051303b7ff853628a7a27da811362302",
+        "original_sha256": "731d54d1b7d52772ca8b1636c9ab6c9595367e34544f6bad5bd98e388fc11407",
+        "binary_sha256": "aff104aa77620917a414b6a879de30bd325fe218123598c6dd469911042c1341"
+      },
+      "recompiled_binary_sha256": "ef0a3a6ef6bfc0060db5678e6490e8109d706381f8ef7759f22e22b3ae82c1f3",
+      "spec_sha256": "f28f2e015d1d2395f54670ed3c402e2ae6f48cd1f7ee083eb0f772a5e314c2c5",
+      "timings_sha256": "1eb7bb93e7d8b73af1c84a6bd3fdf5848bcb93a88304eb919c4197348b934b90",
+      "speedup": 2.9546321503574022,
+      "passed_pairs": 10
+    },
+    "evidence": [
+      {
+        "seed": 2005,
+        "input_tag": "lk027_0",
+        "physical_card": "0",
+        "profiler_sha256": "fd047da48193b13712d07cc4b3838fae8868cd97f92dade1b0256068986e11cd",
+        "report_sha256": "2b0d63c1d64eff165d0fe9dc21b7555fc97bed7863a285ecde63983f00d9566a",
+        "binary_sha256": {
+          "f1": "ef0a3a6ef6bfc0060db5678e6490e8109d706381f8ef7759f22e22b3ae82c1f3",
+          "noop": "ef0a3a6ef6bfc0060db5678e6490e8109d706381f8ef7759f22e22b3ae82c1f3",
+          "merged": "aff104aa77620917a414b6a879de30bd325fe218123598c6dd469911042c1341"
+        },
+        "outputs": {
+          "X_ptr": "e42a07fb4aa53813039413f68da1bcc11c65dbdbf4221726f27e721aa53111d7",
+          "loss_ptr": "5b5e6287f00350de7975f63f2dad46318d2c1c1b2d39a4967e4969fce73348dc"
+        },
+        "differences": {
+          "loss_ptr": {
+            "max_abs": 4.656612873077393e-10,
+            "changed": 61,
+            "max_abs_f1": 0.004233085550367832
+          }
+        },
+        "independent": {
+          "X_ptr": {
+            "max_abs": 0.0
+          },
+          "loss_ptr": {
+            "max_abs": 8.295176863112874e-10
+          }
+        },
+        "group_medians_us": {
+          "f1": [
+            25.6755,
+            25.472,
+            25.524,
+            25.4795,
+            25.572000000000003,
+            25.639499999999998,
+            25.801000000000002,
+            25.7105,
+            25.687,
+            25.432499999999997
+          ],
+          "noop": [
+            25.593,
+            25.588,
+            25.534,
+            25.692500000000003,
+            25.576,
+            25.4555,
+            25.743,
+            25.608,
+            25.5595,
+            25.904
+          ],
+          "merged": [
+            8.369,
+            8.369,
+            8.4835,
+            8.371500000000001,
+            8.386,
+            8.4145,
+            8.389,
+            8.4485,
+            8.487,
+            8.4375
+          ]
+        },
+        "f1_speedup": 3.0436068227520345,
+        "noop_speedup": 3.053659495480023,
+        "passing_groups": 10
+      },
+      {
+        "seed": 2101,
+        "input_tag": "lk027_0",
+        "physical_card": "0",
+        "profiler_sha256": "9955945f2f7a12f195b7b1afe0a3b9bab80aa0e2e1be8b11a6a28383c4fb293c",
+        "report_sha256": "f98f096a1920a6d37c76e6f842c00fef5d632693baf6292a2c74eab00ccaf8e5",
+        "binary_sha256": {
+          "f1": "ef0a3a6ef6bfc0060db5678e6490e8109d706381f8ef7759f22e22b3ae82c1f3",
+          "noop": "ef0a3a6ef6bfc0060db5678e6490e8109d706381f8ef7759f22e22b3ae82c1f3",
+          "merged": "aff104aa77620917a414b6a879de30bd325fe218123598c6dd469911042c1341"
+        },
+        "outputs": {
+          "X_ptr": "05ab0032c9d05f6c8aa8c5b2bc7d35ce98c1f0d965e1ed7fd9314a111b86b6ab",
+          "loss_ptr": "2612dabb0d40770dfaf80d11b4010c5b4c3bb02656e4b39563f87e4fb7cae09a"
+        },
+        "differences": {
+          "loss_ptr": {
+            "max_abs": 4.656612873077393e-10,
+            "changed": 60,
+            "max_abs_f1": 0.004229220096021891
+          }
+        },
+        "independent": {
+          "X_ptr": {
+            "max_abs": 0.0
+          },
+          "loss_ptr": {
+            "max_abs": 7.989661363061451e-10
+          }
+        },
+        "group_medians_us": {
+          "f1": [
+            26.148,
+            26.5595,
+            26.4495,
+            26.535,
+            26.3275,
+            26.3005,
+            26.2395,
+            26.396500000000003,
+            26.403,
+            26.4685
+          ],
+          "noop": [
+            26.4925,
+            26.5795,
+            26.3355,
+            26.438499999999998,
+            26.3395,
+            26.448,
+            26.518,
+            26.6465,
+            26.41,
+            26.2685
+          ],
+          "merged": [
+            8.999500000000001,
+            8.8145,
+            8.9085,
+            9.207,
+            9.117,
+            8.945,
+            8.741,
+            8.626999999999999,
+            8.588,
+            9.0245
+          ]
+        },
+        "f1_speedup": 2.9546321503574022,
+        "noop_speedup": 2.95647859630484,
+        "passing_groups": 10
+      }
+    ]
+  }
+}

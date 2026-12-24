@@ -1,0 +1,14 @@
+{
+  "case": "vl023_14336_8",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.64817709340196,
+  "passed_pairs": 9,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个相邻的序列块，每块仍对应 256 条序列。保留原始步长和索引。",
+  "mode_change": null
+}

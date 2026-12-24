@@ -9,6 +9,7 @@
 | `compile_jit.py` | 按给定的输入张量编译 F1。配对模式还编译原样 TTIR 和指定的合并 TTIR。 |
 | `compile_fla.py` | 保留 11 项 FLA 样本的直接 launch 及 JIT 特化。6 项仅校验 F1 重编二进制，不独立采样重编耗时。 |
 | `fixture_*.py` | 为各类入口生成输入，检查输出、缓冲区和重复执行结果。部分入口另有 CPU 参考。 |
+| `extra_reference.py` | 补充 FLA 的位置索引、KL 散度、旋转位置编码、KDA 和递推等 CPU 对照。RWKV4 反向使用正向生成的中间状态，逐 batch 检查梯度。 |
 | `domain.py`、`*_reference.py` | 数值域构造以及选定算子的独立数值检查。 |
 | `fla_pinned_cache.py` | 部分 FLA 内核依赖的上游辅助代码，保留上游 MIT 声明。 |
 

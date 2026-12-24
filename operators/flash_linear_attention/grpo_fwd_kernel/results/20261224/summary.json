@@ -1,0 +1,14 @@
+{
+  "case": "gc029",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.7352104696014647,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "GRPO 前向，沿 X 合并 8 行。仅在整组激活时并行，混合组和跳过组逐行执行原分支。保留每行独立的词表归约和在线归一化，以及 loss、KL 写入和跳过行的 LSE。",
+  "mode_change": "simd → mix_simd_simt"
+}

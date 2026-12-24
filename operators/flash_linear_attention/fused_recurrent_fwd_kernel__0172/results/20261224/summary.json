@@ -1,0 +1,14 @@
+{
+  "case": "fl031",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.5750042254523144,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 4 个相邻的 64 列 V 块。保留原时间循环、每列独立的递推状态、K 维归约和原输出地址。原仓调优从 4 和 8 个 warps 中选择 8。",
+  "mode_change": null
+}

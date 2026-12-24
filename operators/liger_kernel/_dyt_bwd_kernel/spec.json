@@ -1,0 +1,125 @@
+{
+  "order": [
+    "DY",
+    "DX",
+    "DA",
+    "DG",
+    "DB",
+    "X",
+    "Alpha",
+    "Gamma",
+    "HAVE_BETA",
+    "M",
+    "N",
+    "BLOCK_N"
+  ],
+  "args": {
+    "DY": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "DX": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "DA": {
+      "shape": [
+        56,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "DG": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "DB": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "X": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "Alpha": {
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "Gamma": {
+      "shape": [
+        64
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "HAVE_BETA": true,
+    "M": 56,
+    "N": 64,
+    "BLOCK_N": 64
+  },
+  "options": {
+    "num_warps": 8,
+    "num_stages": 2
+  },
+  "writes": [
+    "DX",
+    "DA",
+    "DG",
+    "DB"
+  ],
+  "seed": 2806
+}

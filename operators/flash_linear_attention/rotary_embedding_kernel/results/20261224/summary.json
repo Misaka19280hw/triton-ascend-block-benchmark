@@ -1,0 +1,14 @@
+{
+  "case": "gc038",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 6.961638908128437,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Z 合并 16 个头。每个头的旋转维度、频率表、地址和乘加顺序不变。",
+  "mode_change": null
+}

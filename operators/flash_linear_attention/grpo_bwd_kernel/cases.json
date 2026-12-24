@@ -1,4 +1,135 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc028",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 40001,
+      "tensors": {
+        "dloss_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            28,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "dlogits_ptr": {
+          "dtype": "torch.bfloat16",
+          "shape": [
+            28,
+            513,
+            32
+          ],
+          "stride": [
+            16416,
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "logits_ptr": {
+          "dtype": "torch.bfloat16",
+          "shape": [
+            28,
+            513,
+            32
+          ],
+          "stride": [
+            16416,
+            32,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "ref_logp_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            28,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "input_ids_ptr": {
+          "dtype": "torch.int64",
+          "shape": [
+            28,
+            529
+          ],
+          "stride": [
+            529,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "advantages_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            28
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "completion_mask_ptr": {
+          "dtype": "torch.int32",
+          "shape": [
+            28,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "lse_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            28,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "logits_ptr"
+      ],
+      "options": {
+        "num_warps": 32,
+        "num_stages": 4,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          14336,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

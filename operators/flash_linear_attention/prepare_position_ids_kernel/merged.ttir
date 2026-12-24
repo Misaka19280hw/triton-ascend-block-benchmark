@@ -1,0 +1,86 @@
+#loc = loc("gc129.py":5:0)
+#loc22 = loc("y"(#loc))
+#loc23 = loc("cu_seqlens"(#loc))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @prepare_position_ids_kernel(%y: !tt.ptr<i32> loc("y"(#loc)), %cu_seqlens: !tt.ptr<i64> loc("cu_seqlens"(#loc))) attributes {noinline = false} {
+    %c127_i32 = arith.constant 127 : i32 loc(#loc24)
+    %c0_i32 = arith.constant 0 : i32 loc(#loc3)
+    %c128_i32 = arith.constant 128 : i32 loc(#loc1)
+    %c1_i32 = arith.constant 1 : i32 loc(#loc4)
+    %lpPid = tt.get_program_id x : i32 loc(#loc25)
+    %lpFactor = arith.constant 16 : i32
+    %lpBase = arith.muli %lpPid, %lpFactor : i32
+    %lpOffsets = tt.make_range {end = 16 : i32, start = 0 : i32} : tensor<16xi32>
+    %lp1 = tt.splat %lpBase : i32 -> tensor<16xi32>
+    %i_n = arith.addi %lp1, %lpOffsets : tensor<16xi32>
+    %lp2 = tt.splat %cu_seqlens : !tt.ptr<i64> -> tensor<16x!tt.ptr<i64>>
+    %0 = tt.addptr %lp2, %i_n : tensor<16x!tt.ptr<i64>>, tensor<16xi32> loc(#loc6)
+    %1 = tt.load %0 : tensor<16x!tt.ptr<i64>> loc(#loc7)
+    %2 = arith.trunci %1 : tensor<16xi64> to tensor<16xi32> loc(#loc8)
+    %lp3 = tt.splat %c1_i32 : i32 -> tensor<16xi32>
+    %3 = tt.addptr %0, %lp3 : tensor<16x!tt.ptr<i64>>, tensor<16xi32> loc(#loc4)
+    %4 = tt.load %3 : tensor<16x!tt.ptr<i64>> loc(#loc9)
+    %5 = arith.trunci %4 : tensor<16xi64> to tensor<16xi32> loc(#loc10)
+    %T = arith.subi %5, %2 : tensor<16xi32> loc(#loc26)
+    %o = tt.make_range {end = 128 : i32, start = 0 : i32} : tensor<128xi32> loc(#loc27)
+    %lp4 = tt.splat %c127_i32 : i32 -> tensor<16xi32>
+    %6 = arith.addi %T, %lp4 : tensor<16xi32> loc(#loc28)
+    %lp5 = tt.splat %c128_i32 : i32 -> tensor<16xi32>
+    %7 = arith.divsi %6, %lp5 : tensor<16xi32> loc(#loc29)
+    %lp6 = tt.splat %c128_i32 : i32 -> tensor<16xi32>
+    %8 = arith.muli %7, %lp6 : tensor<16xi32> loc(#loc15)
+    %lp7 = tt.splat %y : !tt.ptr<i32> -> tensor<16x!tt.ptr<i32>>
+    %9 = tt.addptr %lp7, %2 : tensor<16x!tt.ptr<i32>>, tensor<16xi32> loc(#loc16)
+    %lp8 = tt.expand_dims %9 {axis = 1 : i32} : tensor<16x!tt.ptr<i32>> -> tensor<16x1x!tt.ptr<i32>>
+    %10 = tt.broadcast %lp8 : tensor<16x1x!tt.ptr<i32>> -> tensor<16x128x!tt.ptr<i32>> loc(#loc17)
+    %lp9 = tt.expand_dims %T {axis = 1 : i32} : tensor<16xi32> -> tensor<16x1xi32>
+    %11 = tt.broadcast %lp9 : tensor<16x1xi32> -> tensor<16x128xi32> loc(#loc18)
+    %groupBound = "tt.reduce"(%8) <{axis = 0 : i32}> ({
+    ^bb0(%boundA: i32, %boundB: i32):
+      %boundMax = arith.maxsi %boundA, %boundB : i32
+      tt.reduce.return %boundMax : i32
+    }) : (tensor<16xi32>) -> i32
+    scf.for %i = %c0_i32 to %groupBound step %c128_i32  : i32 {
+      %o_i = tt.splat %i : i32 -> tensor<128xi32> loc(#loc30)
+      %o_i_0 = arith.addi %o, %o_i : tensor<128xi32> loc(#loc30)
+      %lp11 = tt.expand_dims %o_i_0 {axis = 0 : i32} : tensor<128xi32> -> tensor<1x128xi32>
+      %lp10 = tt.broadcast %lp11 : tensor<1x128xi32> -> tensor<16x128xi32>
+      %12 = tt.addptr %10, %lp10 : tensor<16x128x!tt.ptr<i32>>, tensor<16x128xi32> loc(#loc17)
+      %lp13 = tt.expand_dims %o_i_0 {axis = 0 : i32} : tensor<128xi32> -> tensor<1x128xi32>
+      %lp12 = tt.broadcast %lp13 : tensor<1x128xi32> -> tensor<16x128xi32>
+      %13 = arith.cmpi slt, %lp12, %11 : tensor<16x128xi32> loc(#loc18)
+      %lp15 = tt.expand_dims %o_i_0 {axis = 0 : i32} : tensor<128xi32> -> tensor<1x128xi32>
+      %lp14 = tt.broadcast %lp15 : tensor<1x128xi32> -> tensor<16x128xi32>
+      tt.store %12, %lp14, %13 : tensor<16x128x!tt.ptr<i32>> loc(#loc20)
+    } loc(#loc3)
+    tt.return loc(#loc21)
+  } loc(#loc)
+} loc(#loc)
+#loc1 = loc(unknown)
+#loc2 = loc("gc129.py":15:33)
+#loc3 = loc("gc129.py":15:41)
+#loc4 = loc("gc129.py":11:82)
+#loc5 = loc("gc129.py":10:24)
+#loc6 = loc("gc129.py":11:36)
+#loc7 = loc("gc129.py":11:23)
+#loc8 = loc("gc129.py":11:44)
+#loc9 = loc("gc129.py":11:63)
+#loc10 = loc("gc129.py":11:88)
+#loc11 = loc("gc129.py":12:14)
+#loc12 = loc("gc129.py":14:21)
+#loc13 = loc("standard.py":43:17)
+#loc14 = loc("standard.py":43:30)
+#loc15 = loc("gc129.py":15:38)
+#loc16 = loc("gc129.py":17:21)
+#loc17 = loc("gc129.py":17:27)
+#loc18 = loc("gc129.py":17:43)
+#loc19 = loc("gc129.py":16:18)
+#loc20 = loc("gc129.py":17:37)
+#loc21 = loc("gc129.py":15:4)
+#loc24 = loc(callsite(#loc1 at #loc2))
+#loc25 = loc("i_n"(#loc5))
+#loc26 = loc("T"(#loc11))
+#loc27 = loc("o"(#loc12))
+#loc28 = loc(callsite(#loc13 at #loc2))
+#loc29 = loc(callsite(#loc14 at #loc2))
+#loc30 = loc("o_i"(#loc19))

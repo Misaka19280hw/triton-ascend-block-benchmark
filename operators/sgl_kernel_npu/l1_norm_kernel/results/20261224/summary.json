@@ -1,0 +1,14 @@
+{
+  "case": "sg035_56_8_8",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.6809031485755623,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个原 PID，保留动态行距和每行独立的 L1 归约、除法及边界。该版本只用于 batch 可被 56 整除的规格。",
+  "mode_change": null
+}

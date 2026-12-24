@@ -1,0 +1,338 @@
+#loc = loc("gc019.py":15:0)
+#loc1 = loc(unknown)
+#loc17 = loc("gc019.py":46:32)
+#loc23 = loc("gc019.py":49:47)
+#loc58 = loc("loss_ptr"(#loc))
+#loc59 = loc("lse_ptr"(#loc))
+#loc60 = loc("z_loss_ptr"(#loc))
+#loc61 = loc("logits_ptr"(#loc))
+#loc62 = loc("labels_ptr"(#loc))
+#loc63 = loc("label_smoothing"(#loc))
+#loc64 = loc("logit_scale"(#loc))
+#loc65 = loc("lse_square_scale"(#loc))
+#loc66 = loc("ignore_index"(#loc))
+#loc67 = loc("total_classes"(#loc))
+#loc68 = loc("class_start_idx"(#loc))
+#loc69 = loc("n_cols"(#loc))
+#loc70 = loc("n_rows"(#loc))
+#loc71 = loc("logits_row_stride"(#loc))
+#loc86 = loc("max_logits"(#loc17))
+#loc89 = loc("lse"(#loc23))
+#loc104 = loc(callsite(#loc1 at #loc86))
+#loc107 = loc(callsite(#loc1 at #loc89))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @cross_entropy_fwd_kernel(%loss_ptr: !tt.ptr<f32> loc("loss_ptr"(#loc)), %lse_ptr: !tt.ptr<f32> loc("lse_ptr"(#loc)), %z_loss_ptr: !tt.ptr<f32> loc("z_loss_ptr"(#loc)), %logits_ptr: !tt.ptr<f32> loc("logits_ptr"(#loc)), %labels_ptr: !tt.ptr<i64> loc("labels_ptr"(#loc)), %label_smoothing: f32 loc("label_smoothing"(#loc)), %logit_scale: f32 loc("logit_scale"(#loc)), %lse_square_scale: f32 loc("lse_square_scale"(#loc)), %ignore_index: i32 loc("ignore_index"(#loc)), %total_classes: i32 loc("total_classes"(#loc)), %class_start_idx: i32 loc("class_start_idx"(#loc)), %n_cols: i32 loc("n_cols"(#loc)), %n_rows: i32 loc("n_rows"(#loc)), %logits_row_stride: i32 loc("logits_row_stride"(#loc))) attributes {noinline = false} {
+    %c1_i32 = arith.constant 1 : i32 loc(#loc1)
+    %cst = arith.constant 0.000000e+00 : f32 loc(#loc1)
+    %logits = arith.constant dense<0xFF800000> : tensor<64xf32> loc(#loc72)
+    %c64_i32 = arith.constant 64 : i32 loc(#loc1)
+    %lpPid = tt.get_program_id x : i32 loc(#loc73)
+    %lpFactor = arith.constant 8 : i32
+    %lpBase = arith.muli %lpPid, %lpFactor : i32
+    %lpOffsets = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32>
+    %lp1 = tt.splat %lpBase : i32 -> tensor<8xi32>
+    %row_idx = arith.addi %lp1, %lpOffsets : tensor<8xi32>
+    %col_block_idx = tt.get_program_id y : i32 loc(#loc74)
+    %logits_ptr_0 = arith.extsi %logits_row_stride : i32 to i64 loc(#loc75)
+    %logits_ptr_1 = arith.extsi %row_idx : tensor<8xi32> to tensor<8xi64> loc(#loc76)
+    %lp2 = tt.splat %logits_ptr_0 : i64 -> tensor<8xi64>
+    %logits_ptr_2 = arith.muli %logits_ptr_1, %lp2 : tensor<8xi64> loc(#loc76)
+    %lp3 = tt.splat %logits_ptr : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+    %logits_ptr_3 = tt.addptr %lp3, %logits_ptr_2 : tensor<8x!tt.ptr<f32>>, tensor<8xi64> loc(#loc77)
+    %col_offsets = arith.muli %col_block_idx, %c64_i32 : i32 loc(#loc78)
+    %col_offsets_4 = tt.make_range {end = 64 : i32, start = 0 : i32} : tensor<64xi32> loc(#loc79)
+    %col_offsets_5 = tt.splat %col_offsets : i32 -> tensor<64xi32> loc(#loc80)
+    %col_offsets_6 = arith.addi %col_offsets_5, %col_offsets_4 : tensor<64xi32> loc(#loc80)
+    %lp4 = tt.splat %labels_ptr : !tt.ptr<i64> -> tensor<8x!tt.ptr<i64>>
+    %label_idx = tt.addptr %lp4, %row_idx : tensor<8x!tt.ptr<i64>>, tensor<8xi32> loc(#loc81)
+    %label_idx_7 = tt.load %label_idx : tensor<8x!tt.ptr<i64>> loc(#loc102)
+    %ceOffset = arith.extsi %class_start_idx : i32 to i64
+    %ceLimit = arith.extsi %n_cols : i32 to i64
+    %ceStop = arith.addi %ceOffset, %ceLimit : i64
+    %ceIgnored = arith.extsi %ignore_index : i32 to i64
+    %ceMin = tt.splat %ceOffset : i64 -> tensor<8xi64>
+    %ceMax = tt.splat %ceStop : i64 -> tensor<8xi64>
+    %ceNull = tt.splat %ceIgnored : i64 -> tensor<8xi64>
+    %ceGe = arith.cmpi sge, %label_idx_7, %ceMin : tensor<8xi64>
+    %ceLt = arith.cmpi slt, %label_idx_7, %ceMax : tensor<8xi64>
+    %ceUsed = arith.cmpi ne, %label_idx_7, %ceNull : tensor<8xi64>
+    %ceIn = arith.andi %ceGe, %ceLt : tensor<8xi1>
+    %ceValid = arith.andi %ceIn, %ceUsed : tensor<8xi1>
+    %ceAll = "tt.reduce"(%ceValid) <{axis = 0 : i32}> ({
+    ^bb0(%ceA: i1, %ceB: i1):
+      %ceBoth = arith.andi %ceA, %ceB : i1
+      tt.reduce.return %ceBoth : i1
+    }) : (tensor<8xi1>) -> i1
+    scf.if %ceAll {
+      %logits_8 = tt.splat %n_cols : i32 -> tensor<64xi32> loc(#loc83)
+      %logits_9 = arith.cmpi slt, %col_offsets_6, %logits_8 : tensor<64xi32> loc(#loc83)
+      %lp5 = tt.expand_dims %logits_ptr_3 {axis = 1 : i32} : tensor<8x!tt.ptr<f32>> -> tensor<8x1x!tt.ptr<f32>>
+      %logits_10 = tt.broadcast %lp5 : tensor<8x1x!tt.ptr<f32>> -> tensor<8x64x!tt.ptr<f32>> loc(#loc84)
+      %lp7 = tt.expand_dims %col_offsets_6 {axis = 0 : i32} : tensor<64xi32> -> tensor<1x64xi32>
+      %lp6 = tt.broadcast %lp7 : tensor<1x64xi32> -> tensor<8x64xi32>
+      %logits_11 = tt.addptr %logits_10, %lp6 : tensor<8x64x!tt.ptr<f32>>, tensor<8x64xi32> loc(#loc84)
+      %lp9 = tt.expand_dims %logits_9 {axis = 0 : i32} : tensor<64xi1> -> tensor<1x64xi1>
+      %lp8 = tt.broadcast %lp9 : tensor<1x64xi1> -> tensor<8x64xi1>
+      %lp11 = tt.expand_dims %logits {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
+      %lp10 = tt.broadcast %lp11 : tensor<1x64xf32> -> tensor<8x64xf32>
+      %logits_12 = tt.load %logits_11, %lp8, %lp10 : tensor<8x64x!tt.ptr<f32>> loc(#loc72)
+      %logits_13 = tt.splat %logit_scale : f32 -> tensor<64xf32> loc(#loc85)
+      %lp13 = tt.expand_dims %logits_13 {axis = 0 : i32} : tensor<64xf32> -> tensor<1x64xf32>
+      %lp12 = tt.broadcast %lp13 : tensor<1x64xf32> -> tensor<8x64xf32>
+      %logits_14 = arith.mulf %logits_12, %lp12 : tensor<8x64xf32> loc(#loc85)
+      %max_logits = "tt.reduce"(%logits_14) <{axis = 1 : i32}> ({
+      ^bb0(%max_logits_20: f32 loc(callsite(#loc1 at #loc86)), %max_logits_21: f32 loc(callsite(#loc1 at #loc86))):
+        %max_logits_22 = arith.maxnumf %max_logits_20, %max_logits_21 : f32 loc(#loc115)
+        tt.reduce.return %max_logits_22 : f32 loc(#loc103)
+      }) : (tensor<8x64xf32>) -> tensor<8xf32> loc(#loc103)
+      %lp14 = tt.expand_dims %max_logits {axis = 1 : i32} : tensor<8xf32> -> tensor<8x1xf32>
+      %lse = tt.broadcast %lp14 : tensor<8x1xf32> -> tensor<8x64xf32> loc(#loc87)
+      %lse_15 = arith.subf %logits_14, %lse : tensor<8x64xf32> loc(#loc87)
+      %lse_16 = math.exp %lse_15 : tensor<8x64xf32> loc(#loc105)
+      %lse_17 = "tt.reduce"(%lse_16) <{axis = 1 : i32}> ({
+      ^bb0(%lse_20: f32 loc(callsite(#loc1 at #loc89)), %lse_21: f32 loc(callsite(#loc1 at #loc89))):
+        %lse_22 = arith.addf %lse_20, %lse_21 : f32 loc(#loc116)
+        tt.reduce.return %lse_22 : f32 loc(#loc106)
+      }) : (tensor<8x64xf32>) -> tensor<8xf32> loc(#loc106)
+      %lse_18 = math.log %lse_17 : tensor<8xf32> loc(#loc108)
+      %lse_19 = arith.addf %lse_18, %max_logits : tensor<8xf32> loc(#loc91)
+      %0 = arith.muli %col_block_idx, %n_rows : i32 loc(#loc28)
+      %1 = tt.addptr %lse_ptr, %0 : !tt.ptr<f32>, i32 loc(#loc29)
+      %lp15 = tt.splat %1 : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+      %2 = tt.addptr %lp15, %row_idx : tensor<8x!tt.ptr<f32>>, tensor<8xi32> loc(#loc30)
+      tt.store %2, %lse_19 : tensor<8x!tt.ptr<f32>> loc(#loc31)
+      %3 = arith.extsi %ignore_index : i32 to i64 loc(#loc32)
+      %lp16 = tt.splat %3 : i64 -> tensor<8xi64>
+      %4 = arith.cmpi eq, %label_idx_7, %lp16 : tensor<8xi64> loc(#loc32)
+      %lp17 = "tt.reduce"(%4) <{axis = 0 : i32}> ({
+      ^lpAll(%lpLeft: i1, %lpRight: i1):
+        %lpSame = arith.andi %lpLeft, %lpRight : i1
+        tt.reduce.return %lpSame : i1
+      }) : (tensor<8xi1>) -> i1
+      %5:2 = scf.if %lp17 -> (tensor<8xf32>, tensor<8xf32>) {
+        %lp18 = tt.splat %cst : f32 -> tensor<8xf32>
+        scf.yield %lp18, %lp18 : tensor<8xf32>, tensor<8xf32> loc(#loc109)
+      } else {
+        %label_idx_20 = arith.extsi %class_start_idx : i32 to i64 loc(#loc93)
+        %lp19 = tt.splat %label_idx_20 : i64 -> tensor<8xi64>
+        %label_idx_21 = arith.subi %label_idx_7, %lp19 : tensor<8xi64> loc(#loc110)
+        %10 = arith.extsi %col_offsets : i32 to i64 loc(#loc36)
+        %lp20 = tt.splat %10 : i64 -> tensor<8xi64>
+        %11 = arith.cmpi sge, %label_idx_21, %lp20 : tensor<8xi64> loc(#loc36)
+        %12 = arith.addi %col_block_idx, %c1_i32 : i32 loc(#loc37)
+        %13 = arith.muli %12, %c64_i32 : i32 loc(#loc38)
+        %14 = arith.minsi %n_cols, %13 : i32 loc(#loc39)
+        %15 = arith.extsi %14 : i32 to i64 loc(#loc40)
+        %lp21 = tt.splat %15 : i64 -> tensor<8xi64>
+        %16 = arith.cmpi slt, %label_idx_21, %lp21 : tensor<8xi64> loc(#loc40)
+        %17 = arith.andi %11, %16 : tensor<8xi1> loc(#loc41)
+        %lp22 = "tt.reduce"(%17) <{axis = 0 : i32}> ({
+        ^lpAll(%lpLeft: i1, %lpRight: i1):
+          %lpSame = arith.andi %lpLeft, %lpRight : i1
+          tt.reduce.return %lpSame : i1
+        }) : (tensor<8xi1>) -> i1
+        %18 = scf.if %lp22 -> (tensor<8xf32>) {
+          %logits_label = arith.addi %logits_ptr_2, %label_idx_21 : tensor<8xi64> loc(#loc111)
+          %lp23 = tt.splat %logits_ptr : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+          %logits_label_23 = tt.addptr %lp23, %logits_label : tensor<8x!tt.ptr<f32>>, tensor<8xi64> loc(#loc111)
+          %logits_label_24 = tt.load %logits_label_23 : tensor<8x!tt.ptr<f32>> loc(#loc95)
+          %lp24 = tt.splat %logit_scale : f32 -> tensor<8xf32>
+          %logits_label_25 = arith.mulf %logits_label_24, %lp24 : tensor<8xf32> loc(#loc96)
+          %loss_26 = arith.subf %lse_19, %logits_label_25 : tensor<8xf32> loc(#loc112)
+          scf.yield %loss_26 : tensor<8xf32> loc(#loc112)
+        } else {
+          %lp25 = tt.splat %cst : f32 -> tensor<8xf32>
+          scf.yield %lp25 : tensor<8xf32> loc(#loc98)
+        } loc(#loc42)
+        %lp26 = tt.splat %lse_square_scale : f32 -> tensor<8xf32>
+        %z_loss = arith.mulf %lp26, %lse_19 : tensor<8xf32> loc(#loc99)
+        %z_loss_22 = arith.mulf %z_loss, %lse_19 : tensor<8xf32> loc(#loc113)
+        %loss = arith.addf %18, %z_loss_22 : tensor<8xf32> loc(#loc114)
+        scf.yield %loss, %z_loss_22 : tensor<8xf32>, tensor<8xf32> loc(#loc101)
+      } loc(#loc33)
+      %6 = tt.addptr %loss_ptr, %0 : !tt.ptr<f32>, i32 loc(#loc51)
+      %lp27 = tt.splat %6 : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+      %7 = tt.addptr %lp27, %row_idx : tensor<8x!tt.ptr<f32>>, tensor<8xi32> loc(#loc52)
+      tt.store %7, %5#0 : tensor<8x!tt.ptr<f32>> loc(#loc53)
+      %8 = tt.addptr %z_loss_ptr, %0 : !tt.ptr<f32>, i32 loc(#loc54)
+      %lp28 = tt.splat %8 : !tt.ptr<f32> -> tensor<8x!tt.ptr<f32>>
+      %9 = tt.addptr %lp28, %row_idx : tensor<8x!tt.ptr<f32>>, tensor<8xi32> loc(#loc55)
+      tt.store %9, %5#1 : tensor<8x!tt.ptr<f32>> loc(#loc56)
+    } else {
+      %ceZero = arith.constant 0 : i32
+      %ceOne = arith.constant 1 : i32
+      scf.for %ceLane = %ceZero to %lpFactor step %ceOne : i32 {
+        %ce_row_idx = arith.addi %lpBase, %ceLane : i32 loc(#loc73)
+        %ce_col_block_idx = tt.get_program_id y : i32 loc(#loc74)
+        %ce_logits_ptr_0 = arith.extsi %logits_row_stride : i32 to i64 loc(#loc75)
+        %ce_logits_ptr_1 = arith.extsi %ce_row_idx : i32 to i64 loc(#loc76)
+        %ce_logits_ptr_2 = arith.muli %ce_logits_ptr_1, %ce_logits_ptr_0 : i64 loc(#loc76)
+        %ce_logits_ptr_3 = tt.addptr %logits_ptr, %ce_logits_ptr_2 : !tt.ptr<f32>, i64 loc(#loc77)
+        %ce_col_offsets = arith.muli %ce_col_block_idx, %c64_i32 : i32 loc(#loc78)
+        %ce_col_offsets_4 = tt.make_range {end = 64 : i32, start = 0 : i32} : tensor<64xi32> loc(#loc79)
+        %ce_col_offsets_5 = tt.splat %ce_col_offsets : i32 -> tensor<64xi32> loc(#loc80)
+        %ce_col_offsets_6 = arith.addi %ce_col_offsets_5, %ce_col_offsets_4 : tensor<64xi32> loc(#loc80)
+        %ce_label_idx = tt.addptr %labels_ptr, %ce_row_idx : !tt.ptr<i64>, i32 loc(#loc81)
+        %ce_label_idx_7 = tt.load %ce_label_idx : !tt.ptr<i64> loc(#loc102)
+        %ce_logits_8 = tt.splat %n_cols : i32 -> tensor<64xi32> loc(#loc83)
+        %ce_logits_9 = arith.cmpi slt, %ce_col_offsets_6, %ce_logits_8 : tensor<64xi32> loc(#loc83)
+        %ce_logits_10 = tt.splat %ce_logits_ptr_3 : !tt.ptr<f32> -> tensor<64x!tt.ptr<f32>> loc(#loc84)
+        %ce_logits_11 = tt.addptr %ce_logits_10, %ce_col_offsets_6 : tensor<64x!tt.ptr<f32>>, tensor<64xi32> loc(#loc84)
+        %ce_logits_12 = tt.load %ce_logits_11, %ce_logits_9, %logits : tensor<64x!tt.ptr<f32>> loc(#loc72)
+        %ce_logits_13 = tt.splat %logit_scale : f32 -> tensor<64xf32> loc(#loc85)
+        %ce_logits_14 = arith.mulf %ce_logits_12, %ce_logits_13 : tensor<64xf32> loc(#loc85)
+        %ce_max_logits = "tt.reduce"(%ce_logits_14) <{axis = 0 : i32}> ({
+        ^bb0(%max_logits_20: f32 loc(callsite(#loc1 at #loc86)), %max_logits_21: f32 loc(callsite(#loc1 at #loc86))):
+          %ce_max_logits_22 = arith.maxnumf %max_logits_20, %max_logits_21 : f32 loc(#loc115)
+          tt.reduce.return %ce_max_logits_22 : f32 loc(#loc103)
+        }) : (tensor<64xf32>) -> f32 loc(#loc103)
+        %ce_lse = tt.splat %ce_max_logits : f32 -> tensor<64xf32> loc(#loc87)
+        %ce_lse_15 = arith.subf %ce_logits_14, %ce_lse : tensor<64xf32> loc(#loc87)
+        %ce_lse_16 = math.exp %ce_lse_15 : tensor<64xf32> loc(#loc105)
+        %ce_lse_17 = "tt.reduce"(%ce_lse_16) <{axis = 0 : i32}> ({
+        ^bb0(%lse_20: f32 loc(callsite(#loc1 at #loc89)), %lse_21: f32 loc(callsite(#loc1 at #loc89))):
+          %ce_lse_22 = arith.addf %lse_20, %lse_21 : f32 loc(#loc116)
+          tt.reduce.return %ce_lse_22 : f32 loc(#loc106)
+        }) : (tensor<64xf32>) -> f32 loc(#loc106)
+        %ce_lse_18 = math.log %ce_lse_17 : f32 loc(#loc108)
+        %ce_lse_19 = arith.addf %ce_lse_18, %ce_max_logits : f32 loc(#loc91)
+        %ce_0 = arith.muli %ce_col_block_idx, %n_rows : i32 loc(#loc28)
+        %ce_1 = tt.addptr %lse_ptr, %ce_0 : !tt.ptr<f32>, i32 loc(#loc29)
+        %ce_2 = tt.addptr %ce_1, %ce_row_idx : !tt.ptr<f32>, i32 loc(#loc30)
+        tt.store %ce_2, %ce_lse_19 : !tt.ptr<f32> loc(#loc31)
+        %ce_3 = arith.extsi %ignore_index : i32 to i64 loc(#loc32)
+        %ce_4 = arith.cmpi eq, %ce_label_idx_7, %ce_3 : i64 loc(#loc32)
+        %ce_5:2 = scf.if %ce_4 -> (f32, f32) {
+          scf.yield %cst, %cst : f32, f32 loc(#loc109)
+        } else {
+          %ce_label_idx_20 = arith.extsi %class_start_idx : i32 to i64 loc(#loc93)
+          %ce_label_idx_21 = arith.subi %ce_label_idx_7, %ce_label_idx_20 : i64 loc(#loc110)
+          %ce_10 = arith.extsi %ce_col_offsets : i32 to i64 loc(#loc36)
+          %ce_11 = arith.cmpi sge, %ce_label_idx_21, %ce_10 : i64 loc(#loc36)
+          %ce_12 = arith.addi %ce_col_block_idx, %c1_i32 : i32 loc(#loc37)
+          %ce_13 = arith.muli %ce_12, %c64_i32 : i32 loc(#loc38)
+          %ce_14 = arith.minsi %n_cols, %ce_13 : i32 loc(#loc39)
+          %ce_15 = arith.extsi %ce_14 : i32 to i64 loc(#loc40)
+          %ce_16 = arith.cmpi slt, %ce_label_idx_21, %ce_15 : i64 loc(#loc40)
+          %ce_17 = arith.andi %ce_11, %ce_16 : i1 loc(#loc41)
+          %ce_18 = scf.if %ce_17 -> (f32) {
+            %ce_logits_label = arith.addi %ce_logits_ptr_2, %ce_label_idx_21 : i64 loc(#loc111)
+            %ce_logits_label_23 = tt.addptr %logits_ptr, %ce_logits_label : !tt.ptr<f32>, i64 loc(#loc111)
+            %ce_logits_label_24 = tt.load %ce_logits_label_23 : !tt.ptr<f32> loc(#loc95)
+            %ce_logits_label_25 = arith.mulf %ce_logits_label_24, %logit_scale : f32 loc(#loc96)
+            %ce_loss_26 = arith.subf %ce_lse_19, %ce_logits_label_25 : f32 loc(#loc112)
+            scf.yield %ce_loss_26 : f32 loc(#loc112)
+          } else {
+            scf.yield %cst : f32 loc(#loc98)
+          } loc(#loc42)
+          %ce_z_loss = arith.mulf %lse_square_scale, %ce_lse_19 : f32 loc(#loc99)
+          %ce_z_loss_22 = arith.mulf %ce_z_loss, %ce_lse_19 : f32 loc(#loc113)
+          %ce_loss = arith.addf %ce_18, %ce_z_loss_22 : f32 loc(#loc114)
+          scf.yield %ce_loss, %ce_z_loss_22 : f32, f32 loc(#loc101)
+        } loc(#loc33)
+        %ce_6 = tt.addptr %loss_ptr, %ce_0 : !tt.ptr<f32>, i32 loc(#loc51)
+        %ce_7 = tt.addptr %ce_6, %ce_row_idx : !tt.ptr<f32>, i32 loc(#loc52)
+        tt.store %ce_7, %ce_5#0 : !tt.ptr<f32> loc(#loc53)
+        %ce_8 = tt.addptr %z_loss_ptr, %ce_0 : !tt.ptr<f32>, i32 loc(#loc54)
+        %ce_9 = tt.addptr %ce_8, %ce_row_idx : !tt.ptr<f32>, i32 loc(#loc55)
+        tt.store %ce_9, %ce_5#1 : !tt.ptr<f32> loc(#loc56)
+      }
+    }
+    tt.return loc(#loc57)
+  } loc(#loc)
+} loc(#loc)
+#loc2 = loc("gc019.py":42:21)
+#loc3 = loc("gc019.py":37:28)
+#loc4 = loc("gc019.py":38:34)
+#loc5 = loc("gc019.py":39:61)
+#loc6 = loc("gc019.py":39:40)
+#loc7 = loc("gc019.py":39:30)
+#loc8 = loc("gc019.py":40:34)
+#loc9 = loc("gc019.py":40:60)
+#loc10 = loc("gc019.py":40:47)
+#loc11 = loc("gc019.py":41:37)
+#loc12 = loc("gc019.py":41:24)
+#loc13 = loc("gc019.py":42:66)
+#loc14 = loc("gc019.py":42:34)
+#loc15 = loc("gc019.py":43:37)
+#loc16 = loc("standard.py":198:44)
+#loc18 = loc("standard.py":170:27)
+#loc19 = loc("gc019.py":49:34)
+#loc20 = loc("gc019.py":4:26)
+#loc21 = loc("gc019.py":49:25)
+#loc22 = loc("standard.py":302:36)
+#loc24 = loc("standard.py":272:15)
+#loc25 = loc("gc019.py":7:26)
+#loc26 = loc("gc019.py":49:14)
+#loc27 = loc("gc019.py":49:53)
+#loc28 = loc("gc019.py":50:39)
+#loc29 = loc("gc019.py":50:23)
+#loc30 = loc("gc019.py":50:48)
+#loc31 = loc("gc019.py":50:57)
+#loc32 = loc("gc019.py":51:20)
+#loc33 = loc("gc019.py":51:7)
+#loc34 = loc("gc019.py":53:17)
+#loc35 = loc("gc019.py":55:21)
+#loc36 = loc("gc019.py":56:24)
+#loc37 = loc("gc019.py":57:37)
+#loc38 = loc("gc019.py":57:42)
+#loc39 = loc("gc019.py":57:20)
+#loc40 = loc("gc019.py":56:67)
+#loc41 = loc("gc019.py":56:55)
+#loc42 = loc("gc019.py":56:11)
+#loc43 = loc("gc019.py":59:48)
+#loc44 = loc("gc019.py":59:35)
+#loc45 = loc("gc019.py":59:76)
+#loc46 = loc("gc019.py":69:53)
+#loc47 = loc("gc019.py":75:23)
+#loc48 = loc("gc019.py":77:40)
+#loc49 = loc("gc019.py":77:46)
+#loc50 = loc("gc019.py":78:20)
+#loc51 = loc("gc019.py":81:24)
+#loc52 = loc("gc019.py":81:49)
+#loc53 = loc("gc019.py":81:58)
+#loc54 = loc("gc019.py":83:30)
+#loc55 = loc("gc019.py":83:55)
+#loc56 = loc("gc019.py":83:64)
+#loc57 = loc("gc019.py":82:4)
+#loc72 = loc("logits"(#loc2))
+#loc73 = loc("row_idx"(#loc3))
+#loc74 = loc("col_block_idx"(#loc4))
+#loc75 = loc("logits_ptr"(#loc5))
+#loc76 = loc("logits_ptr"(#loc6))
+#loc77 = loc("logits_ptr"(#loc7))
+#loc78 = loc("col_offsets"(#loc8))
+#loc79 = loc("col_offsets"(#loc9))
+#loc80 = loc("col_offsets"(#loc10))
+#loc81 = loc("label_idx"(#loc11))
+#loc82 = loc("label_idx"(#loc12))
+#loc83 = loc("logits"(#loc13))
+#loc84 = loc("logits"(#loc14))
+#loc85 = loc("logits"(#loc15))
+#loc87 = loc("lse"(#loc19))
+#loc88 = loc("lse"(#loc21))
+#loc90 = loc("lse"(#loc26))
+#loc91 = loc("lse"(#loc27))
+#loc92 = loc("z_loss"(#loc34))
+#loc93 = loc("label_idx"(#loc35))
+#loc94 = loc("logits_label"(#loc43))
+#loc95 = loc("logits_label"(#loc44))
+#loc96 = loc("logits_label"(#loc45))
+#loc97 = loc("loss"(#loc46))
+#loc98 = loc("loss"(#loc47))
+#loc99 = loc("z_loss"(#loc48))
+#loc100 = loc("z_loss"(#loc49))
+#loc101 = loc("loss"(#loc50))
+#loc102 = loc("label_idx"(#loc82))
+#loc103 = loc(callsite(#loc16 at #loc86))
+#loc105 = loc(callsite(#loc20 at #loc88))
+#loc106 = loc(callsite(#loc22 at #loc89))
+#loc108 = loc(callsite(#loc25 at #loc90))
+#loc109 = loc("z_loss"(#loc92))
+#loc110 = loc("label_idx"(#loc93))
+#loc111 = loc(fused[#loc94, #loc77])
+#loc112 = loc("loss"(#loc97))
+#loc113 = loc("z_loss"(#loc100))
+#loc114 = loc("loss"(#loc101))
+#loc115 = loc(callsite(#loc18 at #loc103))
+#loc116 = loc(callsite(#loc24 at #loc106))

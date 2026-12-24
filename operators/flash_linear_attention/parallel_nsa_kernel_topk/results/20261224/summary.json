@@ -1,0 +1,14 @@
+{
+  "case": "fl124",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.3743710753253,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "沿 X 合并 8 个相邻的查询位置。每 8 个位置都在同一 32 元素因果块内。点积合并查询行，归约宽度仍为 64，各位置独立选择 8 个索引。",
+  "mode_change": null
+}

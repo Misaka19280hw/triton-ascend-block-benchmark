@@ -1,0 +1,14 @@
+{
+  "case": "lk030_0",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.8833240627573256,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 16 个连续 PID，原始 4×4 的索引和列范围保持对应。使用原始索引读取 embedding，统一写出 64 行。",
+  "mode_change": null
+}

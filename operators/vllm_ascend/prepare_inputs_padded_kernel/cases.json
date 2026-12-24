@@ -1,4 +1,95 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "vl046_217_8",
+      "suite": "other",
+      "spec": "spec.json",
+      "seed": 20223,
+      "tensors": {
+        "cu_num_draft_tokens_ptr": {
+          "dtype": "torch.int32",
+          "shape": [
+            217
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "valid_sampled_tokens_count_ptr": {
+          "dtype": "torch.int32",
+          "shape": [
+            217
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "query_start_loc_gpu_ptr": {
+          "dtype": "torch.int32",
+          "shape": [
+            218
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "token_indices_to_sample_ptr": {
+          "dtype": "torch.int32",
+          "shape": [
+            217
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        },
+        "num_rejected_tokens_gpu_ptr": {
+          "dtype": "torch.int32",
+          "shape": [
+            217
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "token_indices_to_sample_ptr",
+        "num_rejected_tokens_gpu_ptr"
+      ],
+      "options": {
+        "num_warps": 32,
+        "num_ctas": 1,
+        "num_stages": null
+      },
+      "baseline": {
+        "grid": [
+          55,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          7,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir",
+        "mapping": {
+          "axis": 0,
+          "width": 8,
+          "block_size": 4,
+          "elements": 217,
+          "masked_tail": 7
+        }
+      }
+    }
+  ]
 }

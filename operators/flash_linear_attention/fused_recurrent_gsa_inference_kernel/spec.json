@@ -1,0 +1,215 @@
+{
+  "order": [
+    "q",
+    "k",
+    "v",
+    "s",
+    "g",
+    "o",
+    "hk0",
+    "hv0",
+    "hkt",
+    "hvt",
+    "scale",
+    "K",
+    "V",
+    "M",
+    "BK",
+    "BV",
+    "NG"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        1,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        8,
+        1
+      ]
+    },
+    "k": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        1,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        8,
+        1
+      ]
+    },
+    "v": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        1,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        8,
+        1
+      ]
+    },
+    "s": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        1,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        8,
+        1
+      ]
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        1,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        8,
+        1
+      ]
+    },
+    "o": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        1,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        64,
+        8,
+        1
+      ]
+    },
+    "hk0": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        8,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        512,
+        64,
+        8,
+        1
+      ]
+    },
+    "hv0": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        8,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        512,
+        64,
+        8,
+        1
+      ]
+    },
+    "hkt": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        8,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        512,
+        64,
+        8,
+        1
+      ]
+    },
+    "hvt": {
+      "dtype": "torch.float32",
+      "shape": [
+        112,
+        8,
+        8,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        512,
+        64,
+        8,
+        1
+      ]
+    },
+    "scale": 0.3535533905932738,
+    "K": 8,
+    "V": 8,
+    "M": 8,
+    "BK": 8,
+    "BV": 8,
+    "NG": 1
+  },
+  "options": {
+    "num_warps": 32,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "aliases": [
+    [
+      "hk0",
+      "hkt"
+    ],
+    [
+      "hv0",
+      "hvt"
+    ]
+  ],
+  "writes": [
+    "o",
+    "hk0",
+    "hv0"
+  ],
+  "restore": [
+    "hk0",
+    "hv0"
+  ],
+  "seed": 21245
+}

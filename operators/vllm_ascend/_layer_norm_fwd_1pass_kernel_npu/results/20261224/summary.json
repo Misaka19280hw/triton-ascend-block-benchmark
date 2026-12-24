@@ -1,0 +1,14 @@
+{
+  "case": "vl024",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5703577647174116,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 16 个连续的 64 行块，1792 个逻辑块映射到 112 个物理块。每行仍按 8 列计算并分别写回 Y、Mean、Rstd。当前规格为 114688 行。57344 行的独立复测未达标，旧记录单独保存。",
+  "mode_change": null
+}

@@ -1,0 +1,14 @@
+{
+  "case": "gc047",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.7482136863869258,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "沿 Y 把四个相邻的 64 行状态块合成一组。时间轴仍按 64 行倒序递推，保持每次点积的收缩维、指数运算和 dh 的写回地址。",
+  "mode_change": null
+}

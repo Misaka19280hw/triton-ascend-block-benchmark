@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from opbench.catalog import build, load, SLUGS
+from opbench.catalog import build, load, retained, SLUGS
 from tools.import_kernels import LICENSES
 
 
@@ -96,6 +96,8 @@ def generate(check=False):
                               tensors=tensors, outputs=spec["writes"], options=spec["options"],
                               baseline=dict(grid=pair["grid"], ttir="f1.ttir"),
                               manual=dict(grid=pair["merged_grid"], ttir="merged.ttir")))
+            if "mapping" in pair:
+                cases[-1]["manual"]["mapping"] = pair["mapping"]
             result = dict(case=name, source="historical", device=metadata["device"], unit="us",
                           timing_file="timings.json", batches=10, samples_per_batch=16,
                           speedup=pair["speedup"], passed_pairs=pair["passed_pairs"],
@@ -108,11 +110,18 @@ def generate(check=False):
                                 f"逻辑网格 {pair['grid']} → {pair['merged_grid']}。{pair['review']}", "",
                                 f"[历史配对中位数](results/20261224/summary.json) **{metric}**，"
                                 f"{pair['passed_pairs']}/10 组过线。[设备计时](results/20261224/timings.json)", ""])
+            if retained(entry):
+                description.extend(["[合并版 Triton Python](merged_kernel.py) · "
+                                    "[反抽与验证说明](../../../docs/RECONSTRUCTED.md)。上面的计时来自手改 TTIR。", ""])
             if entry["validation"] != "HISTORICAL_ONLY":
                 description.extend([f"[新入口验证](../../../docs/VALIDATION.md) · {entry['validation']}", ""])
             if entry["validation"] in ("PAIRED_MIXED", "PAIRED_BELOW_THRESHOLD"):
                 description.extend(["有有效的设备复测低于门槛。可单独复现，未计入 retained。", ""])
                 metric += "（复测未全部过线）"
+            if entry["validation"] == "UNDER_REVIEW":
+                reason = load(ROOT / "docs/under-review.json")[name]
+                description.extend([f"暂不计入 retained。{reason}", ""])
+                metric += "（复核中）"
             if not same:
                 description.extend(["外层装饰器按固定分块实验调整。函数参数和函数体保留原样。", ""])
             if pair["mode_change"]:

@@ -1,0 +1,43 @@
+{
+  "order": [
+    "input_ptr",
+    "output_ptr",
+    "batch_size",
+    "hidden_size",
+    "NUM_CORES"
+  ],
+  "args": {
+    "input_ptr": {
+      "shape": [
+        56,
+        8
+      ],
+      "stride": [
+        8,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "output_ptr": {
+      "shape": [
+        56,
+        8
+      ],
+      "stride": [
+        8,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "batch_size": 56,
+    "hidden_size": 8,
+    "NUM_CORES": 56
+  },
+  "options": {},
+  "writes": [
+    "output_ptr"
+  ],
+  "seed": 20117
+}

@@ -1,5 +1,5 @@
 {
-  "id": "SRC0355",
+  "id": "gc129",
   "definition_id": 355,
   "name": "prepare_position_ids_kernel",
   "kernel_symbol": "prepare_position_ids_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "flash-linear-attention",
   "path": "operators/flash_linear_attention/prepare_position_ids_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/flash-linear-attention",
     "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
@@ -21,6 +21,20 @@
     "sha256": "9361c8263f1a0f633c7ff637aa365a19aeff57c3c9aee770771cefaca8f3ae84",
     "repository_license": "MIT"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "9830d8ba8b4b36eea49385388f6b4463dedb2fce17c53411340a657551aee36c",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "other"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

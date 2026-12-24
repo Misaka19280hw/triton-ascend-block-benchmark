@@ -1,4 +1,68 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "lk027_0",
+      "suite": "other",
+      "spec": "spec.json",
+      "seed": 2005,
+      "tensors": {
+        "X_ptr": {
+          "shape": [
+            1024,
+            64
+          ],
+          "stride": [
+            64,
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        },
+        "Y_ptr": {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.int64",
+          "storage_offset": 0
+        },
+        "loss_ptr": {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.float32",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "loss_ptr",
+        "X_ptr"
+      ],
+      "options": {
+        "num_warps": 32
+      },
+      "baseline": {
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          64,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

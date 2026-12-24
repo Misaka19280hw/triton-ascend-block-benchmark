@@ -1,0 +1,14 @@
+{
+  "case": "fl147",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.077850317763909,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "SimpleGLA 前向，沿 V 合并三个 64 列块，原网格 6×1×28 变为 2×1×28。K=32、BT=128、BS=32、全部四个点积的收缩维和因果掩码不变。",
+  "mode_change": null
+}

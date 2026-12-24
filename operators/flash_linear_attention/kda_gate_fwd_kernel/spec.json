@@ -1,0 +1,93 @@
+{
+  "order": [
+    "g",
+    "A_log",
+    "dt_bias",
+    "beta",
+    "yg",
+    "yb",
+    "lower_bound",
+    "T",
+    "H",
+    "D",
+    "BT",
+    "BD",
+    "HAS_BIAS",
+    "HAS_BETA",
+    "USE_LOWER_BOUND"
+  ],
+  "args": {
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        3584,
+        32,
+        1
+      ],
+      "stride": [
+        114688,
+        32,
+        1,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "A_log": {
+      "dtype": "torch.float32",
+      "shape": [
+        32
+      ],
+      "stride": [
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dt_bias": {
+      "dtype": "torch.float32",
+      "shape": [
+        32
+      ],
+      "stride": [
+        1
+      ],
+      "storage_offset": 0
+    },
+    "beta": null,
+    "yg": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        3584,
+        32,
+        1
+      ],
+      "stride": [
+        114688,
+        32,
+        1,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "yb": null,
+    "lower_bound": null,
+    "T": 3584,
+    "H": 32,
+    "D": 1,
+    "BT": 128,
+    "BD": 1,
+    "HAS_BIAS": true,
+    "HAS_BETA": false,
+    "USE_LOWER_BOUND": false
+  },
+  "options": {
+    "num_warps": 16,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "writes": [
+    "yg"
+  ],
+  "seed": 21249
+}

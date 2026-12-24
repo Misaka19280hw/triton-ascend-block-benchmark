@@ -1,0 +1,149 @@
+{
+  "order": [
+    "q",
+    "k",
+    "v",
+    "h",
+    "g",
+    "g_gamma",
+    "o",
+    "cu_seqlens",
+    "chunk_indices",
+    "scale",
+    "T",
+    "H",
+    "HV",
+    "K",
+    "V",
+    "BT",
+    "BK",
+    "BV",
+    "USE_G",
+    "USE_G_GAMMA",
+    "STATE_V_FIRST",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        28,
+        16,
+        2,
+        256
+      ],
+      "stride": [
+        8192,
+        512,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        28,
+        16,
+        2,
+        256
+      ],
+      "stride": [
+        8192,
+        512,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "v": {
+      "dtype": "torch.float16",
+      "shape": [
+        28,
+        16,
+        2,
+        384
+      ],
+      "stride": [
+        12288,
+        768,
+        384,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "h": {
+      "dtype": "torch.float16",
+      "shape": [
+        28,
+        1,
+        2,
+        256,
+        384
+      ],
+      "stride": [
+        196608,
+        196608,
+        98304,
+        384,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        28,
+        16,
+        2
+      ],
+      "stride": [
+        32,
+        2,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g_gamma": null,
+    "o": {
+      "dtype": "torch.float16",
+      "shape": [
+        28,
+        16,
+        2,
+        384
+      ],
+      "stride": [
+        12288,
+        768,
+        384,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "cu_seqlens": null,
+    "chunk_indices": null,
+    "scale": 0.0625,
+    "T": 16,
+    "H": 2,
+    "HV": 2,
+    "K": 256,
+    "V": 384,
+    "BT": 16,
+    "BK": 128,
+    "BV": 128,
+    "USE_G": true,
+    "USE_G_GAMMA": false,
+    "STATE_V_FIRST": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 8,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "o"
+  ],
+  "seed": 22206
+}

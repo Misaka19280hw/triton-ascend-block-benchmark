@@ -1,0 +1,14 @@
+{
+  "case": "fl093",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.7690152821784177,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 合并 8 个 batch。沿用原始 s_b 步长、各自的时间块、前一块末行索引、特征掩码与回写。每次启动前还原原地更新的 o。",
+  "mode_change": null
+}

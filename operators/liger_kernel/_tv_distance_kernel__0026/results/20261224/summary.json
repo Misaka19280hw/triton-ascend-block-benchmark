@@ -1,0 +1,14 @@
+{
+  "case": "lk026_9",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.1147521517857415,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿行号合并 8 个原 PID，保留逐行损失、梯度、原始索引和掩码，词表宽度不变。",
+  "mode_change": null
+}

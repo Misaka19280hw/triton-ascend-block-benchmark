@@ -1,4 +1,69 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc140",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 21305,
+      "tensors": {
+        "A": {
+          "dtype": "torch.float32",
+          "shape": [
+            14,
+            128,
+            32,
+            16
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            512,
+            16,
+            1
+          ]
+        },
+        "Ai": {
+          "dtype": "torch.float32",
+          "shape": [
+            14,
+            128,
+            32,
+            16
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            512,
+            16,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "Ai"
+      ],
+      "options": {
+        "num_warps": 1,
+        "num_stages": 2,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          8,
+          448,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          8,
+          14,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

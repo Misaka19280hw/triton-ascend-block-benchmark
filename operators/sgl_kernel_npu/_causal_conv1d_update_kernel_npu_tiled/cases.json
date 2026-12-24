@@ -1,4 +1,118 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "sg024",
+      "suite": "bf16",
+      "spec": "spec.json",
+      "seed": 21379,
+      "tensors": {
+        "x_ptr": {
+          "shape": [
+            20,
+            4,
+            4096
+          ],
+          "stride": [
+            16384,
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "w_ptr": {
+          "shape": [
+            4,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "bias_ptr": {
+          "shape": [
+            4096
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "conv_state_ptr": {
+          "shape": [
+            27,
+            6,
+            4096
+          ],
+          "stride": [
+            24576,
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "conv_state_indices_ptr": {
+          "shape": [
+            20
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.int32",
+          "storage_offset": 0
+        },
+        "num_accepted_tokens_ptr": {
+          "shape": [
+            20
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.int32",
+          "storage_offset": 0
+        },
+        "o_ptr": {
+          "shape": [
+            20,
+            4,
+            4096
+          ],
+          "stride": [
+            16384,
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "conv_state_ptr",
+        "o_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          10,
+          8,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          10,
+          4,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

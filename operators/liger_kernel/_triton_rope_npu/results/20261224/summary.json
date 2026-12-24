@@ -1,0 +1,14 @@
+{
+  "case": "lk019_6",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.527722757448708,
+  "passed_pairs": 7,
+  "threshold": 1.5,
+  "review": "沿 X 合并八个旋转位置编码逻辑块，保留两头各自的左右半列、旋转公式和原地写回。该规格固定 56 行、56 个逻辑 PID，所有块均执行一行。物理程序数乘八后用于恢复原网格。",
+  "mode_change": null
+}

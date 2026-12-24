@@ -1,0 +1,104 @@
+{
+  "order": [
+    "Attn_ptr",
+    "grad_output_ptr",
+    "grad_V_ptr",
+    "attn_batch_stride",
+    "attn_head_stride",
+    "attn_seq_stride",
+    "attn_seq2_stride",
+    "grad_out_batch_stride",
+    "grad_out_head_stride",
+    "grad_out_seq_stride",
+    "grad_out_dim_stride",
+    "grad_v_batch_stride",
+    "grad_v_head_stride",
+    "grad_v_seq_stride",
+    "grad_v_dim_stride",
+    "batch_size",
+    "num_heads",
+    "seq_len",
+    "head_dim",
+    "BLOCK_SIZE_M",
+    "BLOCK_SIZE_N",
+    "BLOCK_SIZE_K",
+    "num_stages",
+    "num_warps"
+  ],
+  "args": {
+    "Attn_ptr": {
+      "shape": [
+        32,
+        16,
+        16,
+        16
+      ],
+      "stride": [
+        4096,
+        256,
+        16,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "grad_output_ptr": {
+      "shape": [
+        32,
+        16,
+        16,
+        64
+      ],
+      "stride": [
+        16384,
+        1024,
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "grad_V_ptr": {
+      "shape": [
+        32,
+        16,
+        16,
+        64
+      ],
+      "stride": [
+        16384,
+        1024,
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "attn_batch_stride": 4096,
+    "attn_head_stride": 256,
+    "attn_seq_stride": 16,
+    "attn_seq2_stride": 1,
+    "grad_out_batch_stride": 16384,
+    "grad_out_head_stride": 1024,
+    "grad_out_seq_stride": 64,
+    "grad_out_dim_stride": 1,
+    "grad_v_batch_stride": 16384,
+    "grad_v_head_stride": 1024,
+    "grad_v_seq_stride": 64,
+    "grad_v_dim_stride": 1,
+    "batch_size": 32,
+    "num_heads": 16,
+    "seq_len": 16,
+    "head_dim": 64,
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 16,
+    "BLOCK_SIZE_K": 64,
+    "num_stages": 2,
+    "num_warps": 4
+  },
+  "options": {},
+  "writes": [
+    "grad_V_ptr"
+  ],
+  "seed": 2101
+}

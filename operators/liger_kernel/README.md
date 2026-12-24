@@ -1,51 +1,51 @@
 # LigerKernel
 
-74 个定义，其中 30 项可执行。[来源许可](LICENSE)
+74 个定义，其中 50 项可执行。[来源许可](LICENSE)
 
 在根目录执行 `python tools/run.py plan --operator {slug}` 查看规格。
 
 | ID | 原始内核 | 类别 | 历史中位数 |
 |---|---|---|---:|
-| SRC0001 | [embedding_forward_kernel](embedding_forward_kernel__0001/) | VV | 仅归档 |
-| SRC0002 | [embedding_backward_kernel](embedding_backward_kernel__0002/) | VV | 仅归档 |
-| SRC0003 | [_fused_add_rms_norm_forward_kernel_no_tiling](_fused_add_rms_norm_forward_kernel_no_tiling/) | VV | 仅归档 |
+| lk001_4 | [embedding_forward_kernel](embedding_forward_kernel__0001/) | VV | 1.929× |
+| lk002_4 | [embedding_backward_kernel](embedding_backward_kernel__0002/) | VV | 1.878× |
+| lk003_4 | [_fused_add_rms_norm_forward_kernel_no_tiling](_fused_add_rms_norm_forward_kernel_no_tiling/) | VV | 1.752× |
 | SRC0004 | [_fused_add_rms_norm_forward_kernel_npu](_fused_add_rms_norm_forward_kernel_npu/) | VV | 仅归档 |
 | SRC0005 | [_fused_add_rms_norm_backward_kernel_no_tiling](_fused_add_rms_norm_backward_kernel_no_tiling/) | VV | 仅归档 |
 | SRC0006 | [_fused_add_rms_norm_backward_kernel_npu](_fused_add_rms_norm_backward_kernel_npu/) | VV | 仅归档 |
 | SRC0007 | [_geglu_forward_kernel_flat](_geglu_forward_kernel_flat/) | VV | 仅归档 |
 | SRC0008 | [_geglu_backward_kernel_flat](_geglu_backward_kernel_flat/) | VV | 仅归档 |
 | L09-05 | [_layer_norm_forward_kernel_npu](_layer_norm_forward_kernel_npu/) | VV | 1.666× |
-| SRC0010 | [_layer_norm_backward_kernel](_layer_norm_backward_kernel__0010/) | VV | 仅归档 |
+| lk010_0 | [_layer_norm_backward_kernel](_layer_norm_backward_kernel__0010/) | VV | 1.973× |
 | lk011 | [_triton_llama4_rope_npu](_triton_llama4_rope_npu/) | VV | 1.672× |
 | lk012 | [_poly_norm_forward_kernel](_poly_norm_forward_kernel__0012/) | VV | 1.827× |
 | SRC0013 | [_poly_norm_backward_kernel](_poly_norm_backward_kernel__0013/) | VV | 仅归档 |
 | SRC0014 | [_triton_qwen2vl_mrope_npu](_triton_qwen2vl_mrope_npu/) | VV | 仅归档 |
-| SRC0015 | [_rms_norm_forward_kernel_no_tiling](_rms_norm_forward_kernel_no_tiling/) | VV | 仅归档 |
+| lk015_0 | [_rms_norm_forward_kernel_no_tiling](_rms_norm_forward_kernel_no_tiling/) | VV | 1.530× |
 | lk016 | [_rms_norm_forward_kernel_tiled](_rms_norm_forward_kernel_tiled/) | VV | 1.698× |
 | SRC0017 | [_rms_norm_backward_kernel_no_tiling](_rms_norm_backward_kernel_no_tiling/) | VV | 仅归档 |
 | SRC0018 | [_rms_norm_backward_kernel_tiled](_rms_norm_backward_kernel_tiled/) | VV | 仅归档 |
-| SRC0019 | [_triton_rope_npu](_triton_rope_npu/) | VV | 仅归档 |
-| SRC0020 | [_softmax_single_block_forward_kernel](_softmax_single_block_forward_kernel__0020/) | VV | 仅归档 |
+| lk019_6 | [_triton_rope_npu](_triton_rope_npu/) | VV | 1.528×（复测未全部过线） |
+| lk020_9 | [_softmax_single_block_forward_kernel](_softmax_single_block_forward_kernel__0020/) | VV | 1.661× |
 | SRC0021 | [_softmax_multi_block_forward_kernel](_softmax_multi_block_forward_kernel__0021/) | VV | 仅归档 |
-| SRC0022 | [_softmax_single_block_backward_kernel](_softmax_single_block_backward_kernel__0022/) | VV | 仅归档 |
+| lk022_0 | [_softmax_single_block_backward_kernel](_softmax_single_block_backward_kernel__0022/) | VV | 1.801× |
 | SRC0023 | [_softmax_multi_block_backward_kernel](_softmax_multi_block_backward_kernel__0023/) | VV | 仅归档 |
 | SRC0024 | [_swiglu_forward_kernel_flat](_swiglu_forward_kernel_flat/) | VV | 仅归档 |
 | SRC0025 | [_swiglu_backward_kernel_flat](_swiglu_backward_kernel_flat/) | VV | 仅归档 |
-| SRC0026 | [_tv_distance_kernel](_tv_distance_kernel__0026/) | VV | 仅归档 |
-| SRC0027 | [liger_cross_entropy_kernel](liger_cross_entropy_kernel/) | VV | 仅归档 |
+| lk026_9 | [_tv_distance_kernel](_tv_distance_kernel__0026/) | VV | 2.115× |
+| lk027_0 | [liger_cross_entropy_kernel](liger_cross_entropy_kernel/) | VV | 1.711× |
 | DyT_1024_beta1 | [_dyt_fwd_kernel](_dyt_fwd_kernel/) | VV | 3.469× |
-| SRC0029 | [_dyt_bwd_kernel](_dyt_bwd_kernel/) | VV | 仅归档 |
-| SRC0030 | [embedding_forward_kernel](embedding_forward_kernel__0030/) | VV | 仅归档 |
-| SRC0031 | [embedding_backward_kernel](embedding_backward_kernel__0031/) | VV | 仅归档 |
+| lk029_0 | [_dyt_bwd_kernel](_dyt_bwd_kernel/) | VV | 2.015× |
+| lk030_0 | [embedding_forward_kernel](embedding_forward_kernel__0030/) | VV | 2.883× |
+| lk031_0 | [embedding_backward_kernel](embedding_backward_kernel__0031/) | VV | 4.519× |
 | SRC0032 | [matmul_kernel](matmul_kernel/) | CV | 仅归档 |
 | lk033 | [_fused_add_rms_norm_forward_kernel](_fused_add_rms_norm_forward_kernel/) | VV | 2.323× |
-| SRC0034 | [_fused_add_rms_norm_backward_kernel](_fused_add_rms_norm_backward_kernel/) | VV | 仅归档 |
+| lk034_0 | [_fused_add_rms_norm_backward_kernel](_fused_add_rms_norm_backward_kernel/) | VV | 2.030× |
 | lk035 | [_neighborhood_mask_kernel](_neighborhood_mask_kernel/) | VV | 1.733× |
 | SRC0036 | [_fused_neighborhood_attention_qk_kernel](_fused_neighborhood_attention_qk_kernel/) | CV | 仅归档 |
-| SRC0037 | [_fused_neighborhood_attention_av_kernel](_fused_neighborhood_attention_av_kernel/) | CV | 仅归档 |
-| SRC0038 | [_fused_neighborhood_attention_grad_qk_kernel](_fused_neighborhood_attention_grad_qk_kernel/) | CV | 仅归档 |
-| SRC0039 | [_fused_neighborhood_attention_grad_k_kernel](_fused_neighborhood_attention_grad_k_kernel/) | CV | 仅归档 |
-| SRC0040 | [_fused_neighborhood_attention_grad_v_kernel](_fused_neighborhood_attention_grad_v_kernel/) | CV | 仅归档 |
+| lk037_1 | [_fused_neighborhood_attention_av_kernel](_fused_neighborhood_attention_av_kernel/) | CV | 3.223× |
+| lk038_2 | [_fused_neighborhood_attention_grad_qk_kernel](_fused_neighborhood_attention_grad_qk_kernel/) | CV | 2.823×（复核中） |
+| lk039_3 | [_fused_neighborhood_attention_grad_k_kernel](_fused_neighborhood_attention_grad_k_kernel/) | CV | 2.807×（复核中） |
+| lk040_4 | [_fused_neighborhood_attention_grad_v_kernel](_fused_neighborhood_attention_grad_v_kernel/) | CV | 3.209×（复核中） |
 | SRC0041 | [_fused_neighborhood_attention_grad_attn_kernel](_fused_neighborhood_attention_grad_attn_kernel/) | CV | 仅归档 |
 | lk042 | [_geglu_tanh_forward_kernel](_geglu_tanh_forward_kernel/) | VV | 2.816× |
 | lk043 | [_geglu_tanh_backward_kernel](_geglu_tanh_backward_kernel/) | VV | 5.164× |
@@ -58,7 +58,7 @@
 | lk050 | [_kldiv_kernel_forward](_kldiv_kernel_forward/) | VV | 2.013× |
 | lk051 | [_kldiv_kernel_backward](_kldiv_kernel_backward/) | VV | 2.848× |
 | lk052 | [_layer_norm_forward_kernel](_layer_norm_forward_kernel/) | VV | 2.555× |
-| SRC0053 | [_layer_norm_backward_kernel](_layer_norm_backward_kernel__0053/) | VV | 仅归档 |
+| lk053_2 | [_layer_norm_backward_kernel](_layer_norm_backward_kernel__0053/) | VV | 2.136× |
 | lk054 | [_llama4_rope_kernel](_llama4_rope_kernel/) | VV | 2.293× |
 | SRC0055 | [_mask_fwd_kernel](_mask_fwd_kernel/) | VV | 仅归档 |
 | SRC0056 | [_mask_bwd_kernel](_mask_bwd_kernel/) | VV | 仅归档 |
@@ -66,7 +66,7 @@
 | SRC0058 | [_poly_norm_backward_kernel](_poly_norm_backward_kernel__0058/) | VV | 仅归档 |
 | lk059 | [_triton_qwen2vl_mrope](_triton_qwen2vl_mrope/) | VV | 1.557× |
 | lk060 | [_rms_norm_forward_kernel](_rms_norm_forward_kernel/) | VV | 2.700× |
-| SRC0061 | [_rms_norm_backward_kernel](_rms_norm_backward_kernel/) | VV | 仅归档 |
+| lk061_1 | [_rms_norm_backward_kernel](_rms_norm_backward_kernel/) | VV | 2.079× |
 | lk062 | [_block_rms_norm_forward_kernel](_block_rms_norm_forward_kernel/) | VV | 2.064× |
 | SRC0063 | [_block_rms_norm_backward_kernel](_block_rms_norm_backward_kernel/) | VV | 仅归档 |
 | lk064 | [_triton_rope](_triton_rope/) | VV | 1.827× |

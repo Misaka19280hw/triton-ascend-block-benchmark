@@ -2,7 +2,7 @@
   "schema_version": 1,
   "operators": [
     {
-      "id": "SRC0001",
+      "id": "lk001_4",
       "definition_id": 1,
       "name": "embedding_forward_kernel__0001",
       "kernel_symbol": "embedding_forward_kernel",
@@ -11,12 +11,12 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/embedding_forward_kernel__0001",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0002",
+      "id": "lk002_4",
       "definition_id": 2,
       "name": "embedding_backward_kernel__0002",
       "kernel_symbol": "embedding_backward_kernel",
@@ -25,12 +25,12 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/embedding_backward_kernel__0002",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0003",
+      "id": "lk003_4",
       "definition_id": 3,
       "name": "_fused_add_rms_norm_forward_kernel_no_tiling",
       "kernel_symbol": "_fused_add_rms_norm_forward_kernel_no_tiling",
@@ -39,9 +39,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_fused_add_rms_norm_forward_kernel_no_tiling",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0004",
@@ -128,7 +128,7 @@
       "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0010",
+      "id": "lk010_0",
       "definition_id": 10,
       "name": "_layer_norm_backward_kernel__0010",
       "kernel_symbol": "_layer_norm_backward_kernel",
@@ -137,9 +137,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_layer_norm_backward_kernel__0010",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "lk011",
@@ -198,7 +198,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0015",
+      "id": "lk015_0",
       "definition_id": 15,
       "name": "_rms_norm_forward_kernel_no_tiling",
       "kernel_symbol": "_rms_norm_forward_kernel_no_tiling",
@@ -207,9 +207,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_rms_norm_forward_kernel_no_tiling",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "lk016",
@@ -254,7 +254,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0019",
+      "id": "lk019_6",
       "definition_id": 19,
       "name": "_triton_rope_npu",
       "kernel_symbol": "_triton_rope_npu",
@@ -263,12 +263,12 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_triton_rope_npu",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_BELOW_THRESHOLD"
     },
     {
-      "id": "SRC0020",
+      "id": "lk020_9",
       "definition_id": 20,
       "name": "_softmax_single_block_forward_kernel__0020",
       "kernel_symbol": "_softmax_single_block_forward_kernel",
@@ -277,9 +277,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_softmax_single_block_forward_kernel__0020",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0021",
@@ -296,7 +296,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0022",
+      "id": "lk022_0",
       "definition_id": 22,
       "name": "_softmax_single_block_backward_kernel__0022",
       "kernel_symbol": "_softmax_single_block_backward_kernel",
@@ -305,9 +305,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_softmax_single_block_backward_kernel__0022",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0023",
@@ -352,7 +352,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0026",
+      "id": "lk026_9",
       "definition_id": 26,
       "name": "_tv_distance_kernel__0026",
       "kernel_symbol": "_tv_distance_kernel",
@@ -361,12 +361,12 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_tv_distance_kernel__0026",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0027",
+      "id": "lk027_0",
       "definition_id": 27,
       "name": "liger_cross_entropy_kernel",
       "kernel_symbol": "liger_cross_entropy_kernel",
@@ -375,9 +375,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/liger_cross_entropy_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "DyT_1024_beta1",
@@ -394,7 +394,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0029",
+      "id": "lk029_0",
       "definition_id": 29,
       "name": "_dyt_bwd_kernel",
       "kernel_symbol": "_dyt_bwd_kernel",
@@ -403,12 +403,12 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_dyt_bwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0030",
+      "id": "lk030_0",
       "definition_id": 30,
       "name": "embedding_forward_kernel__0030",
       "kernel_symbol": "embedding_forward_kernel",
@@ -417,12 +417,12 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/embedding_forward_kernel__0030",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0031",
+      "id": "lk031_0",
       "definition_id": 31,
       "name": "embedding_backward_kernel__0031",
       "kernel_symbol": "embedding_backward_kernel",
@@ -431,9 +431,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/embedding_backward_kernel__0031",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0032",
@@ -464,7 +464,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0034",
+      "id": "lk034_0",
       "definition_id": 34,
       "name": "_fused_add_rms_norm_backward_kernel",
       "kernel_symbol": "_fused_add_rms_norm_backward_kernel",
@@ -473,9 +473,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_fused_add_rms_norm_backward_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "lk035",
@@ -506,7 +506,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0037",
+      "id": "lk037_1",
       "definition_id": 37,
       "name": "_fused_neighborhood_attention_av_kernel",
       "kernel_symbol": "_fused_neighborhood_attention_av_kernel",
@@ -515,12 +515,12 @@
       "type": "cv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_fused_neighborhood_attention_av_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0038",
+      "id": "lk038_2",
       "definition_id": 38,
       "name": "_fused_neighborhood_attention_grad_qk_kernel",
       "kernel_symbol": "_fused_neighborhood_attention_grad_qk_kernel",
@@ -529,12 +529,12 @@
       "type": "cv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_fused_neighborhood_attention_grad_qk_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "UNDER_REVIEW"
     },
     {
-      "id": "SRC0039",
+      "id": "lk039_3",
       "definition_id": 39,
       "name": "_fused_neighborhood_attention_grad_k_kernel",
       "kernel_symbol": "_fused_neighborhood_attention_grad_k_kernel",
@@ -543,12 +543,12 @@
       "type": "cv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_fused_neighborhood_attention_grad_k_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "UNDER_REVIEW"
     },
     {
-      "id": "SRC0040",
+      "id": "lk040_4",
       "definition_id": 40,
       "name": "_fused_neighborhood_attention_grad_v_kernel",
       "kernel_symbol": "_fused_neighborhood_attention_grad_v_kernel",
@@ -557,9 +557,9 @@
       "type": "cv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_fused_neighborhood_attention_grad_v_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "UNDER_REVIEW"
     },
     {
       "id": "SRC0041",
@@ -730,7 +730,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0053",
+      "id": "lk053_2",
       "definition_id": 53,
       "name": "_layer_norm_backward_kernel__0053",
       "kernel_symbol": "_layer_norm_backward_kernel",
@@ -739,9 +739,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_layer_norm_backward_kernel__0053",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "lk054",
@@ -842,7 +842,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0061",
+      "id": "lk061_1",
       "definition_id": 61,
       "name": "_rms_norm_backward_kernel",
       "kernel_symbol": "_rms_norm_backward_kernel",
@@ -851,9 +851,9 @@
       "type": "vv",
       "repo": "LigerKernel",
       "path": "operators/liger_kernel/_rms_norm_backward_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "lk062",
@@ -1248,7 +1248,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0090",
+      "id": "gc019",
       "definition_id": 90,
       "name": "cross_entropy_fwd_kernel",
       "kernel_symbol": "cross_entropy_fwd_kernel",
@@ -1257,12 +1257,12 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/cross_entropy_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0091",
+      "id": "gc018",
       "definition_id": 91,
       "name": "cross_entropy_bwd_kernel",
       "kernel_symbol": "cross_entropy_bwd_kernel",
@@ -1271,12 +1271,12 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/cross_entropy_bwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0092",
+      "id": "gc020",
       "definition_id": 92,
       "name": "kl_div_kernel",
       "kernel_symbol": "kl_div_kernel",
@@ -1285,9 +1285,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/kl_div_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc021",
@@ -1318,7 +1318,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0095",
+      "id": "gc023",
       "definition_id": 95,
       "name": "cross_entropy_kernel",
       "kernel_symbol": "cross_entropy_kernel",
@@ -1327,9 +1327,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/cross_entropy_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc022",
@@ -1402,7 +1402,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0101",
+      "id": "gc029",
       "definition_id": 101,
       "name": "grpo_fwd_kernel",
       "kernel_symbol": "grpo_fwd_kernel",
@@ -1411,12 +1411,12 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/grpo_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0102",
+      "id": "gc028",
       "definition_id": 102,
       "name": "grpo_bwd_kernel",
       "kernel_symbol": "grpo_bwd_kernel",
@@ -1425,9 +1425,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/grpo_bwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc031",
@@ -1626,7 +1626,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0117",
+      "id": "gc038",
       "definition_id": 117,
       "name": "rotary_embedding_kernel",
       "kernel_symbol": "rotary_embedding_kernel",
@@ -1635,9 +1635,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/rotary_embedding_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc042",
@@ -1696,7 +1696,7 @@
       "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0122",
+      "id": "gc044",
       "definition_id": 122,
       "name": "chunk_abc_fwd_kernel_h",
       "kernel_symbol": "chunk_abc_fwd_kernel_h",
@@ -1705,12 +1705,12 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_abc_fwd_kernel_h",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0123",
+      "id": "gc055",
       "definition_id": 123,
       "name": "chunk_abc_fwd_kernel_intra_K",
       "kernel_symbol": "chunk_abc_fwd_kernel_intra_K",
@@ -1719,9 +1719,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_abc_fwd_kernel_intra_K",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0124",
@@ -1752,7 +1752,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0126",
+      "id": "gc046",
       "definition_id": 126,
       "name": "chunk_abc_fwd_kernel_V",
       "kernel_symbol": "chunk_abc_fwd_kernel_V",
@@ -1761,12 +1761,12 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_abc_fwd_kernel_V",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0127",
+      "id": "gc047",
       "definition_id": 127,
       "name": "chunk_abc_bwd_kernel_dh",
       "kernel_symbol": "chunk_abc_bwd_kernel_dh",
@@ -1775,9 +1775,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_abc_bwd_kernel_dh",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0128",
@@ -1794,7 +1794,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0129",
+      "id": "gc049",
       "definition_id": 129,
       "name": "chunk_abc_bwd_kernel_intra_V",
       "kernel_symbol": "chunk_abc_bwd_kernel_intra_V",
@@ -1803,9 +1803,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_abc_bwd_kernel_intra_V",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0130",
@@ -1836,7 +1836,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0132",
+      "id": "gc052",
       "definition_id": 132,
       "name": "chunk_abc_bwd_kernel_intra_KV",
       "kernel_symbol": "chunk_abc_bwd_kernel_intra_KV",
@@ -1845,9 +1845,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_abc_bwd_kernel_intra_KV",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0133",
@@ -1864,7 +1864,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0134",
+      "id": "gc054",
       "definition_id": 134,
       "name": "chunk_abc_bwd_kernel_rcum_intra",
       "kernel_symbol": "chunk_abc_bwd_kernel_rcum_intra",
@@ -1873,9 +1873,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_abc_bwd_kernel_rcum_intra",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0135",
@@ -2200,7 +2200,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0158",
+      "id": "fl023",
       "definition_id": 158,
       "name": "chunk_fwd_kernel_h_reduction__0158",
       "kernel_symbol": "chunk_fwd_kernel_h_reduction",
@@ -2209,9 +2209,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_fwd_kernel_h_reduction__0158",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0159",
@@ -2228,7 +2228,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0160",
+      "id": "gc064",
       "definition_id": 160,
       "name": "chunk_bwd_kernel_dh_reduction__0160",
       "kernel_symbol": "chunk_bwd_kernel_dh_reduction",
@@ -2237,9 +2237,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_bwd_kernel_dh_reduction__0160",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "fl024",
@@ -2256,7 +2256,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0162",
+      "id": "gc066",
       "definition_id": 162,
       "name": "chunk_fwd_kernel_h_reduction__0162",
       "kernel_symbol": "chunk_fwd_kernel_h_reduction",
@@ -2265,9 +2265,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_fwd_kernel_h_reduction__0162",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc067",
@@ -2284,7 +2284,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0164",
+      "id": "gc068",
       "definition_id": 164,
       "name": "chunk_bwd_kernel_dh_reduction__0164",
       "kernel_symbol": "chunk_bwd_kernel_dh_reduction",
@@ -2293,12 +2293,12 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_bwd_kernel_dh_reduction__0164",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0165",
+      "id": "fl025",
       "definition_id": 165,
       "name": "chunk_fwd_kernel_o__0165",
       "kernel_symbol": "chunk_fwd_kernel_o",
@@ -2307,9 +2307,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_fwd_kernel_o__0165",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0166",
@@ -2396,7 +2396,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0172",
+      "id": "fl031",
       "definition_id": 172,
       "name": "fused_recurrent_fwd_kernel__0172",
       "kernel_symbol": "fused_recurrent_fwd_kernel",
@@ -2405,9 +2405,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_fwd_kernel__0172",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0173",
@@ -2480,7 +2480,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0178",
+      "id": "gc071",
       "definition_id": 178,
       "name": "fused_recurrent_delta_rule_bwd_kernel",
       "kernel_symbol": "fused_recurrent_delta_rule_bwd_kernel",
@@ -2489,9 +2489,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_delta_rule_bwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0179",
@@ -2508,7 +2508,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0180",
+      "id": "fl036",
       "definition_id": 180,
       "name": "save_intra_chunk_attn",
       "kernel_symbol": "save_intra_chunk_attn",
@@ -2517,9 +2517,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/save_intra_chunk_attn",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0181",
@@ -2816,7 +2816,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0202",
+      "id": "fl052",
       "definition_id": 202,
       "name": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
       "kernel_symbol": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
@@ -2825,9 +2825,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_BELOW_THRESHOLD"
     },
     {
       "id": "SRC0203",
@@ -2872,7 +2872,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0206",
+      "id": "fl056",
       "definition_id": 206,
       "name": "chunk_oja_fwd_intra",
       "kernel_symbol": "chunk_oja_fwd_intra",
@@ -2881,9 +2881,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_oja_fwd_intra",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0207",
@@ -2914,7 +2914,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0209",
+      "id": "fl058",
       "definition_id": 209,
       "name": "chunk_oja_bwd_kernel_dv_o",
       "kernel_symbol": "chunk_oja_bwd_kernel_dv_o",
@@ -2923,12 +2923,12 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_oja_bwd_kernel_dv_o",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0210",
+      "id": "gc080",
       "definition_id": 210,
       "name": "fused_recurrent_oja_fwd_kernel",
       "kernel_symbol": "fused_recurrent_oja_fwd_kernel",
@@ -2937,9 +2937,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_oja_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0211",
@@ -3124,7 +3124,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0224",
+      "id": "gc086",
       "definition_id": 224,
       "name": "fused_recurrent_dplr_delta_rule_fwd_kernel",
       "kernel_symbol": "fused_recurrent_dplr_delta_rule_fwd_kernel",
@@ -3133,9 +3133,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_dplr_delta_rule_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0225",
@@ -3152,7 +3152,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0226",
+      "id": "gc087",
       "definition_id": 226,
       "name": "prepare_wy_repr_fwd_kernel_chunk32__0226",
       "kernel_symbol": "prepare_wy_repr_fwd_kernel_chunk32",
@@ -3161,9 +3161,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/prepare_wy_repr_fwd_kernel_chunk32__0226",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0227",
@@ -3250,7 +3250,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0233",
+      "id": "gc088",
       "definition_id": 233,
       "name": "fused_recurrent_bwd_kernel__0233",
       "kernel_symbol": "fused_recurrent_bwd_kernel",
@@ -3259,9 +3259,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_bwd_kernel__0233",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0234",
@@ -3418,7 +3418,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0245",
+      "id": "fl083",
       "definition_id": 245,
       "name": "chunk_gla_bwd_kernel_intra",
       "kernel_symbol": "chunk_gla_bwd_kernel_intra",
@@ -3427,9 +3427,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_gla_bwd_kernel_intra",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0246",
@@ -3474,7 +3474,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0249",
+      "id": "fl087",
       "definition_id": 249,
       "name": "chunk_gsa_fwd_k_kernel_inter",
       "kernel_symbol": "chunk_gsa_fwd_k_kernel_inter",
@@ -3483,12 +3483,12 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_gsa_fwd_k_kernel_inter",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0250",
+      "id": "fl088",
       "definition_id": 250,
       "name": "chunk_gsa_fwd_k_kernel_intra",
       "kernel_symbol": "chunk_gsa_fwd_k_kernel_intra",
@@ -3497,9 +3497,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_gsa_fwd_k_kernel_intra",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0251",
@@ -3530,7 +3530,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0253",
+      "id": "fl091",
       "definition_id": 253,
       "name": "chunk_gsa_bwd_k_kernel_intra_dvg",
       "kernel_symbol": "chunk_gsa_bwd_k_kernel_intra_dvg",
@@ -3539,12 +3539,12 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_gsa_bwd_k_kernel_intra_dvg",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0254",
+      "id": "gc091",
       "definition_id": 254,
       "name": "fused_recurrent_gsa_inference_kernel",
       "kernel_symbol": "fused_recurrent_gsa_inference_kernel",
@@ -3553,9 +3553,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_gsa_inference_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "fl092",
@@ -3572,7 +3572,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0256",
+      "id": "fl093",
       "definition_id": 256,
       "name": "chunk_hgrn_fwd_kernel_o",
       "kernel_symbol": "chunk_hgrn_fwd_kernel_o",
@@ -3581,9 +3581,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_hgrn_fwd_kernel_o",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "fl094",
@@ -3600,7 +3600,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0258",
+      "id": "fl095",
       "definition_id": 258,
       "name": "chunk_hgrn_bwd_kernel_o",
       "kernel_symbol": "chunk_hgrn_bwd_kernel_o",
@@ -3609,9 +3609,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_hgrn_bwd_kernel_o",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "fl096",
@@ -3712,7 +3712,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0266",
+      "id": "gc092",
       "definition_id": 266,
       "name": "chunk_kda_fwd_kernel_intra_token_parallel",
       "kernel_symbol": "chunk_kda_fwd_kernel_intra_token_parallel",
@@ -3721,12 +3721,12 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_kda_fwd_kernel_intra_token_parallel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0267",
+      "id": "fl103",
       "definition_id": 267,
       "name": "fused_recurrent_kda_fwd_kernel",
       "kernel_symbol": "fused_recurrent_kda_fwd_kernel",
@@ -3735,12 +3735,12 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_kda_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0268",
+      "id": "fl104",
       "definition_id": 268,
       "name": "kda_gate_fwd_kernel",
       "kernel_symbol": "kda_gate_fwd_kernel",
@@ -3749,9 +3749,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/kda_gate_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc093",
@@ -3866,7 +3866,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0277",
+      "id": "gc096",
       "definition_id": 277,
       "name": "copy_last_chunk_kernel",
       "kernel_symbol": "copy_last_chunk_kernel",
@@ -3875,9 +3875,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/copy_last_chunk_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0278",
@@ -4062,7 +4062,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0291",
+      "id": "gc098",
       "definition_id": 291,
       "name": "parallel_nsa_compression_fwd_kernel",
       "kernel_symbol": "parallel_nsa_compression_fwd_kernel",
@@ -4071,9 +4071,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/parallel_nsa_compression_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0292",
@@ -4104,7 +4104,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0294",
+      "id": "fl124",
       "definition_id": 294,
       "name": "parallel_nsa_kernel_topk",
       "kernel_symbol": "parallel_nsa_kernel_topk",
@@ -4113,9 +4113,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/parallel_nsa_kernel_topk",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0295",
@@ -4132,7 +4132,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0296",
+      "id": "gc100",
       "definition_id": 296,
       "name": "parallel_nsa_kernel_mask",
       "kernel_symbol": "parallel_nsa_kernel_mask",
@@ -4141,9 +4141,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/parallel_nsa_kernel_mask",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0297",
@@ -4356,7 +4356,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0312",
+      "id": "gc102",
       "definition_id": 312,
       "name": "fused_recurrent_rwkv4_forward_kernel",
       "kernel_symbol": "fused_recurrent_rwkv4_forward_kernel",
@@ -4365,12 +4365,12 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_rwkv4_forward_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0313",
+      "id": "gc101",
       "definition_id": 313,
       "name": "fused_recurrent_rwkv4_backward_kernel",
       "kernel_symbol": "fused_recurrent_rwkv4_backward_kernel",
@@ -4379,9 +4379,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_rwkv4_backward_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0314",
@@ -4468,7 +4468,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0320",
+      "id": "fl143",
       "definition_id": 320,
       "name": "chunk_rwkv6_bwd_kernel_intra",
       "kernel_symbol": "chunk_rwkv6_bwd_kernel_intra",
@@ -4477,9 +4477,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/chunk_rwkv6_bwd_kernel_intra",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0321",
@@ -4622,7 +4622,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0331",
+      "id": "gc114",
       "definition_id": 331,
       "name": "fused_addcmul_fwd_kernel",
       "kernel_symbol": "fused_addcmul_fwd_kernel",
@@ -4631,12 +4631,12 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_addcmul_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0332",
+      "id": "gc113",
       "definition_id": 332,
       "name": "addcmul_bwd_kernel1",
       "kernel_symbol": "addcmul_bwd_kernel1",
@@ -4645,9 +4645,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/addcmul_bwd_kernel1",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc117",
@@ -4706,7 +4706,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0337",
+      "id": "gc119",
       "definition_id": 337,
       "name": "fused_recurrent_rwkv7_fwd_kernel",
       "kernel_symbol": "fused_recurrent_rwkv7_fwd_kernel",
@@ -4715,9 +4715,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/fused_recurrent_rwkv7_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc121",
@@ -4748,7 +4748,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0340",
+      "id": "fl147",
       "definition_id": 340,
       "name": "parallel_simple_gla_fwd_kernel",
       "kernel_symbol": "parallel_simple_gla_fwd_kernel",
@@ -4757,9 +4757,9 @@
       "type": "cv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/parallel_simple_gla_fwd_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0341",
@@ -4958,7 +4958,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0355",
+      "id": "gc129",
       "definition_id": 355,
       "name": "prepare_position_ids_kernel",
       "kernel_symbol": "prepare_position_ids_kernel",
@@ -4967,9 +4967,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/prepare_position_ids_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0356",
@@ -5014,7 +5014,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0359",
+      "id": "gc133",
       "definition_id": 359,
       "name": "packunpack_sequence_kernel",
       "kernel_symbol": "packunpack_sequence_kernel",
@@ -5023,9 +5023,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/packunpack_sequence_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "gc134",
@@ -5084,7 +5084,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0364",
+      "id": "gc140",
       "definition_id": 364,
       "name": "solve_tril_16x16_kernel",
       "kernel_symbol": "solve_tril_16x16_kernel",
@@ -5093,9 +5093,9 @@
       "type": "vv",
       "repo": "flash-linear-attention",
       "path": "operators/flash_linear_attention/solve_tril_16x16_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0365",
@@ -5266,7 +5266,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0377",
+      "id": "sg010",
       "definition_id": 377,
       "name": "chunk_local_cumsum_scalar_kernel",
       "kernel_symbol": "chunk_local_cumsum_scalar_kernel",
@@ -5275,9 +5275,9 @@
       "type": "vv",
       "repo": "sgl-kernel-npu",
       "path": "operators/sgl_kernel_npu/chunk_local_cumsum_scalar_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "sg011",
@@ -5308,7 +5308,7 @@
       "validation": "BASELINE_VALIDATED"
     },
     {
-      "id": "SRC0380",
+      "id": "sg013_32_8_512_8",
       "definition_id": 380,
       "name": "fused_sigmoid_gating_delta_rule_update_npu_kernel",
       "kernel_symbol": "fused_sigmoid_gating_delta_rule_update_npu_kernel",
@@ -5317,9 +5317,9 @@
       "type": "vv",
       "repo": "sgl-kernel-npu",
       "path": "operators/sgl_kernel_npu/fused_sigmoid_gating_delta_rule_update_npu_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "l2",
@@ -5462,7 +5462,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0391",
+      "id": "sg024",
       "definition_id": 391,
       "name": "_causal_conv1d_update_kernel_npu_tiled",
       "kernel_symbol": "_causal_conv1d_update_kernel_npu_tiled",
@@ -5471,9 +5471,9 @@
       "type": "vv",
       "repo": "sgl-kernel-npu",
       "path": "operators/sgl_kernel_npu/_causal_conv1d_update_kernel_npu_tiled",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_BELOW_THRESHOLD"
     },
     {
       "id": "sg025",
@@ -5504,7 +5504,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0394",
+      "id": "sg027_1024_64_2_8",
       "definition_id": 394,
       "name": "_conv_state_rollback_kernel",
       "kernel_symbol": "_conv_state_rollback_kernel",
@@ -5513,9 +5513,9 @@
       "type": "vv",
       "repo": "sgl-kernel-npu",
       "path": "operators/sgl_kernel_npu/_conv_state_rollback_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0395",
@@ -5546,7 +5546,7 @@
       "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0397",
+      "id": "sg030_2048_128_8",
       "definition_id": 397,
       "name": "experts_compute_identity_kernel",
       "kernel_symbol": "experts_compute_identity_kernel",
@@ -5555,9 +5555,9 @@
       "type": "vv",
       "repo": "sgl-kernel-npu",
       "path": "operators/sgl_kernel_npu/experts_compute_identity_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "sg031",
@@ -5616,7 +5616,7 @@
       "validation": "HISTORICAL_ONLY"
     },
     {
-      "id": "SRC0402",
+      "id": "sg035_56_8_8",
       "definition_id": 402,
       "name": "l1_norm_kernel",
       "kernel_symbol": "l1_norm_kernel",
@@ -5625,9 +5625,9 @@
       "type": "vv",
       "repo": "sgl-kernel-npu",
       "path": "operators/sgl_kernel_npu/l1_norm_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "sg036",
@@ -5756,7 +5756,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0412",
+      "id": "sg045_56_128_4",
       "definition_id": 412,
       "name": "_split_qkv_and_compute_local_qk_var_kernel",
       "kernel_symbol": "_split_qkv_and_compute_local_qk_var_kernel",
@@ -5765,9 +5765,9 @@
       "type": "vv",
       "repo": "sgl-kernel-npu",
       "path": "operators/sgl_kernel_npu/_split_qkv_and_compute_local_qk_var_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0413",
@@ -5882,7 +5882,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0421",
+      "id": "vl006_56_4096_8",
       "definition_id": 421,
       "name": "token_bin_counts_and_mask_kernel",
       "kernel_symbol": "token_bin_counts_and_mask_kernel",
@@ -5891,9 +5891,9 @@
       "type": "vv",
       "repo": "vllm-ascend",
       "path": "operators/vllm_ascend/token_bin_counts_and_mask_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0422",
@@ -5966,7 +5966,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0427",
+      "id": "vl012",
       "definition_id": 427,
       "name": "chunk_local_cumsum_scalar_kernel",
       "kernel_symbol": "chunk_local_cumsum_scalar_kernel",
@@ -5975,9 +5975,9 @@
       "type": "vv",
       "repo": "vllm-ascend",
       "path": "operators/vllm_ascend/chunk_local_cumsum_scalar_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0428",
@@ -6022,7 +6022,7 @@
       "validation": "PAIRED_MIXED"
     },
     {
-      "id": "SRC0431",
+      "id": "vl016_32_8_512_8",
       "definition_id": 431,
       "name": "fused_sigmoid_gating_delta_rule_update_kernel",
       "kernel_symbol": "fused_sigmoid_gating_delta_rule_update_kernel",
@@ -6031,9 +6031,9 @@
       "type": "vv",
       "repo": "vllm-ascend",
       "path": "operators/vllm_ascend/fused_sigmoid_gating_delta_rule_update_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0432",
@@ -6120,7 +6120,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0438",
+      "id": "vl023_14336_8",
       "definition_id": 438,
       "name": "_build_final_chunk_indices_kernel",
       "kernel_symbol": "_build_final_chunk_indices_kernel",
@@ -6129,12 +6129,12 @@
       "type": "vv",
       "repo": "vllm-ascend",
       "path": "operators/vllm_ascend/_build_final_chunk_indices_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
-      "id": "SRC0439",
+      "id": "vl024",
       "definition_id": 439,
       "name": "_layer_norm_fwd_1pass_kernel_npu",
       "kernel_symbol": "_layer_norm_fwd_1pass_kernel_npu",
@@ -6143,9 +6143,9 @@
       "type": "vv",
       "repo": "vllm-ascend",
       "path": "operators/vllm_ascend/_layer_norm_fwd_1pass_kernel_npu",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0440",
@@ -6400,7 +6400,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0458",
+      "id": "vl043_1x64_16_8_pid",
       "definition_id": 458,
       "name": "triton_rms_kernel",
       "kernel_symbol": "triton_rms_kernel",
@@ -6409,9 +6409,9 @@
       "type": "vv",
       "repo": "vllm-ascend",
       "path": "operators/vllm_ascend/triton_rms_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0459",
@@ -6442,7 +6442,7 @@
       "validation": "SOURCE_ONLY"
     },
     {
-      "id": "SRC0461",
+      "id": "vl046_217_8",
       "definition_id": 461,
       "name": "prepare_inputs_padded_kernel",
       "kernel_symbol": "prepare_inputs_padded_kernel",
@@ -6451,9 +6451,9 @@
       "type": "vv",
       "repo": "vllm-ascend",
       "path": "operators/vllm_ascend/prepare_inputs_padded_kernel",
-      "implementation": "source_archive",
-      "runner": null,
-      "validation": "SOURCE_ONLY"
+      "implementation": "manual_ttir_pair",
+      "runner": "ttir",
+      "validation": "PAIRED_VALIDATED"
     },
     {
       "id": "SRC0462",

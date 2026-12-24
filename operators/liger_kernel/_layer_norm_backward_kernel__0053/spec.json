@@ -1,0 +1,135 @@
+{
+  "order": [
+    "X_ptr",
+    "stride_x",
+    "W_ptr",
+    "Mean_ptr",
+    "stride_mean",
+    "RSTD_ptr",
+    "stride_rstd",
+    "DX_ptr",
+    "stride_dx",
+    "DW_ptr",
+    "stride_dw",
+    "DB_ptr",
+    "stride_db",
+    "DY_ptr",
+    "stride_dy",
+    "n_rows",
+    "n_cols",
+    "rows_per_program",
+    "BLOCK_SIZE"
+  ],
+  "args": {
+    "X_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "stride_x": 64,
+    "W_ptr": {
+      "shape": [
+        64
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "Mean_ptr": {
+      "shape": [
+        56
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "stride_mean": 1,
+    "RSTD_ptr": {
+      "shape": [
+        56
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "stride_rstd": 1,
+    "DX_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "stride_dx": 64,
+    "DW_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "stride_dw": 64,
+    "DB_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "stride_db": 64,
+    "DY_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "stride_dy": 64,
+    "n_rows": 56,
+    "n_cols": 64,
+    "rows_per_program": 1,
+    "BLOCK_SIZE": 64
+  },
+  "options": {
+    "num_warps": 4
+  },
+  "writes": [
+    "DX_ptr",
+    "DW_ptr",
+    "DB_ptr"
+  ],
+  "seed": 2901
+}

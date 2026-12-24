@@ -1,0 +1,250 @@
+{
+  "record": {
+    "case": "vl043_112_8_8",
+    "id": 458,
+    "repo": "vllm-ascend",
+    "kernel": "triton_rms_kernel",
+    "kind": "VV",
+    "grid": [
+      56,
+      1,
+      1
+    ],
+    "merged_grid": [
+      7,
+      1,
+      1
+    ],
+    "review": "沿 X 合并 8 个行块，保持每行 RMS 归约的范围和精度，归一化维度不变。",
+    "mode_change": null,
+    "f1": {
+      "sha256": "dd695bc2e70f917216c66b6766c52491de3bf3c32fc3fb85186bc6b5086fc0f9",
+      "original_sha256": "2a48e5d6119e39ceffb82629b652160a9fd35556877056cbcb15431abad67982",
+      "binary_sha256": "f40bf9d88557ec8871e1f5278d8a4946dbf09a06d4a4d2d660ab3fa8f6bbce65"
+    },
+    "merged": {
+      "sha256": "d172e0c9ba186337e26fcb317391c134d6d6cabdbcbe97430ff8e86074e2a608",
+      "original_sha256": "0635fb6df9a71934178941737a7ce3f587a2a64e71ebc1b1094614bc70162720",
+      "binary_sha256": "ee154914a718a6921b8df7d2317d6a41dbe483f804dc0d441ec30336548a7b1f"
+    },
+    "recompiled_binary_sha256": "f40bf9d88557ec8871e1f5278d8a4946dbf09a06d4a4d2d660ab3fa8f6bbce65",
+    "spec_sha256": "bf95427da723c2f546ba8b3fdb7db884d8fdc84f11e6db7fa97b4e471e7aa16d",
+    "timings_sha256": "da938f9d2e98cf5167c9c4ac8975a6b867d956bd2779033ffa599b204dede603",
+    "speedup": 1.7899348937315036,
+    "passed_pairs": 10
+  },
+  "seeds": [
+    {
+      "seed": 20213,
+      "input_tag": "vl043_112_8_8",
+      "physical_card": "0",
+      "profiler_sha256": "ac94f0d3510a49b6a87537fcc2acde0eeade7792399ecf4bd0055ade8c730b54",
+      "report_sha256": "79ba71627ff4b028b4dafc9694cf8f9b44b99923f8a7f9096005b9f81dfa6b0c",
+      "binary_sha256": {
+        "f1": "f40bf9d88557ec8871e1f5278d8a4946dbf09a06d4a4d2d660ab3fa8f6bbce65",
+        "noop": "f40bf9d88557ec8871e1f5278d8a4946dbf09a06d4a4d2d660ab3fa8f6bbce65",
+        "merged": "ee154914a718a6921b8df7d2317d6a41dbe483f804dc0d441ec30336548a7b1f"
+      },
+      "outputs": {
+        "norm_output_ptr": "469edc58461565af665956b6a5def678e86b7e11ec181ed37e2382603a1295d8"
+      },
+      "differences": {},
+      "independent": {
+        "max_abs": 1.901843771356937e-07
+      },
+      "group_medians_us": {
+        "f1": [
+          2.292,
+          2.3585,
+          2.3615000000000004,
+          2.3869999999999996,
+          2.364,
+          2.2835,
+          2.368,
+          2.2664999999999997,
+          2.377,
+          2.2874999999999996
+        ],
+        "noop": [
+          2.2975000000000003,
+          2.357,
+          2.408,
+          2.363,
+          2.3890000000000002,
+          2.2695,
+          2.335,
+          2.2545,
+          2.3579999999999997,
+          2.266
+        ],
+        "merged": [
+          1.326,
+          1.3014999999999999,
+          1.323,
+          1.33,
+          1.319,
+          1.3345,
+          1.3319999999999999,
+          1.3205,
+          1.3210000000000002,
+          1.3435000000000001
+        ]
+      },
+      "f1_speedup": 1.7813681027966743,
+      "noop_speedup": 1.7648473661631559,
+      "passing_groups": 10
+    },
+    {
+      "seed": 20215,
+      "input_tag": "vl043_112_8_8",
+      "physical_card": "0",
+      "profiler_sha256": "e3e8e8fd86b1ba60213b53057e16e2e2a03b9d7d8f8f26df5ce4773ac1557302",
+      "report_sha256": "2ddbbea38665f613b48ee2384ff59b7e58ff5065bc4cf3a0e27c3218909b51b5",
+      "binary_sha256": {
+        "f1": "f40bf9d88557ec8871e1f5278d8a4946dbf09a06d4a4d2d660ab3fa8f6bbce65",
+        "noop": "f40bf9d88557ec8871e1f5278d8a4946dbf09a06d4a4d2d660ab3fa8f6bbce65",
+        "merged": "ee154914a718a6921b8df7d2317d6a41dbe483f804dc0d441ec30336548a7b1f"
+      },
+      "outputs": {
+        "norm_output_ptr": "d25c8d38dbfef9b81411bbad90fef2ae6df5cfe24abd2f60bfaee660143ca1da"
+      },
+      "differences": {},
+      "independent": {
+        "max_abs": 1.7138878538602853e-07
+      },
+      "group_medians_us": {
+        "f1": [
+          2.3484999999999996,
+          2.2855,
+          2.3964999999999996,
+          2.325,
+          2.387,
+          2.3825,
+          2.3725,
+          2.3685,
+          2.391,
+          2.343
+        ],
+        "noop": [
+          2.3625,
+          2.2794999999999996,
+          2.3645,
+          2.2725,
+          2.3920000000000003,
+          2.363,
+          2.3605,
+          2.334,
+          2.3434999999999997,
+          2.2865
+        ],
+        "merged": [
+          1.3265,
+          1.3075,
+          1.331,
+          1.3455,
+          1.315,
+          1.3275000000000001,
+          1.3185,
+          1.3399999999999999,
+          1.313,
+          1.3125
+        ]
+      },
+      "f1_speedup": 1.7899348937315036,
+      "noop_speedup": 1.778260755757604,
+      "passing_groups": 10
+    }
+  ],
+  "replay": {
+    "case": "vl043_112_8_8",
+    "status": "below_threshold",
+    "mode": "paired",
+    "complete": true,
+    "quiet": true,
+    "device": "Ascend950PR_9579",
+    "peak_usage_pct": 0,
+    "binaries": {
+      "f1": "f40bf9d88557ec8871e1f5278d8a4946dbf09a06d4a4d2d660ab3fa8f6bbce65",
+      "noop": "f40bf9d88557ec8871e1f5278d8a4946dbf09a06d4a4d2d660ab3fa8f6bbce65",
+      "merged": "ee154914a718a6921b8df7d2317d6a41dbe483f804dc0d441ec30336548a7b1f"
+    },
+    "script_sha256": "32105e48febebe3a48c5c1e08e2ae4a964c8048bcbe65f32eb2f1f363089281a",
+    "profiler_sha256": "3cfcde5b7dc092adfbfefc4d0cf6614336500a3599bbbfb4e21316635d5b24ed",
+    "result": {
+      "speedup": 1.4973736528054666,
+      "replay_speedup": 1.5156324995416472,
+      "pairs": [
+        1.4651162790697678,
+        1.4898710865561695,
+        1.51440329218107,
+        1.50657153586181,
+        1.4782122905027935,
+        1.4447695683979518,
+        1.5286032689450222,
+        1.5312732688011912,
+        1.504876219054764,
+        1.440592271578187
+      ],
+      "threshold": 1.5,
+      "passed": false,
+      "same_binary": true,
+      "times_us": {
+        "f1": [
+          1.9845000000000002,
+          2.0225,
+          2.024,
+          2.0060000000000002,
+          1.9845000000000002,
+          1.975,
+          2.0575,
+          2.0564999999999998,
+          2.0060000000000002,
+          1.9945
+        ],
+        "merged": [
+          1.3544999999999998,
+          1.3575,
+          1.3365,
+          1.3315000000000001,
+          1.3425,
+          1.367,
+          1.346,
+          1.343,
+          1.333,
+          1.3845
+        ],
+        "noop": [
+          1.996,
+          2.056,
+          2.0505,
+          2.021,
+          2.0454999999999997,
+          1.9735,
+          2.0415,
+          2.0324999999999998,
+          2.0315000000000003,
+          2.041
+        ]
+      },
+      "status": "below_threshold"
+    },
+    "physical_card": "0",
+    "fp64": {
+      "f1": {
+        "norm_output_ptr": {
+          "max_abs": 1.7138878538602853e-07
+        }
+      },
+      "noop": {
+        "norm_output_ptr": {
+          "max_abs": 1.7138878538602853e-07
+        }
+      },
+      "merged": {
+        "norm_output_ptr": {
+          "max_abs": 1.7138878538602853e-07
+        }
+      }
+    }
+  }
+}

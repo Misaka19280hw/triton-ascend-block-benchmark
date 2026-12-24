@@ -1,0 +1,14 @@
+{
+  "case": "lk022_0",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.8014142089493101,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个相邻行的 softmax 反向计算。保留原仓 Ascend 实现选择的 256 列分块和 64 个有效列的掩码。56 个原始逻辑 PID 分成 7 组，每行独立归约。直接调用 Ascend 源文件中的内核定义。",
+  "mode_change": null
+}

@@ -1,0 +1,14 @@
+{
+  "case": "vl043_1x64_16_8_pid",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.925048441847713,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个行块。保留原来的 56 个逻辑 PID，每个负责 2 行，原有循环上界、行掩码和 16 列 RMS 归约不变。测试输入为 [1,64,16]。",
+  "mode_change": null
+}

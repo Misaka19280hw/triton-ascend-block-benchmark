@@ -1,0 +1,14 @@
+{
+  "case": "vl016_32_8_512_8",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.9710457123604774,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 合并 8 个 V 块。保留原始门控、有效和无效状态索引及递推。每次启动前还原状态。",
+  "mode_change": null
+}

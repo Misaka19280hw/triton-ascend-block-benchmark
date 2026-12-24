@@ -1,0 +1,281 @@
+{
+  "order": [
+    "q",
+    "k",
+    "v",
+    "a",
+    "b",
+    "ha",
+    "dht",
+    "dh0",
+    "do",
+    "dq",
+    "dk",
+    "dv",
+    "da",
+    "db",
+    "dha",
+    "h0",
+    "scale",
+    "cu_seqlens",
+    "B",
+    "H",
+    "T",
+    "K",
+    "V",
+    "BK",
+    "BV",
+    "USE_INITIAL_STATE",
+    "USE_DH0",
+    "USE_DHT",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        16,
+        32,
+        2
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        64,
+        2,
+        1
+      ]
+    },
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        16,
+        32,
+        2
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        64,
+        2,
+        1
+      ]
+    },
+    "v": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        16,
+        32,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        4096,
+        256,
+        8,
+        1
+      ]
+    },
+    "a": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        16,
+        32,
+        2
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        64,
+        2,
+        1
+      ]
+    },
+    "b": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        16,
+        32,
+        2
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        64,
+        2,
+        1
+      ]
+    },
+    "ha": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        16,
+        32,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        4096,
+        256,
+        8,
+        1
+      ]
+    },
+    "dht": null,
+    "dh0": null,
+    "do": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        16,
+        32,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        4096,
+        256,
+        8,
+        1
+      ]
+    },
+    "dq": {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        56,
+        16,
+        32,
+        2
+      ],
+      "storage_offset": 0,
+      "stride": [
+        57344,
+        1024,
+        64,
+        2,
+        1
+      ]
+    },
+    "dk": {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        56,
+        16,
+        32,
+        2
+      ],
+      "storage_offset": 0,
+      "stride": [
+        57344,
+        1024,
+        64,
+        2,
+        1
+      ]
+    },
+    "dv": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        16,
+        32,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        4096,
+        256,
+        8,
+        1
+      ]
+    },
+    "da": {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        56,
+        16,
+        32,
+        2
+      ],
+      "storage_offset": 0,
+      "stride": [
+        57344,
+        1024,
+        64,
+        2,
+        1
+      ]
+    },
+    "db": {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        56,
+        16,
+        32,
+        2
+      ],
+      "storage_offset": 0,
+      "stride": [
+        57344,
+        1024,
+        64,
+        2,
+        1
+      ]
+    },
+    "dha": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        16,
+        32,
+        8
+      ],
+      "storage_offset": 0,
+      "stride": [
+        4096,
+        256,
+        8,
+        1
+      ]
+    },
+    "h0": null,
+    "scale": 0.7071067811865476,
+    "cu_seqlens": null,
+    "B": 56,
+    "H": 32,
+    "T": 16,
+    "K": 2,
+    "V": 8,
+    "BK": 2,
+    "BV": 8,
+    "USE_INITIAL_STATE": false,
+    "USE_DH0": false,
+    "USE_DHT": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 4,
+    "num_stages": 2,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dq",
+    "dk",
+    "dv",
+    "da",
+    "db",
+    "dha"
+  ],
+  "seed": 21373
+}

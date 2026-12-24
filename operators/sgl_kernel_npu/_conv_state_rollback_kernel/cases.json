@@ -1,4 +1,69 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "sg027_1024_64_2_8",
+      "suite": "other",
+      "spec": "spec.json",
+      "seed": 20215,
+      "tensors": {
+        "conv_states_ptr": {
+          "shape": [
+            2,
+            1024,
+            5,
+            64
+          ],
+          "stride": [
+            327680,
+            320,
+            64,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "storage_offset": 0
+        },
+        "state_indices_ptr": {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.int32",
+          "storage_offset": 0
+        },
+        "step_indices_ptr": {
+          "shape": [
+            1024
+          ],
+          "stride": [
+            1
+          ],
+          "dtype": "torch.int32",
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "conv_states_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          1024,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          128,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

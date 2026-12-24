@@ -1,0 +1,155 @@
+{
+  "order": [
+    "w_ptr",
+    "w_s_c",
+    "u_ptr",
+    "u_s_c",
+    "k_ptr",
+    "k_s_b",
+    "k_s_t",
+    "k_s_c",
+    "v_ptr",
+    "v_s_b",
+    "v_s_t",
+    "v_s_c",
+    "state_ptr",
+    "state_s_b",
+    "state_s_abe",
+    "state_s_c",
+    "wkv_ptr",
+    "wkv_s_b",
+    "wkv_s_t",
+    "wkv_s_c",
+    "state_out_ptr",
+    "state_out_s_b",
+    "state_out_s_abe",
+    "state_out_s_t",
+    "state_out_s_c",
+    "chans",
+    "tsz",
+    "BLOCK_SIZE_C"
+  ],
+  "args": {
+    "w_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "w_s_c": 1,
+    "u_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "u_s_c": 1,
+    "k_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        128,
+        1
+      ]
+    },
+    "k_s_b": 1024,
+    "k_s_t": 128,
+    "k_s_c": 1,
+    "v_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        128,
+        1
+      ]
+    },
+    "v_s_b": 1024,
+    "v_s_t": 128,
+    "v_s_c": 1,
+    "state_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        3,
+        1,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        384,
+        128,
+        128,
+        1
+      ]
+    },
+    "state_s_b": 384,
+    "state_s_abe": 128,
+    "state_s_c": 1,
+    "wkv_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1024,
+        128,
+        1
+      ]
+    },
+    "wkv_s_b": 1024,
+    "wkv_s_t": 128,
+    "wkv_s_c": 1,
+    "state_out_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        256,
+        3,
+        8,
+        128
+      ],
+      "storage_offset": 0,
+      "stride": [
+        3072,
+        1024,
+        128,
+        1
+      ]
+    },
+    "state_out_s_b": 3072,
+    "state_out_s_abe": 1024,
+    "state_out_s_t": 128,
+    "state_out_s_c": 1,
+    "chans": 128,
+    "tsz": 8,
+    "BLOCK_SIZE_C": 128
+  },
+  "options": {},
+  "writes": [
+    "wkv_ptr",
+    "state_out_ptr"
+  ],
+  "seed": 21125
+}

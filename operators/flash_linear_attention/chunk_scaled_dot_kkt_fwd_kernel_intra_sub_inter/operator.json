@@ -1,5 +1,5 @@
 {
-  "id": "SRC0202",
+  "id": "fl052",
   "definition_id": 202,
   "name": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
   "kernel_symbol": "chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
@@ -8,9 +8,9 @@
   "type": "cv",
   "repo": "flash-linear-attention",
   "path": "operators/flash_linear_attention/chunk_scaled_dot_kkt_fwd_kernel_intra_sub_inter",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_BELOW_THRESHOLD",
   "source": {
     "repository": "TritonAscendTest/flash-linear-attention",
     "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
@@ -21,6 +21,20 @@
     "sha256": "b30627cf8758d98f291fa78c591c6bbb15a49ef9efc89d45880c2805085aa61e",
     "repository_license": "MIT"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "65d1e052d844e58d2cc07e595d45c3bb9420dcfcf03096b48254e990552a13af",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "fp16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

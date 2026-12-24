@@ -1,5 +1,5 @@
 {
-  "id": "SRC0210",
+  "id": "gc080",
   "definition_id": 210,
   "name": "fused_recurrent_oja_fwd_kernel",
   "kernel_symbol": "fused_recurrent_oja_fwd_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "flash-linear-attention",
   "path": "operators/flash_linear_attention/fused_recurrent_oja_fwd_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/flash-linear-attention",
     "revision": "5752e83ce7e469cfc0a3145bf20d3c902b716d48",
@@ -21,6 +21,20 @@
     "sha256": "b761ed496c2bd4e1df6c52b3316665fe5c4baada829c6ac621a17a6a63b994a7",
     "repository_license": "MIT"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "6b7d077d3d6c4954c79e2be9ac476940ee1f3252652352c8cc6d0d95352eac77",
+    "preserve_decorators": false,
+    "fixed_launch": true,
+    "precision_suite": "bf16"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

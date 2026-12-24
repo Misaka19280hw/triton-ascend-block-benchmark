@@ -1,4 +1,234 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc113",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 20006,
+      "tensors": {
+        "ixr": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            64,
+            64,
+            1
+          ]
+        },
+        "ixw": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            64,
+            64,
+            1
+          ]
+        },
+        "ixk": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            64,
+            64,
+            1
+          ]
+        },
+        "ixv": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            64,
+            64,
+            1
+          ]
+        },
+        "ixa": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            64,
+            64,
+            1
+          ]
+        },
+        "ixg": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            1,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            64,
+            64,
+            1
+          ]
+        },
+        "dxr": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            1024,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            64,
+            1
+          ]
+        },
+        "dxw": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            1024,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            64,
+            1
+          ]
+        },
+        "dxk": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            1024,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            64,
+            1
+          ]
+        },
+        "dxv": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            1024,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            64,
+            1
+          ]
+        },
+        "dxa": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            1024,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            64,
+            1
+          ]
+        },
+        "dxg": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            1024,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            64,
+            1
+          ]
+        },
+        "ghidden": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            1024,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            64,
+            1
+          ]
+        },
+        "gx": {
+          "dtype": "torch.float32",
+          "shape": [
+            8,
+            1024,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            65536,
+            64,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "gx",
+        "ghidden"
+      ],
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          8,
+          128,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          8,
+          32,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

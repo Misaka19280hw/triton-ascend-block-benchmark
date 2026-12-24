@@ -1,5 +1,5 @@
 {
-  "id": "SRC0461",
+  "id": "vl046_217_8",
   "definition_id": 461,
   "name": "prepare_inputs_padded_kernel",
   "kernel_symbol": "prepare_inputs_padded_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "vllm-ascend",
   "path": "operators/vllm_ascend/prepare_inputs_padded_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/vllm-ascend",
     "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
@@ -21,6 +21,20 @@
     "sha256": "248f67eda8e386dcae1e991772553b54fa17a76ef4824c9ec481cdf41f17ea86",
     "repository_license": "Apache-2.0"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "f1b6d1be5416150f5e0b5dca56462088290249c00c94e02efd50184f54488379",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "other"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

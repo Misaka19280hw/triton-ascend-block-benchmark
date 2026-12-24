@@ -1,0 +1,14 @@
+{
+  "case": "fl058",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.421344511261396,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "Gated Oja 沿 X 合并四个相邻的 64 列 V 块。保留原来的 16 行子块、因果掩码、矩阵乘的收缩维和门控计算。独立核对 dv2 和 dg。",
+  "mode_change": null
+}

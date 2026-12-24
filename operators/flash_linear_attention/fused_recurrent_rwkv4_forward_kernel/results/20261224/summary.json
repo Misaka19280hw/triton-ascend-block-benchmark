@@ -1,0 +1,14 @@
+{
+  "case": "gc102",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.358025422037251,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个 batch，保持 RWKV4 正向时间循环及每一步状态写回。",
+  "mode_change": null
+}

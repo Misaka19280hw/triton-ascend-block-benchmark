@@ -1,0 +1,14 @@
+{
+  "case": "gc080",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.9557204694230417,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 合并同一 batch 的 8 个头。保持 4 步递推、各头的 8×8 独立状态与归约宽度，检查输出 o 和末状态 ht。",
+  "mode_change": null
+}

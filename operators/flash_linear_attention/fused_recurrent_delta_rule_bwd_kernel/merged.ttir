@@ -1,0 +1,812 @@
+#loc = loc("gc071.py":5:0)
+#loc1 = loc(unknown)
+#loc99 = loc("gc071.py":74:22)
+#loc103 = loc("gc071.py":75:22)
+#loc105 = loc("gc071.py":77:58)
+#loc148 = loc("gc071.py":126:23)
+#loc167 = loc("gc071.py":140:21)
+#loc179 = loc("q"(#loc))
+#loc180 = loc("k"(#loc))
+#loc181 = loc("v"(#loc))
+#loc182 = loc("beta"(#loc))
+#loc183 = loc("h0"(#loc))
+#loc184 = loc("dh0"(#loc))
+#loc185 = loc("dht"(#loc))
+#loc186 = loc("do"(#loc))
+#loc187 = loc("dq"(#loc))
+#loc188 = loc("dk"(#loc))
+#loc189 = loc("dv"(#loc))
+#loc190 = loc("db"(#loc))
+#loc191 = loc("scale"(#loc))
+#loc192 = loc("T"(#loc))
+#loc283 = loc("b_dk"(#loc99))
+#loc286 = loc("b_dv"(#loc103))
+#loc288 = loc("b_db"(#loc105))
+#loc322 = loc("b_dk"(#loc148))
+#loc339 = loc("d_q"(#loc167))
+#loc349 = loc(callsite(#loc1 at #loc283))
+#loc351 = loc(callsite(#loc1 at #loc286))
+#loc353 = loc(callsite(#loc1 at #loc288))
+#loc356 = loc(callsite(#loc1 at #loc322))
+#loc358 = loc(callsite(#loc1 at #loc339))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @fused_recurrent_delta_rule_bwd_kernel(%q: !tt.ptr<f16> loc("q"(#loc)), %k: !tt.ptr<f16> loc("k"(#loc)), %v: !tt.ptr<f16> loc("v"(#loc)), %beta: !tt.ptr<f16> loc("beta"(#loc)), %h0: !tt.ptr<f32> loc("h0"(#loc)), %dh0: !tt.ptr<f32> loc("dh0"(#loc)), %dht: !tt.ptr<f32> loc("dht"(#loc)), %do: !tt.ptr<f16> loc("do"(#loc)), %dq: !tt.ptr<f16> loc("dq"(#loc)), %dk: !tt.ptr<f16> loc("dk"(#loc)), %dv: !tt.ptr<f16> loc("dv"(#loc)), %db: !tt.ptr<f16> loc("db"(#loc)), %scale: f32 loc("scale"(#loc)), %T: i32 loc("T"(#loc))) attributes {noinline = false} {
+    %c-16_i32 = arith.constant -16 : i32 loc(#loc1)
+    %cst = arith.constant dense<-128> : tensor<8xi32> loc(#loc1)
+    %cst_0 = arith.constant dense<0.000000e+00> : tensor<8xf16> loc(#loc1)
+    %c0_i32 = arith.constant 0 : i32 loc(#loc1)
+    %cst_1 = arith.constant dense<0.000000e+00> : tensor<8x8xf32> loc(#loc1)
+    %c64_i32 = arith.constant 64 : i32 loc(#loc1)
+    %c128_i32 = arith.constant 128 : i32 loc(#loc1)
+    %cst_2 = arith.constant dense<128> : tensor<8xi32> loc(#loc1)
+    %cst_3 = arith.constant dense<8> : tensor<8x1xi32> loc(#loc1)
+    %c1_i32 = arith.constant 1 : i32 loc(#loc1)
+    %cst_4 = arith.constant dense<8> : tensor<8xi32> loc(#loc1)
+    %c8_i32 = arith.constant 8 : i32 loc(#loc1)
+    %c28_i32 = arith.constant 28 : i32 loc(#loc1)
+    %c16_i32 = arith.constant 16 : i32 loc(#loc1)
+    %0 = tt.get_program_id x : i32 loc(#loc2)
+    %1 = tt.get_program_id y : i32 loc(#loc3)
+    %lpPid = tt.get_program_id z : i32 loc(#loc4)
+    %lpFactor = arith.constant 16 : i32
+    %lpBase = arith.muli %lpPid, %lpFactor : i32
+    %lpOffsets = tt.make_range {end = 16 : i32, start = 0 : i32} : tensor<16xi32>
+    %lp1 = tt.splat %lpBase : i32 -> tensor<16xi32>
+    %2 = arith.addi %lp1, %lpOffsets : tensor<16xi32>
+    %lp2 = tt.splat %c16_i32 : i32 -> tensor<16xi32>
+    %3 = arith.divsi %2, %lp2 : tensor<16xi32> loc(#loc5)
+    %lp3 = tt.splat %c16_i32 : i32 -> tensor<16xi32>
+    %4 = arith.remsi %2, %lp3 : tensor<16xi32> loc(#loc6)
+    %lp4 = tt.splat %T : i32 -> tensor<16xi32>
+    %5 = arith.muli %3, %lp4 : tensor<16xi32> loc(#loc7)
+    %all = arith.muli %T, %c28_i32 : i32 loc(#loc193)
+    %mask_k = arith.muli %1, %c8_i32 : i32 loc(#loc194)
+    %mask_k_5 = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32> loc(#loc195)
+    %mask_k_6 = tt.splat %mask_k : i32 -> tensor<8xi32> loc(#loc196)
+    %mask_k_7 = arith.addi %mask_k_6, %mask_k_5 : tensor<8xi32> loc(#loc196)
+    %mask_k_8 = arith.cmpi slt, %mask_k_7, %cst_4 : tensor<8xi32> loc(#loc197)
+    %mask_v = arith.muli %0, %c8_i32 : i32 loc(#loc198)
+    %mask_v_9 = tt.splat %mask_v : i32 -> tensor<8xi32> loc(#loc199)
+    %mask_v_10 = arith.addi %mask_v_9, %mask_k_5 : tensor<8xi32> loc(#loc199)
+    %mask_v_11 = arith.cmpi slt, %mask_v_10, %cst_4 : tensor<8xi32> loc(#loc200)
+    %lp5 = tt.splat %c16_i32 : i32 -> tensor<16xi32>
+    %p_q = arith.muli %5, %lp5 : tensor<16xi32> loc(#loc201)
+    %p_q_12 = arith.addi %p_q, %4 : tensor<16xi32> loc(#loc202)
+    %lp6 = tt.splat %c8_i32 : i32 -> tensor<16xi32>
+    %p_q_13 = arith.muli %p_q_12, %lp6 : tensor<16xi32> loc(#loc203)
+    %lp7 = tt.splat %q : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_q_14 = tt.addptr %lp7, %p_q_13 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc204)
+    %lp8 = tt.splat %mask_k : i32 -> tensor<16xi32>
+    %p_q_15 = tt.addptr %p_q_14, %lp8 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc205)
+    %lp9 = tt.expand_dims %p_q_15 {axis = 1 : i32} : tensor<16x!tt.ptr<f16>> -> tensor<16x1x!tt.ptr<f16>>
+    %p_q_16 = tt.broadcast %lp9 : tensor<16x1x!tt.ptr<f16>> -> tensor<16x8x!tt.ptr<f16>> loc(#loc206)
+    %lp11 = tt.expand_dims %mask_k_5 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp10 = tt.broadcast %lp11 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_q_17 = tt.addptr %p_q_16, %lp10 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc206)
+    %p_q_18 = arith.subi %T, %c1_i32 : i32 loc(#loc207)
+    %p_q_19 = arith.muli %p_q_18, %c128_i32 : i32 loc(#loc208)
+    %p_q_20 = tt.splat %p_q_19 : i32 -> tensor<8xi32> loc(#loc209)
+    %lp13 = tt.expand_dims %p_q_20 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp12 = tt.broadcast %lp13 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_q_21 = tt.addptr %p_q_17, %lp12 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc209)
+    %lp14 = tt.splat %k : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_k = tt.addptr %lp14, %p_q_13 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc210)
+    %lp15 = tt.splat %mask_k : i32 -> tensor<16xi32>
+    %p_k_22 = tt.addptr %p_k, %lp15 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc211)
+    %lp16 = tt.expand_dims %p_k_22 {axis = 1 : i32} : tensor<16x!tt.ptr<f16>> -> tensor<16x1x!tt.ptr<f16>>
+    %p_k_23 = tt.broadcast %lp16 : tensor<16x1x!tt.ptr<f16>> -> tensor<16x8x!tt.ptr<f16>> loc(#loc212)
+    %lp18 = tt.expand_dims %mask_k_5 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp17 = tt.broadcast %lp18 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_k_24 = tt.addptr %p_k_23, %lp17 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc212)
+    %lp20 = tt.expand_dims %p_q_20 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp19 = tt.broadcast %lp20 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_k_25 = tt.addptr %p_k_24, %lp19 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc213)
+    %lp21 = tt.splat %v : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_v = tt.addptr %lp21, %p_q_13 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc214)
+    %lp22 = tt.splat %mask_v : i32 -> tensor<16xi32>
+    %p_v_26 = tt.addptr %p_v, %lp22 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc215)
+    %lp23 = tt.expand_dims %p_v_26 {axis = 1 : i32} : tensor<16x!tt.ptr<f16>> -> tensor<16x1x!tt.ptr<f16>>
+    %p_v_27 = tt.broadcast %lp23 : tensor<16x1x!tt.ptr<f16>> -> tensor<16x8x!tt.ptr<f16>> loc(#loc216)
+    %lp25 = tt.expand_dims %mask_k_5 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp24 = tt.broadcast %lp25 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_v_28 = tt.addptr %p_v_27, %lp24 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc216)
+    %lp27 = tt.expand_dims %p_q_20 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp26 = tt.broadcast %lp27 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_v_29 = tt.addptr %p_v_28, %lp26 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc217)
+    %lp28 = tt.splat %do : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_do = tt.addptr %lp28, %p_q_13 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc218)
+    %lp29 = tt.splat %mask_v : i32 -> tensor<16xi32>
+    %p_do_30 = tt.addptr %p_do, %lp29 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc219)
+    %lp30 = tt.expand_dims %p_do_30 {axis = 1 : i32} : tensor<16x!tt.ptr<f16>> -> tensor<16x1x!tt.ptr<f16>>
+    %p_do_31 = tt.broadcast %lp30 : tensor<16x1x!tt.ptr<f16>> -> tensor<16x8x!tt.ptr<f16>> loc(#loc220)
+    %lp32 = tt.expand_dims %mask_k_5 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp31 = tt.broadcast %lp32 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_do_32 = tt.addptr %p_do_31, %lp31 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc220)
+    %lp34 = tt.expand_dims %p_q_20 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp33 = tt.broadcast %lp34 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_do_33 = tt.addptr %p_do_32, %lp33 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc221)
+    %p_dk = arith.muli %0, %all : i32 loc(#loc222)
+    %lp35 = tt.splat %p_dk : i32 -> tensor<16xi32>
+    %p_dk_34 = arith.addi %lp35, %5 : tensor<16xi32> loc(#loc223)
+    %lp36 = tt.splat %c16_i32 : i32 -> tensor<16xi32>
+    %p_dk_35 = arith.muli %p_dk_34, %lp36 : tensor<16xi32> loc(#loc224)
+    %p_dk_36 = arith.addi %p_dk_35, %4 : tensor<16xi32> loc(#loc225)
+    %lp37 = tt.splat %c8_i32 : i32 -> tensor<16xi32>
+    %p_dk_37 = arith.muli %p_dk_36, %lp37 : tensor<16xi32> loc(#loc226)
+    %lp38 = tt.splat %dk : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_dk_38 = tt.addptr %lp38, %p_dk_37 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc227)
+    %lp39 = tt.splat %mask_k : i32 -> tensor<16xi32>
+    %p_dk_39 = tt.addptr %p_dk_38, %lp39 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc228)
+    %lp40 = tt.expand_dims %p_dk_39 {axis = 1 : i32} : tensor<16x!tt.ptr<f16>> -> tensor<16x1x!tt.ptr<f16>>
+    %p_dk_40 = tt.broadcast %lp40 : tensor<16x1x!tt.ptr<f16>> -> tensor<16x8x!tt.ptr<f16>> loc(#loc229)
+    %lp42 = tt.expand_dims %mask_k_5 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp41 = tt.broadcast %lp42 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_dk_41 = tt.addptr %p_dk_40, %lp41 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc229)
+    %lp44 = tt.expand_dims %p_q_20 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp43 = tt.broadcast %lp44 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_dk_42 = tt.addptr %p_dk_41, %lp43 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc230)
+    %p_dv = arith.muli %1, %all : i32 loc(#loc231)
+    %lp45 = tt.splat %p_dv : i32 -> tensor<16xi32>
+    %p_dv_43 = arith.addi %lp45, %5 : tensor<16xi32> loc(#loc232)
+    %lp46 = tt.splat %c16_i32 : i32 -> tensor<16xi32>
+    %p_dv_44 = arith.muli %p_dv_43, %lp46 : tensor<16xi32> loc(#loc233)
+    %p_dv_45 = arith.addi %p_dv_44, %4 : tensor<16xi32> loc(#loc234)
+    %lp47 = tt.splat %c8_i32 : i32 -> tensor<16xi32>
+    %p_dv_46 = arith.muli %p_dv_45, %lp47 : tensor<16xi32> loc(#loc235)
+    %lp48 = tt.splat %dv : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_dv_47 = tt.addptr %lp48, %p_dv_46 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc236)
+    %lp49 = tt.splat %mask_v : i32 -> tensor<16xi32>
+    %p_dv_48 = tt.addptr %p_dv_47, %lp49 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc237)
+    %lp50 = tt.expand_dims %p_dv_48 {axis = 1 : i32} : tensor<16x!tt.ptr<f16>> -> tensor<16x1x!tt.ptr<f16>>
+    %p_dv_49 = tt.broadcast %lp50 : tensor<16x1x!tt.ptr<f16>> -> tensor<16x8x!tt.ptr<f16>> loc(#loc238)
+    %lp52 = tt.expand_dims %mask_k_5 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp51 = tt.broadcast %lp52 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_dv_50 = tt.addptr %p_dv_49, %lp51 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc238)
+    %lp54 = tt.expand_dims %p_q_20 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp53 = tt.broadcast %lp54 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_dv_51 = tt.addptr %p_dv_50, %lp53 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc239)
+    %lp55 = tt.splat %T : i32 -> tensor<16xi32>
+    %p_beta = arith.addi %5, %lp55 : tensor<16xi32> loc(#loc240)
+    %lp56 = tt.splat %c1_i32 : i32 -> tensor<16xi32>
+    %p_beta_52 = arith.subi %p_beta, %lp56 : tensor<16xi32> loc(#loc241)
+    %lp57 = tt.splat %c16_i32 : i32 -> tensor<16xi32>
+    %p_beta_53 = arith.muli %p_beta_52, %lp57 : tensor<16xi32> loc(#loc242)
+    %lp58 = tt.splat %beta : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_beta_54 = tt.addptr %lp58, %p_beta_53 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc243)
+    %p_beta_55 = tt.addptr %p_beta_54, %4 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc244)
+    %lp59 = tt.splat %T : i32 -> tensor<16xi32>
+    %p_dbeta = arith.addi %p_dk_34, %lp59 : tensor<16xi32> loc(#loc245)
+    %lp60 = tt.splat %c1_i32 : i32 -> tensor<16xi32>
+    %p_dbeta_56 = arith.subi %p_dbeta, %lp60 : tensor<16xi32> loc(#loc246)
+    %lp61 = tt.splat %c16_i32 : i32 -> tensor<16xi32>
+    %p_dbeta_57 = arith.muli %p_dbeta_56, %lp61 : tensor<16xi32> loc(#loc247)
+    %lp62 = tt.splat %db : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_dbeta_58 = tt.addptr %lp62, %p_dbeta_57 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc248)
+    %p_dbeta_59 = tt.addptr %p_dbeta_58, %4 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc249)
+    %lp63 = tt.splat %c64_i32 : i32 -> tensor<16xi32>
+    %p_ht = arith.muli %2, %lp63 : tensor<16xi32> loc(#loc250)
+    %lp64 = tt.splat %dht : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %p_ht_60 = tt.addptr %lp64, %p_ht : tensor<16x!tt.ptr<f32>>, tensor<16xi32> loc(#loc251)
+    %p_ht_61 = tt.expand_dims %mask_k_5 {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32> loc(#loc252)
+    %p_ht_62 = tt.splat %mask_k : i32 -> tensor<8x1xi32> loc(#loc253)
+    %p_ht_63 = arith.addi %p_ht_62, %p_ht_61 : tensor<8x1xi32> loc(#loc253)
+    %p_ht_64 = arith.muli %p_ht_63, %cst_3 : tensor<8x1xi32> loc(#loc254)
+    %lp65 = tt.expand_dims %p_ht_60 {axis = 1 : i32} : tensor<16x!tt.ptr<f32>> -> tensor<16x1x!tt.ptr<f32>>
+    %lp66 = tt.expand_dims %lp65 {axis = 2 : i32} : tensor<16x1x!tt.ptr<f32>> -> tensor<16x1x1x!tt.ptr<f32>>
+    %p_ht_65 = tt.broadcast %lp66 : tensor<16x1x1x!tt.ptr<f32>> -> tensor<16x8x1x!tt.ptr<f32>> loc(#loc255)
+    %lp68 = tt.expand_dims %p_ht_64 {axis = 0 : i32} : tensor<8x1xi32> -> tensor<1x8x1xi32>
+    %lp67 = tt.broadcast %lp68 : tensor<1x8x1xi32> -> tensor<16x8x1xi32>
+    %p_ht_66 = tt.addptr %p_ht_65, %lp67 : tensor<16x8x1x!tt.ptr<f32>>, tensor<16x8x1xi32> loc(#loc255)
+    %p_ht_67 = tt.expand_dims %mask_k_5 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32> loc(#loc256)
+    %p_ht_68 = tt.splat %mask_v : i32 -> tensor<1x8xi32> loc(#loc257)
+    %p_ht_69 = arith.addi %p_ht_68, %p_ht_67 : tensor<1x8xi32> loc(#loc257)
+    %p_ht_70 = tt.broadcast %p_ht_66 : tensor<16x8x1x!tt.ptr<f32>> -> tensor<16x8x8x!tt.ptr<f32>> loc(#loc258)
+    %p_ht_71 = tt.broadcast %p_ht_69 : tensor<1x8xi32> -> tensor<8x8xi32> loc(#loc258)
+    %lp70 = tt.expand_dims %p_ht_71 {axis = 0 : i32} : tensor<8x8xi32> -> tensor<1x8x8xi32>
+    %lp69 = tt.broadcast %lp70 : tensor<1x8x8xi32> -> tensor<16x8x8xi32>
+    %p_ht_72 = tt.addptr %p_ht_70, %lp69 : tensor<16x8x8x!tt.ptr<f32>>, tensor<16x8x8xi32> loc(#loc258)
+    %b_dh = tt.expand_dims %mask_k_8 {axis = 1 : i32} : tensor<8xi1> -> tensor<8x1xi1> loc(#loc259)
+    %b_dh_73 = tt.expand_dims %mask_v_11 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1> loc(#loc260)
+    %b_dh_74 = tt.broadcast %b_dh : tensor<8x1xi1> -> tensor<8x8xi1> loc(#loc261)
+    %b_dh_75 = tt.broadcast %b_dh_73 : tensor<1x8xi1> -> tensor<8x8xi1> loc(#loc261)
+    %b_dh_76 = arith.andi %b_dh_74, %b_dh_75 : tensor<8x8xi1> loc(#loc261)
+    %lp72 = tt.expand_dims %b_dh_76 {axis = 0 : i32} : tensor<8x8xi1> -> tensor<1x8x8xi1>
+    %lp71 = tt.broadcast %lp72 : tensor<1x8x8xi1> -> tensor<16x8x8xi1>
+    %lp74 = tt.expand_dims %cst_1 {axis = 0 : i32} : tensor<8x8xf32> -> tensor<1x8x8xf32>
+    %lp73 = tt.broadcast %lp74 : tensor<1x8x8xf32> -> tensor<16x8x8xf32>
+    %b_dh_77 = tt.load %p_ht_72, %lp71, %lp73 : tensor<16x8x8x!tt.ptr<f32>> loc(#loc262)
+    %lp76 = tt.expand_dims %cst_1 {axis = 0 : i32} : tensor<8x8xf32> -> tensor<1x8x8xf32>
+    %lp75 = tt.broadcast %lp76 : tensor<1x8x8xf32> -> tensor<16x8x8xf32>
+    %b_dh_78 = arith.addf %b_dh_77, %lp75 : tensor<16x8x8xf32> loc(#loc263)
+    %b_q = tt.splat %scale : f32 -> tensor<8xf32> loc(#loc264)
+    %b_dh_79:9 = scf.for %_ = %c0_i32 to %T step %c1_i32 iter_args(%p_q_95 = %p_q_21, %p_k_96 = %p_k_25, %p_v_97 = %p_v_29, %p_do_98 = %p_do_33, %p_dk_99 = %p_dk_42, %p_dv_100 = %p_dv_51, %p_beta_101 = %p_beta_55, %p_dbeta_102 = %p_dbeta_59, %b_dh_103 = %b_dh_78) -> (tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x!tt.ptr<f16>>, tensor<16x!tt.ptr<f16>>, tensor<16x8x8xf32>)  : i32 {
+      %lp78 = tt.expand_dims %mask_k_8 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp77 = tt.broadcast %lp78 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp80 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp79 = tt.broadcast %lp80 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_q_104 = tt.load %p_q_95, %lp77, %lp79 : tensor<16x8x!tt.ptr<f16>> loc(#loc266)
+      %b_q_105 = arith.extf %b_q_104 : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc267)
+      %lp82 = tt.expand_dims %b_q {axis = 0 : i32} : tensor<8xf32> -> tensor<1x8xf32>
+      %lp81 = tt.broadcast %lp82 : tensor<1x8xf32> -> tensor<16x8xf32>
+      %b_q_106 = arith.mulf %b_q_105, %lp81 : tensor<16x8xf32> loc(#loc264)
+      %lp84 = tt.expand_dims %mask_k_8 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp83 = tt.broadcast %lp84 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp86 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp85 = tt.broadcast %lp86 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_k = tt.load %p_k_96, %lp83, %lp85 : tensor<16x8x!tt.ptr<f16>> loc(#loc268)
+      %b_k_107 = arith.extf %b_k : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc269)
+      %lp88 = tt.expand_dims %mask_v_11 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp87 = tt.broadcast %lp88 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp90 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp89 = tt.broadcast %lp90 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_v = tt.load %p_v_97, %lp87, %lp89 : tensor<16x8x!tt.ptr<f16>> loc(#loc270)
+      %b_v_108 = arith.extf %b_v : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc271)
+      %lp92 = tt.expand_dims %mask_v_11 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp91 = tt.broadcast %lp92 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp94 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp93 = tt.broadcast %lp94 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_do = tt.load %p_do_98, %lp91, %lp93 : tensor<16x8x!tt.ptr<f16>> loc(#loc272)
+      %b_do_109 = arith.extf %b_do : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc273)
+      %b_beta = tt.load %p_beta_101 : tensor<16x!tt.ptr<f16>> loc(#loc274)
+      %b_beta_110 = arith.extf %b_beta : tensor<16xf16> to tensor<16xf32> loc(#loc275)
+      %b_dh_111 = tt.expand_dims %b_q_106 {axis = 2 : i32} : tensor<16x8xf32> -> tensor<16x8x1xf32> loc(#loc276)
+      %b_dh_112 = tt.expand_dims %b_do_109 {axis = 1 : i32} : tensor<16x8xf32> -> tensor<16x1x8xf32> loc(#loc277)
+      %b_dh_113 = tt.broadcast %b_dh_111 : tensor<16x8x1xf32> -> tensor<16x8x8xf32> loc(#loc278)
+      %b_dh_114 = tt.broadcast %b_dh_112 : tensor<16x1x8xf32> -> tensor<16x8x8xf32> loc(#loc278)
+      %b_dh_115 = arith.mulf %b_dh_113, %b_dh_114 : tensor<16x8x8xf32> loc(#loc278)
+      %b_dh_116 = arith.addf %b_dh_103, %b_dh_115 : tensor<16x8x8xf32> loc(#loc279)
+      %lp95 = tt.expand_dims %b_beta_110 {axis = 1 : i32} : tensor<16xf32> -> tensor<16x1xf32>
+      %b_dk = tt.broadcast %lp95 : tensor<16x1xf32> -> tensor<16x8xf32> loc(#loc280)
+      %b_dk_117 = arith.mulf %b_v_108, %b_dk : tensor<16x8xf32> loc(#loc280)
+      %b_dk_118 = tt.expand_dims %b_dk_117 {axis = 1 : i32} : tensor<16x8xf32> -> tensor<16x1x8xf32> loc(#loc281)
+      %b_dk_119 = tt.broadcast %b_dk_118 : tensor<16x1x8xf32> -> tensor<16x8x8xf32> loc(#loc282)
+      %b_dk_120 = arith.mulf %b_dh_116, %b_dk_119 : tensor<16x8x8xf32> loc(#loc282)
+      %b_dk_121 = "tt.reduce"(%b_dk_120) <{axis = 2 : i32}> ({
+      ^bb0(%b_dk_140: f32 loc(callsite(#loc1 at #loc283)), %b_dk_141: f32 loc(callsite(#loc1 at #loc283))):
+        %b_dk_142 = arith.addf %b_dk_140, %b_dk_141 : f32 loc(#loc360)
+        tt.reduce.return %b_dk_142 : f32 loc(#loc348)
+      }) : (tensor<16x8x8xf32>) -> tensor<16x8xf32> loc(#loc348)
+      %b_dv = tt.expand_dims %b_k_107 {axis = 2 : i32} : tensor<16x8xf32> -> tensor<16x8x1xf32> loc(#loc284)
+      %b_dv_122 = tt.broadcast %b_dv : tensor<16x8x1xf32> -> tensor<16x8x8xf32> loc(#loc285)
+      %b_dv_123 = arith.mulf %b_dh_116, %b_dv_122 : tensor<16x8x8xf32> loc(#loc285)
+      %b_dv_124 = "tt.reduce"(%b_dv_123) <{axis = 1 : i32}> ({
+      ^bb0(%b_dv_140: f32 loc(callsite(#loc1 at #loc286)), %b_dv_141: f32 loc(callsite(#loc1 at #loc286))):
+        %b_dv_142 = arith.addf %b_dv_140, %b_dv_141 : f32 loc(#loc361)
+        tt.reduce.return %b_dv_142 : f32 loc(#loc350)
+      }) : (tensor<16x8x8xf32>) -> tensor<16x8xf32> loc(#loc350)
+      %b_db = arith.mulf %b_dv_124, %b_v_108 : tensor<16x8xf32> loc(#loc287)
+      %b_db_125 = tt.reshape %b_db allow_reorder : tensor<16x8xf32> -> tensor<16x8xf32> loc(#loc352)
+      %b_db_126 = "tt.reduce"(%b_db_125) <{axis = 1 : i32}> ({
+      ^bb0(%b_db_140: f32 loc(callsite(#loc1 at #loc288)), %b_db_141: f32 loc(callsite(#loc1 at #loc288))):
+        %b_db_142 = arith.addf %b_db_140, %b_db_141 : f32 loc(#loc362)
+        tt.reduce.return %b_db_142 : f32 loc(#loc352)
+      }) : (tensor<16x8xf32>) -> tensor<16xf32> loc(#loc352)
+      %b_dv_127 = arith.mulf %b_dv_124, %b_dk : tensor<16x8xf32> loc(#loc289)
+      %6 = arith.truncf %b_dk_121 : tensor<16x8xf32> to tensor<16x8xf16> loc(#loc107)
+      %lp97 = tt.expand_dims %mask_k_8 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp96 = tt.broadcast %lp97 : tensor<1x8xi1> -> tensor<16x8xi1>
+      tt.store %p_dk_99, %6, %lp96 : tensor<16x8x!tt.ptr<f16>> loc(#loc108)
+      %7 = arith.truncf %b_dv_127 : tensor<16x8xf32> to tensor<16x8xf16> loc(#loc109)
+      %lp99 = tt.expand_dims %mask_v_11 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp98 = tt.broadcast %lp99 : tensor<1x8xi1> -> tensor<16x8xi1>
+      tt.store %p_dv_100, %7, %lp98 : tensor<16x8x!tt.ptr<f16>> loc(#loc110)
+      %8 = arith.truncf %b_db_126 : tensor<16xf32> to tensor<16xf16> loc(#loc111)
+      tt.store %p_dbeta_102, %8 : tensor<16x!tt.ptr<f16>> loc(#loc112)
+      %b_dh_128 = tt.expand_dims %b_dv_127 {axis = 1 : i32} : tensor<16x8xf32> -> tensor<16x1x8xf32> loc(#loc290)
+      %b_dh_129 = tt.broadcast %b_dh_128 : tensor<16x1x8xf32> -> tensor<16x8x8xf32> loc(#loc291)
+      %b_dh_130 = arith.mulf %b_dv_122, %b_dh_129 : tensor<16x8x8xf32> loc(#loc291)
+      %b_dh_131 = arith.subf %b_dh_116, %b_dh_130 : tensor<16x8x8xf32> loc(#loc292)
+      %lp101 = tt.expand_dims %cst {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp100 = tt.broadcast %lp101 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_q_132 = tt.addptr %p_q_95, %lp100 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc293)
+      %lp103 = tt.expand_dims %cst {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp102 = tt.broadcast %lp103 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_k_133 = tt.addptr %p_k_96, %lp102 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc294)
+      %lp105 = tt.expand_dims %cst {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp104 = tt.broadcast %lp105 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_v_134 = tt.addptr %p_v_97, %lp104 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc295)
+      %lp107 = tt.expand_dims %cst {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp106 = tt.broadcast %lp107 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_do_135 = tt.addptr %p_do_98, %lp106 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc296)
+      %lp109 = tt.expand_dims %cst {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp108 = tt.broadcast %lp109 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_dk_136 = tt.addptr %p_dk_99, %lp108 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc297)
+      %lp111 = tt.expand_dims %cst {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp110 = tt.broadcast %lp111 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_dv_137 = tt.addptr %p_dv_100, %lp110 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc298)
+      %lp112 = tt.splat %c-16_i32 : i32 -> tensor<16xi32>
+      %p_dbeta_138 = tt.addptr %p_dbeta_102, %lp112 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc299)
+      %lp113 = tt.splat %c-16_i32 : i32 -> tensor<16xi32>
+      %p_beta_139 = tt.addptr %p_beta_101, %lp113 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc300)
+      scf.yield %p_q_132, %p_k_133, %p_v_134, %p_do_135, %p_dk_136, %p_dv_137, %p_beta_139, %p_dbeta_138, %b_dh_131 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x!tt.ptr<f16>>, tensor<16x!tt.ptr<f16>>, tensor<16x8x8xf32> loc(#loc124)
+    } loc(#loc376)
+    %lp114 = tt.splat %dh0 : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %p_dh0 = tt.addptr %lp114, %p_ht : tensor<16x!tt.ptr<f32>>, tensor<16xi32> loc(#loc301)
+    %lp115 = tt.expand_dims %p_dh0 {axis = 1 : i32} : tensor<16x!tt.ptr<f32>> -> tensor<16x1x!tt.ptr<f32>>
+    %lp116 = tt.expand_dims %lp115 {axis = 2 : i32} : tensor<16x1x!tt.ptr<f32>> -> tensor<16x1x1x!tt.ptr<f32>>
+    %p_dh0_80 = tt.broadcast %lp116 : tensor<16x1x1x!tt.ptr<f32>> -> tensor<16x8x1x!tt.ptr<f32>> loc(#loc302)
+    %lp118 = tt.expand_dims %p_ht_64 {axis = 0 : i32} : tensor<8x1xi32> -> tensor<1x8x1xi32>
+    %lp117 = tt.broadcast %lp118 : tensor<1x8x1xi32> -> tensor<16x8x1xi32>
+    %p_dh0_81 = tt.addptr %p_dh0_80, %lp117 : tensor<16x8x1x!tt.ptr<f32>>, tensor<16x8x1xi32> loc(#loc302)
+    %p_dh0_82 = tt.broadcast %p_dh0_81 : tensor<16x8x1x!tt.ptr<f32>> -> tensor<16x8x8x!tt.ptr<f32>> loc(#loc303)
+    %lp120 = tt.expand_dims %p_ht_71 {axis = 0 : i32} : tensor<8x8xi32> -> tensor<1x8x8xi32>
+    %lp119 = tt.broadcast %lp120 : tensor<1x8x8xi32> -> tensor<16x8x8xi32>
+    %p_dh0_83 = tt.addptr %p_dh0_82, %lp119 : tensor<16x8x8x!tt.ptr<f32>>, tensor<16x8x8xi32> loc(#loc303)
+    %lp122 = tt.expand_dims %b_dh_76 {axis = 0 : i32} : tensor<8x8xi1> -> tensor<1x8x8xi1>
+    %lp121 = tt.broadcast %lp122 : tensor<1x8x8xi1> -> tensor<16x8x8xi1>
+    tt.store %p_dh0_83, %b_dh_79#8, %lp121 : tensor<16x8x8x!tt.ptr<f32>> loc(#loc128)
+    gpu.barrier loc(#loc129)
+    %lp123 = tt.splat %beta : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_beta_84 = tt.addptr %lp123, %p_q : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc304)
+    %p_beta_85 = tt.addptr %p_beta_84, %4 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc305)
+    %lp124 = tt.splat %dq : !tt.ptr<f16> -> tensor<16x!tt.ptr<f16>>
+    %p_dq = tt.addptr %lp124, %p_dk_37 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc306)
+    %lp125 = tt.splat %mask_k : i32 -> tensor<16xi32>
+    %p_dq_86 = tt.addptr %p_dq, %lp125 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc307)
+    %lp126 = tt.expand_dims %p_dq_86 {axis = 1 : i32} : tensor<16x!tt.ptr<f16>> -> tensor<16x1x!tt.ptr<f16>>
+    %p_dq_87 = tt.broadcast %lp126 : tensor<16x1x!tt.ptr<f16>> -> tensor<16x8x!tt.ptr<f16>> loc(#loc308)
+    %lp128 = tt.expand_dims %mask_k_5 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %lp127 = tt.broadcast %lp128 : tensor<1x8xi32> -> tensor<16x8xi32>
+    %p_dq_88 = tt.addptr %p_dq_87, %lp127 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc308)
+    %lp129 = tt.splat %h0 : !tt.ptr<f32> -> tensor<16x!tt.ptr<f32>>
+    %p_h0 = tt.addptr %lp129, %p_ht : tensor<16x!tt.ptr<f32>>, tensor<16xi32> loc(#loc309)
+    %lp130 = tt.expand_dims %p_h0 {axis = 1 : i32} : tensor<16x!tt.ptr<f32>> -> tensor<16x1x!tt.ptr<f32>>
+    %lp131 = tt.expand_dims %lp130 {axis = 2 : i32} : tensor<16x1x!tt.ptr<f32>> -> tensor<16x1x1x!tt.ptr<f32>>
+    %p_h0_89 = tt.broadcast %lp131 : tensor<16x1x1x!tt.ptr<f32>> -> tensor<16x8x1x!tt.ptr<f32>> loc(#loc310)
+    %lp133 = tt.expand_dims %p_ht_64 {axis = 0 : i32} : tensor<8x1xi32> -> tensor<1x8x1xi32>
+    %lp132 = tt.broadcast %lp133 : tensor<1x8x1xi32> -> tensor<16x8x1xi32>
+    %p_h0_90 = tt.addptr %p_h0_89, %lp132 : tensor<16x8x1x!tt.ptr<f32>>, tensor<16x8x1xi32> loc(#loc310)
+    %p_h0_91 = tt.broadcast %p_h0_90 : tensor<16x8x1x!tt.ptr<f32>> -> tensor<16x8x8x!tt.ptr<f32>> loc(#loc311)
+    %lp135 = tt.expand_dims %p_ht_71 {axis = 0 : i32} : tensor<8x8xi32> -> tensor<1x8x8xi32>
+    %lp134 = tt.broadcast %lp135 : tensor<1x8x8xi32> -> tensor<16x8x8xi32>
+    %p_h0_92 = tt.addptr %p_h0_91, %lp134 : tensor<16x8x8x!tt.ptr<f32>>, tensor<16x8x8xi32> loc(#loc311)
+    %lp137 = tt.expand_dims %b_dh_76 {axis = 0 : i32} : tensor<8x8xi1> -> tensor<1x8x8xi1>
+    %lp136 = tt.broadcast %lp137 : tensor<1x8x8xi1> -> tensor<16x8x8xi1>
+    %lp139 = tt.expand_dims %cst_1 {axis = 0 : i32} : tensor<8x8xf32> -> tensor<1x8x8xf32>
+    %lp138 = tt.broadcast %lp139 : tensor<1x8x8xf32> -> tensor<16x8x8xf32>
+    %b_h = tt.load %p_h0_92, %lp136, %lp138 : tensor<16x8x8x!tt.ptr<f32>> loc(#loc312)
+    %lp141 = tt.expand_dims %cst_1 {axis = 0 : i32} : tensor<8x8xf32> -> tensor<1x8x8xf32>
+    %lp140 = tt.broadcast %lp141 : tensor<1x8x8xf32> -> tensor<16x8x8xf32>
+    %b_h_93 = arith.addf %b_h, %lp140 : tensor<16x8x8xf32> loc(#loc313)
+    %d_q = tt.splat %scale : f32 -> tensor<8xf32> loc(#loc314)
+    %p_dq_94:8 = scf.for %_ = %c0_i32 to %T step %c1_i32 iter_args(%p_k_95 = %p_k_24, %p_v_96 = %p_v_28, %p_do_97 = %p_do_32, %p_dk_98 = %p_dk_41, %p_dv_99 = %p_dv_50, %p_beta_100 = %p_beta_85, %b_h_101 = %b_h_93, %p_dq_102 = %p_dq_88) -> (tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x!tt.ptr<f16>>, tensor<16x8x8xf32>, tensor<16x8x!tt.ptr<f16>>)  : i32 {
+      %lp143 = tt.expand_dims %mask_k_8 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp142 = tt.broadcast %lp143 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp145 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp144 = tt.broadcast %lp145 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_dk = tt.load %p_dk_98, %lp142, %lp144 : tensor<16x8x!tt.ptr<f16>> loc(#loc316)
+      %b_dk_103 = arith.extf %b_dk : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc317)
+      %lp147 = tt.expand_dims %mask_v_11 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp146 = tt.broadcast %lp147 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp149 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp148 = tt.broadcast %lp149 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_dv = tt.load %p_dv_99, %lp146, %lp148 : tensor<16x8x!tt.ptr<f16>> loc(#loc318)
+      %b_dv_104 = arith.extf %b_dv : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc319)
+      %b_dk_105 = tt.expand_dims %b_dv_104 {axis = 1 : i32} : tensor<16x8xf32> -> tensor<16x1x8xf32> loc(#loc320)
+      %b_dk_106 = tt.broadcast %b_dk_105 : tensor<16x1x8xf32> -> tensor<16x8x8xf32> loc(#loc321)
+      %b_dk_107 = arith.mulf %b_dk_106, %b_h_101 : tensor<16x8x8xf32> loc(#loc321)
+      %b_dk_108 = "tt.reduce"(%b_dk_107) <{axis = 2 : i32}> ({
+      ^bb0(%b_dk_133: f32 loc(callsite(#loc1 at #loc322)), %b_dk_134: f32 loc(callsite(#loc1 at #loc322))):
+        %b_dk_135 = arith.addf %b_dk_133, %b_dk_134 : f32 loc(#loc364)
+        tt.reduce.return %b_dk_135 : f32 loc(#loc355)
+      }) : (tensor<16x8x8xf32>) -> tensor<16x8xf32> loc(#loc355)
+      %b_dk_109 = arith.subf %b_dk_103, %b_dk_108 : tensor<16x8xf32> loc(#loc323)
+      %6 = arith.truncf %b_dk_109 : tensor<16x8xf32> to tensor<16x8xf16> loc(#loc150)
+      %lp151 = tt.expand_dims %mask_k_8 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp150 = tt.broadcast %lp151 : tensor<1x8xi1> -> tensor<16x8xi1>
+      tt.store %p_dk_98, %6, %lp150 : tensor<16x8x!tt.ptr<f16>> loc(#loc151)
+      %lp153 = tt.expand_dims %mask_k_8 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp152 = tt.broadcast %lp153 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp155 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp154 = tt.broadcast %lp155 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_k = tt.load %p_k_95, %lp152, %lp154 : tensor<16x8x!tt.ptr<f16>> loc(#loc324)
+      %b_k_110 = arith.extf %b_k : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc325)
+      %lp157 = tt.expand_dims %mask_v_11 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp156 = tt.broadcast %lp157 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp159 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp158 = tt.broadcast %lp159 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_v = tt.load %p_v_96, %lp156, %lp158 : tensor<16x8x!tt.ptr<f16>> loc(#loc326)
+      %b_v_111 = arith.extf %b_v : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc327)
+      %lp161 = tt.expand_dims %mask_v_11 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp160 = tt.broadcast %lp161 : tensor<1x8xi1> -> tensor<16x8xi1>
+      %lp163 = tt.expand_dims %cst_0 {axis = 0 : i32} : tensor<8xf16> -> tensor<1x8xf16>
+      %lp162 = tt.broadcast %lp163 : tensor<1x8xf16> -> tensor<16x8xf16>
+      %b_do = tt.load %p_do_97, %lp160, %lp162 : tensor<16x8x!tt.ptr<f16>> loc(#loc328)
+      %b_do_112 = arith.extf %b_do : tensor<16x8xf16> to tensor<16x8xf32> loc(#loc329)
+      %b_beta = tt.load %p_beta_100 : tensor<16x!tt.ptr<f16>> loc(#loc330)
+      %b_beta_113 = arith.extf %b_beta : tensor<16xf16> to tensor<16xf32> loc(#loc331)
+      %lp164 = tt.expand_dims %b_beta_113 {axis = 1 : i32} : tensor<16xf32> -> tensor<16x1xf32>
+      %b_v_114 = tt.broadcast %lp164 : tensor<16x1xf32> -> tensor<16x8xf32> loc(#loc332)
+      %b_v_115 = arith.mulf %b_v_111, %b_v_114 : tensor<16x8xf32> loc(#loc332)
+      %b_h_116 = tt.expand_dims %b_k_110 {axis = 2 : i32} : tensor<16x8xf32> -> tensor<16x8x1xf32> loc(#loc333)
+      %b_h_117 = tt.expand_dims %b_v_115 {axis = 1 : i32} : tensor<16x8xf32> -> tensor<16x1x8xf32> loc(#loc334)
+      %b_h_118 = tt.broadcast %b_h_116 : tensor<16x8x1xf32> -> tensor<16x8x8xf32> loc(#loc335)
+      %b_h_119 = tt.broadcast %b_h_117 : tensor<16x1x8xf32> -> tensor<16x8x8xf32> loc(#loc335)
+      %b_h_120 = arith.mulf %b_h_118, %b_h_119 : tensor<16x8x8xf32> loc(#loc335)
+      %b_h_121 = arith.addf %b_h_101, %b_h_120 : tensor<16x8x8xf32> loc(#loc336)
+      %b_dq = tt.expand_dims %b_do_112 {axis = 1 : i32} : tensor<16x8xf32> -> tensor<16x1x8xf32> loc(#loc337)
+      %b_dq_122 = tt.broadcast %b_dq : tensor<16x1x8xf32> -> tensor<16x8x8xf32> loc(#loc338)
+      %b_dq_123 = arith.mulf %b_h_121, %b_dq_122 : tensor<16x8x8xf32> loc(#loc338)
+      %d_q_124 = "tt.reduce"(%b_dq_123) <{axis = 2 : i32}> ({
+      ^bb0(%d_q_133: f32 loc(callsite(#loc1 at #loc339)), %d_q_134: f32 loc(callsite(#loc1 at #loc339))):
+        %d_q_135 = arith.addf %d_q_133, %d_q_134 : f32 loc(#loc365)
+        tt.reduce.return %d_q_135 : f32 loc(#loc357)
+      }) : (tensor<16x8x8xf32>) -> tensor<16x8xf32> loc(#loc357)
+      %lp166 = tt.expand_dims %d_q {axis = 0 : i32} : tensor<8xf32> -> tensor<1x8xf32>
+      %lp165 = tt.broadcast %lp166 : tensor<1x8xf32> -> tensor<16x8xf32>
+      %d_q_125 = arith.mulf %d_q_124, %lp165 : tensor<16x8xf32> loc(#loc314)
+      %7 = arith.truncf %d_q_125 : tensor<16x8xf32> to tensor<16x8xf16> loc(#loc168)
+      %lp168 = tt.expand_dims %mask_k_8 {axis = 0 : i32} : tensor<8xi1> -> tensor<1x8xi1>
+      %lp167 = tt.broadcast %lp168 : tensor<1x8xi1> -> tensor<16x8xi1>
+      tt.store %p_dq_102, %7, %lp167 : tensor<16x8x!tt.ptr<f16>> loc(#loc169)
+      %lp170 = tt.expand_dims %cst_2 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp169 = tt.broadcast %lp170 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_k_126 = tt.addptr %p_k_95, %lp169 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc340)
+      %lp172 = tt.expand_dims %cst_2 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp171 = tt.broadcast %lp172 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_v_127 = tt.addptr %p_v_96, %lp171 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc341)
+      %lp174 = tt.expand_dims %cst_2 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp173 = tt.broadcast %lp174 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_do_128 = tt.addptr %p_do_97, %lp173 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc342)
+      %lp176 = tt.expand_dims %cst_2 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp175 = tt.broadcast %lp176 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_dq_129 = tt.addptr %p_dq_102, %lp175 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc343)
+      %lp178 = tt.expand_dims %cst_2 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp177 = tt.broadcast %lp178 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_dk_130 = tt.addptr %p_dk_98, %lp177 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc344)
+      %lp180 = tt.expand_dims %cst_2 {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+      %lp179 = tt.broadcast %lp180 : tensor<1x8xi32> -> tensor<16x8xi32>
+      %p_dv_131 = tt.addptr %p_dv_99, %lp179 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8xi32> loc(#loc345)
+      %lp181 = tt.splat %c16_i32 : i32 -> tensor<16xi32>
+      %p_beta_132 = tt.addptr %p_beta_100, %lp181 : tensor<16x!tt.ptr<f16>>, tensor<16xi32> loc(#loc346)
+      scf.yield %p_k_126, %p_v_127, %p_do_128, %p_dk_130, %p_dv_131, %p_beta_132, %b_h_121, %p_dq_129 : tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x8x!tt.ptr<f16>>, tensor<16x!tt.ptr<f16>>, tensor<16x8x8xf32>, tensor<16x8x!tt.ptr<f16>> loc(#loc177)
+    } loc(#loc375)
+    tt.return loc(#loc178)
+  } loc(#loc)
+} loc(#loc)
+#loc2 = loc("gc071.py":33:35)
+#loc3 = loc("gc071.py":33:53)
+#loc4 = loc("gc071.py":33:71)
+#loc5 = loc("gc071.py":34:23)
+#loc6 = loc("gc071.py":34:33)
+#loc7 = loc("gc071.py":40:25)
+#loc8 = loc("gc071.py":41:18)
+#loc9 = loc("gc071.py":43:19)
+#loc10 = loc("gc071.py":43:37)
+#loc11 = loc("gc071.py":43:24)
+#loc12 = loc("gc071.py":43:43)
+#loc13 = loc("gc071.py":44:19)
+#loc14 = loc("gc071.py":44:24)
+#loc15 = loc("gc071.py":44:43)
+#loc16 = loc("gc071.py":46:21)
+#loc17 = loc("gc071.py":46:25)
+#loc18 = loc("gc071.py":46:32)
+#loc19 = loc("gc071.py":46:14)
+#loc20 = loc("gc071.py":46:36)
+#loc21 = loc("gc071.py":46:47)
+#loc22 = loc("gc071.py":46:71)
+#loc23 = loc("gc071.py":46:78)
+#loc24 = loc("gc071.py":46:66)
+#loc25 = loc("gc071.py":47:14)
+#loc26 = loc("gc071.py":47:36)
+#loc27 = loc("gc071.py":47:47)
+#loc28 = loc("gc071.py":47:66)
+#loc29 = loc("gc071.py":48:14)
+#loc30 = loc("gc071.py":48:36)
+#loc31 = loc("gc071.py":48:47)
+#loc32 = loc("gc071.py":48:66)
+#loc33 = loc("gc071.py":49:16)
+#loc34 = loc("gc071.py":49:38)
+#loc35 = loc("gc071.py":49:49)
+#loc36 = loc("gc071.py":49:68)
+#loc37 = loc("gc071.py":50:24)
+#loc38 = loc("gc071.py":50:30)
+#loc39 = loc("gc071.py":50:37)
+#loc40 = loc("gc071.py":50:41)
+#loc41 = loc("gc071.py":50:48)
+#loc42 = loc("gc071.py":50:16)
+#loc43 = loc("gc071.py":50:52)
+#loc44 = loc("gc071.py":50:63)
+#loc45 = loc("gc071.py":50:82)
+#loc46 = loc("gc071.py":51:24)
+#loc47 = loc("gc071.py":51:30)
+#loc48 = loc("gc071.py":51:37)
+#loc49 = loc("gc071.py":51:41)
+#loc50 = loc("gc071.py":51:48)
+#loc51 = loc("gc071.py":51:16)
+#loc52 = loc("gc071.py":51:52)
+#loc53 = loc("gc071.py":51:63)
+#loc54 = loc("gc071.py":51:82)
+#loc55 = loc("gc071.py":56:31)
+#loc56 = loc("gc071.py":56:35)
+#loc57 = loc("gc071.py":56:40)
+#loc58 = loc("gc071.py":56:24)
+#loc59 = loc("gc071.py":56:44)
+#loc60 = loc("gc071.py":57:42)
+#loc61 = loc("gc071.py":57:46)
+#loc62 = loc("gc071.py":57:51)
+#loc63 = loc("gc071.py":57:23)
+#loc64 = loc("gc071.py":57:55)
+#loc65 = loc("gc071.py":61:32)
+#loc66 = loc("gc071.py":61:21)
+#loc67 = loc("gc071.py":61:65)
+#loc68 = loc("gc071.py":61:48)
+#loc69 = loc("gc071.py":61:77)
+#loc70 = loc("gc071.py":61:36)
+#loc71 = loc("gc071.py":61:110)
+#loc72 = loc("gc071.py":61:93)
+#loc73 = loc("gc071.py":61:82)
+#loc74 = loc("gc071.py":62:42)
+#loc75 = loc("gc071.py":62:60)
+#loc76 = loc("gc071.py":62:53)
+#loc77 = loc("gc071.py":62:24)
+#loc78 = loc("gc071.py":62:16)
+#loc79 = loc("gc071.py":65:66)
+#loc80 = loc("gc071.py":64:19)
+#loc81 = loc("gc071.py":65:22)
+#loc82 = loc("gc071.py":65:52)
+#loc83 = loc("gc071.py":66:22)
+#loc84 = loc("gc071.py":66:52)
+#loc85 = loc("gc071.py":67:22)
+#loc86 = loc("gc071.py":67:52)
+#loc87 = loc("gc071.py":68:23)
+#loc88 = loc("gc071.py":68:54)
+#loc89 = loc("gc071.py":72:29)
+#loc90 = loc("gc071.py":72:40)
+#loc91 = loc("gc071.py":73:20)
+#loc92 = loc("gc071.py":73:36)
+#loc93 = loc("gc071.py":73:31)
+#loc94 = loc("gc071.py":73:16)
+#loc95 = loc("gc071.py":74:36)
+#loc96 = loc("gc071.py":74:44)
+#loc97 = loc("gc071.py":74:29)
+#loc98 = loc("standard.py":302:36)
+#loc100 = loc("standard.py":272:15)
+#loc101 = loc("gc071.py":75:33)
+#loc102 = loc("gc071.py":75:29)
+#loc104 = loc("gc071.py":77:65)
+#loc106 = loc("gc071.py":78:22)
+#loc107 = loc("gc071.py":80:31)
+#loc108 = loc("gc071.py":80:23)
+#loc109 = loc("gc071.py":81:31)
+#loc110 = loc("gc071.py":81:23)
+#loc111 = loc("gc071.py":85:38)
+#loc112 = loc("gc071.py":85:30)
+#loc113 = loc("gc071.py":87:36)
+#loc114 = loc("gc071.py":87:31)
+#loc115 = loc("gc071.py":87:16)
+#loc116 = loc("gc071.py":89:15)
+#loc117 = loc("gc071.py":90:15)
+#loc118 = loc("gc071.py":91:15)
+#loc119 = loc("gc071.py":92:16)
+#loc120 = loc("gc071.py":93:16)
+#loc121 = loc("gc071.py":94:16)
+#loc122 = loc("gc071.py":95:19)
+#loc123 = loc("gc071.py":96:18)
+#loc124 = loc("gc071.py":96:8)
+#loc125 = loc("gc071.py":99:22)
+#loc126 = loc("gc071.py":99:37)
+#loc127 = loc("gc071.py":99:83)
+#loc128 = loc("gc071.py":100:24)
+#loc129 = loc("gc071.py":102:4)
+#loc130 = loc("gc071.py":112:24)
+#loc131 = loc("gc071.py":112:34)
+#loc132 = loc("gc071.py":114:16)
+#loc133 = loc("gc071.py":114:52)
+#loc134 = loc("gc071.py":114:63)
+#loc135 = loc("gc071.py":120:20)
+#loc136 = loc("gc071.py":120:35)
+#loc137 = loc("gc071.py":120:81)
+#loc138 = loc("gc071.py":121:23)
+#loc139 = loc("gc071.py":121:15)
+#loc140 = loc("gc071.py":140:37)
+#loc141 = loc("gc071.py":123:22)
+#loc142 = loc("gc071.py":124:23)
+#loc143 = loc("gc071.py":124:54)
+#loc144 = loc("gc071.py":125:23)
+#loc145 = loc("gc071.py":125:54)
+#loc146 = loc("gc071.py":126:28)
+#loc147 = loc("gc071.py":126:39)
+#loc149 = loc("gc071.py":126:16)
+#loc150 = loc("gc071.py":127:31)
+#loc151 = loc("gc071.py":127:23)
+#loc152 = loc("gc071.py":129:22)
+#loc153 = loc("gc071.py":129:52)
+#loc154 = loc("gc071.py":130:22)
+#loc155 = loc("gc071.py":130:52)
+#loc156 = loc("gc071.py":131:23)
+#loc157 = loc("gc071.py":131:54)
+#loc158 = loc("gc071.py":135:29)
+#loc159 = loc("gc071.py":135:40)
+#loc160 = loc("gc071.py":136:15)
+#loc161 = loc("gc071.py":138:19)
+#loc162 = loc("gc071.py":138:34)
+#loc163 = loc("gc071.py":138:30)
+#loc164 = loc("gc071.py":138:15)
+#loc165 = loc("gc071.py":139:26)
+#loc166 = loc("gc071.py":139:21)
+#loc168 = loc("gc071.py":141:30)
+#loc169 = loc("gc071.py":141:23)
+#loc170 = loc("gc071.py":143:15)
+#loc171 = loc("gc071.py":144:15)
+#loc172 = loc("gc071.py":145:16)
+#loc173 = loc("gc071.py":146:16)
+#loc174 = loc("gc071.py":147:16)
+#loc175 = loc("gc071.py":148:16)
+#loc176 = loc("gc071.py":149:18)
+#loc177 = loc("gc071.py":149:8)
+#loc178 = loc("gc071.py":123:4)
+#loc193 = loc("all"(#loc8))
+#loc194 = loc("mask_k"(#loc9))
+#loc195 = loc("mask_k"(#loc10))
+#loc196 = loc("mask_k"(#loc11))
+#loc197 = loc("mask_k"(#loc12))
+#loc198 = loc("mask_v"(#loc13))
+#loc199 = loc("mask_v"(#loc14))
+#loc200 = loc("mask_v"(#loc15))
+#loc201 = loc("p_q"(#loc16))
+#loc202 = loc("p_q"(#loc17))
+#loc203 = loc("p_q"(#loc18))
+#loc204 = loc("p_q"(#loc19))
+#loc205 = loc("p_q"(#loc20))
+#loc206 = loc("p_q"(#loc21))
+#loc207 = loc("p_q"(#loc22))
+#loc208 = loc("p_q"(#loc23))
+#loc209 = loc("p_q"(#loc24))
+#loc210 = loc("p_k"(#loc25))
+#loc211 = loc("p_k"(#loc26))
+#loc212 = loc("p_k"(#loc27))
+#loc213 = loc("p_k"(#loc28))
+#loc214 = loc("p_v"(#loc29))
+#loc215 = loc("p_v"(#loc30))
+#loc216 = loc("p_v"(#loc31))
+#loc217 = loc("p_v"(#loc32))
+#loc218 = loc("p_do"(#loc33))
+#loc219 = loc("p_do"(#loc34))
+#loc220 = loc("p_do"(#loc35))
+#loc221 = loc("p_do"(#loc36))
+#loc222 = loc("p_dk"(#loc37))
+#loc223 = loc("p_dk"(#loc38))
+#loc224 = loc("p_dk"(#loc39))
+#loc225 = loc("p_dk"(#loc40))
+#loc226 = loc("p_dk"(#loc41))
+#loc227 = loc("p_dk"(#loc42))
+#loc228 = loc("p_dk"(#loc43))
+#loc229 = loc("p_dk"(#loc44))
+#loc230 = loc("p_dk"(#loc45))
+#loc231 = loc("p_dv"(#loc46))
+#loc232 = loc("p_dv"(#loc47))
+#loc233 = loc("p_dv"(#loc48))
+#loc234 = loc("p_dv"(#loc49))
+#loc235 = loc("p_dv"(#loc50))
+#loc236 = loc("p_dv"(#loc51))
+#loc237 = loc("p_dv"(#loc52))
+#loc238 = loc("p_dv"(#loc53))
+#loc239 = loc("p_dv"(#loc54))
+#loc240 = loc("p_beta"(#loc55))
+#loc241 = loc("p_beta"(#loc56))
+#loc242 = loc("p_beta"(#loc57))
+#loc243 = loc("p_beta"(#loc58))
+#loc244 = loc("p_beta"(#loc59))
+#loc245 = loc("p_dbeta"(#loc60))
+#loc246 = loc("p_dbeta"(#loc61))
+#loc247 = loc("p_dbeta"(#loc62))
+#loc248 = loc("p_dbeta"(#loc63))
+#loc249 = loc("p_dbeta"(#loc64))
+#loc250 = loc("p_ht"(#loc65))
+#loc251 = loc("p_ht"(#loc66))
+#loc252 = loc("p_ht"(#loc67))
+#loc253 = loc("p_ht"(#loc68))
+#loc254 = loc("p_ht"(#loc69))
+#loc255 = loc("p_ht"(#loc70))
+#loc256 = loc("p_ht"(#loc71))
+#loc257 = loc("p_ht"(#loc72))
+#loc258 = loc("p_ht"(#loc73))
+#loc259 = loc("b_dh"(#loc74))
+#loc260 = loc("b_dh"(#loc75))
+#loc261 = loc("b_dh"(#loc76))
+#loc262 = loc("b_dh"(#loc77))
+#loc263 = loc("b_dh"(#loc78))
+#loc264 = loc("b_q"(#loc79))
+#loc265 = loc("p_q"(#loc80))
+#loc266 = loc("b_q"(#loc81))
+#loc267 = loc("b_q"(#loc82))
+#loc268 = loc("b_k"(#loc83))
+#loc269 = loc("b_k"(#loc84))
+#loc270 = loc("b_v"(#loc85))
+#loc271 = loc("b_v"(#loc86))
+#loc272 = loc("b_do"(#loc87))
+#loc273 = loc("b_do"(#loc88))
+#loc274 = loc("b_beta"(#loc89))
+#loc275 = loc("b_beta"(#loc90))
+#loc276 = loc("b_dh"(#loc91))
+#loc277 = loc("b_dh"(#loc92))
+#loc278 = loc("b_dh"(#loc93))
+#loc279 = loc("b_dh"(#loc94))
+#loc280 = loc("b_dk"(#loc95))
+#loc281 = loc("b_dk"(#loc96))
+#loc282 = loc("b_dk"(#loc97))
+#loc284 = loc("b_dv"(#loc101))
+#loc285 = loc("b_dv"(#loc102))
+#loc287 = loc("b_db"(#loc104))
+#loc289 = loc("b_dv"(#loc106))
+#loc290 = loc("b_dh"(#loc113))
+#loc291 = loc("b_dh"(#loc114))
+#loc292 = loc("b_dh"(#loc115))
+#loc293 = loc("p_q"(#loc116))
+#loc294 = loc("p_k"(#loc117))
+#loc295 = loc("p_v"(#loc118))
+#loc296 = loc("p_do"(#loc119))
+#loc297 = loc("p_dk"(#loc120))
+#loc298 = loc("p_dv"(#loc121))
+#loc299 = loc("p_dbeta"(#loc122))
+#loc300 = loc("p_beta"(#loc123))
+#loc301 = loc("p_dh0"(#loc125))
+#loc302 = loc("p_dh0"(#loc126))
+#loc303 = loc("p_dh0"(#loc127))
+#loc304 = loc("p_beta"(#loc130))
+#loc305 = loc("p_beta"(#loc131))
+#loc306 = loc("p_dq"(#loc132))
+#loc307 = loc("p_dq"(#loc133))
+#loc308 = loc("p_dq"(#loc134))
+#loc309 = loc("p_h0"(#loc135))
+#loc310 = loc("p_h0"(#loc136))
+#loc311 = loc("p_h0"(#loc137))
+#loc312 = loc("b_h"(#loc138))
+#loc313 = loc("b_h"(#loc139))
+#loc314 = loc("d_q"(#loc140))
+#loc315 = loc("p_k"(#loc141))
+#loc316 = loc("b_dk"(#loc142))
+#loc317 = loc("b_dk"(#loc143))
+#loc318 = loc("b_dv"(#loc144))
+#loc319 = loc("b_dv"(#loc145))
+#loc320 = loc("b_dk"(#loc146))
+#loc321 = loc("b_dk"(#loc147))
+#loc323 = loc("b_dk"(#loc149))
+#loc324 = loc("b_k"(#loc152))
+#loc325 = loc("b_k"(#loc153))
+#loc326 = loc("b_v"(#loc154))
+#loc327 = loc("b_v"(#loc155))
+#loc328 = loc("b_do"(#loc156))
+#loc329 = loc("b_do"(#loc157))
+#loc330 = loc("b_beta"(#loc158))
+#loc331 = loc("b_beta"(#loc159))
+#loc332 = loc("b_v"(#loc160))
+#loc333 = loc("b_h"(#loc161))
+#loc334 = loc("b_h"(#loc162))
+#loc335 = loc("b_h"(#loc163))
+#loc336 = loc("b_h"(#loc164))
+#loc337 = loc("b_dq"(#loc165))
+#loc338 = loc("b_dq"(#loc166))
+#loc340 = loc("p_k"(#loc170))
+#loc341 = loc("p_v"(#loc171))
+#loc342 = loc("p_do"(#loc172))
+#loc343 = loc("p_dq"(#loc173))
+#loc344 = loc("p_dk"(#loc174))
+#loc345 = loc("p_dv"(#loc175))
+#loc346 = loc("p_beta"(#loc176))
+#loc347 = loc("p_k"(#loc265))
+#loc348 = loc(callsite(#loc98 at #loc283))
+#loc350 = loc(callsite(#loc98 at #loc286))
+#loc352 = loc(callsite(#loc98 at #loc288))
+#loc354 = loc("p_v"(#loc315))
+#loc355 = loc(callsite(#loc98 at #loc322))
+#loc357 = loc(callsite(#loc98 at #loc339))
+#loc359 = loc("p_v"(#loc347))
+#loc360 = loc(callsite(#loc100 at #loc348))
+#loc361 = loc(callsite(#loc100 at #loc350))
+#loc362 = loc(callsite(#loc100 at #loc352))
+#loc363 = loc("p_do"(#loc354))
+#loc364 = loc(callsite(#loc100 at #loc355))
+#loc365 = loc(callsite(#loc100 at #loc357))
+#loc366 = loc("p_do"(#loc359))
+#loc367 = loc("p_dk"(#loc363))
+#loc368 = loc("p_dk"(#loc366))
+#loc369 = loc("p_dv"(#loc367))
+#loc370 = loc("p_dv"(#loc368))
+#loc371 = loc("p_beta"(#loc369))
+#loc372 = loc("p_beta"(#loc370))
+#loc373 = loc("b_h"(#loc371))
+#loc374 = loc("p_dbeta"(#loc372))
+#loc375 = loc("p_dq"(#loc373))
+#loc376 = loc("b_dh"(#loc374))

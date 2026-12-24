@@ -1,0 +1,14 @@
+{
+  "case": "gc019",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.658294196033175,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 行交叉熵正向。仅在组内标签都有效且落在当前词表块时并行计算，其他组按原分支逐行处理。保留逐行归约、标签读取和全部三份输出。",
+  "mode_change": "simd → mix_simd_simt"
+}

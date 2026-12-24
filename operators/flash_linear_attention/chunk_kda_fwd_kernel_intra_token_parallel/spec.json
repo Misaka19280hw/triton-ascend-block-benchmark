@@ -1,0 +1,138 @@
+{
+  "order": [
+    "q",
+    "k",
+    "g",
+    "beta",
+    "Aqk",
+    "Akk",
+    "scale",
+    "cu_seqlens",
+    "N",
+    "T",
+    "H",
+    "HV",
+    "K",
+    "BT",
+    "BC",
+    "BH",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        128,
+        64,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        524288,
+        4096,
+        64,
+        1
+      ]
+    },
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        128,
+        64,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        524288,
+        4096,
+        64,
+        1
+      ]
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        128,
+        64,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        524288,
+        4096,
+        64,
+        1
+      ]
+    },
+    "beta": {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        128,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        8192,
+        64,
+        1
+      ]
+    },
+    "Aqk": {
+      "dtype": "torch.float16",
+      "shape": [
+        1,
+        128,
+        64,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        524288,
+        4096,
+        64,
+        1
+      ]
+    },
+    "Akk": {
+      "dtype": "torch.float32",
+      "shape": [
+        1,
+        128,
+        64,
+        16
+      ],
+      "storage_offset": 0,
+      "stride": [
+        131072,
+        1024,
+        16,
+        1
+      ]
+    },
+    "scale": 0.125,
+    "cu_seqlens": null,
+    "N": 1,
+    "T": 128,
+    "H": 64,
+    "HV": 64,
+    "K": 64,
+    "BT": 64,
+    "BC": 16,
+    "BH": 8,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 1,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "Aqk",
+    "Akk"
+  ],
+  "seed": 21201
+}

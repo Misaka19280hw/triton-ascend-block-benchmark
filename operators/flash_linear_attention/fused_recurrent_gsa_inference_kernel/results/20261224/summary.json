@@ -1,0 +1,14 @@
+{
+  "case": "gc091",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5395480948200377,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "按连续的 16 个 batch/head 合并，对每个原 PID 独立执行两个状态更新、softmax 和输出写回。保持 NG=1 时输入输出状态共享存储，每次启动前恢复两个初态。",
+  "mode_change": null
+}

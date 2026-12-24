@@ -1,4 +1,132 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc092",
+      "suite": "fp16",
+      "spec": "spec.json",
+      "seed": 21201,
+      "tensors": {
+        "q": {
+          "dtype": "torch.float16",
+          "shape": [
+            1,
+            128,
+            64,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            524288,
+            4096,
+            64,
+            1
+          ]
+        },
+        "k": {
+          "dtype": "torch.float16",
+          "shape": [
+            1,
+            128,
+            64,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            524288,
+            4096,
+            64,
+            1
+          ]
+        },
+        "g": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            128,
+            64,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            524288,
+            4096,
+            64,
+            1
+          ]
+        },
+        "beta": {
+          "dtype": "torch.float16",
+          "shape": [
+            1,
+            128,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            8192,
+            64,
+            1
+          ]
+        },
+        "Aqk": {
+          "dtype": "torch.float16",
+          "shape": [
+            1,
+            128,
+            64,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            524288,
+            4096,
+            64,
+            1
+          ]
+        },
+        "Akk": {
+          "dtype": "torch.float32",
+          "shape": [
+            1,
+            128,
+            64,
+            16
+          ],
+          "storage_offset": 0,
+          "stride": [
+            131072,
+            1024,
+            16,
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "Aqk",
+        "Akk"
+      ],
+      "options": {
+        "num_warps": 1,
+        "num_stages": 3,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          128,
+          8,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          128,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

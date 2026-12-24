@@ -1,0 +1,14 @@
+{
+  "case": "lk010_0",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.9733553850389445,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Ascend 源文件中的 LayerNorm 反向，与通用路径的 lk053_2 为同算法、不同源码定义。沿 X 每 8 个 PID 为一组，完整组并行，尾组逐块回放。各原始梯度槽位不变。",
+  "mode_change": null
+}

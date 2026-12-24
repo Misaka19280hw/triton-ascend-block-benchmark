@@ -1,0 +1,14 @@
+{
+  "case": "gc086",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.7419609048591074,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并同一个头的 4 个 V 块。原仓 36 个配置中选定 BV=64，合并后每组覆盖 256 列。保持 K=8 上的两次归约、4 步递推和最终状态写回。",
+  "mode_change": null
+}

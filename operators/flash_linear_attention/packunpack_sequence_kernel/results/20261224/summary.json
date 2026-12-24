@@ -1,0 +1,14 @@
+{
+  "case": "gc133",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5372253780437148,
+  "passed_pairs": 6,
+  "threshold": 1.5,
+  "review": "沿 Y 合并 16 行，全部有效时并行处理。遇到填充就每 4 行重新判断，整组有效时并行处理，否则逐行保留原分支、行距和列掩码。",
+  "mode_change": null
+}

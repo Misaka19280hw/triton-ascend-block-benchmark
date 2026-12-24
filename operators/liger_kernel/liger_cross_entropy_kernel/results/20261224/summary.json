@@ -1,0 +1,14 @@
+{
+  "case": "lk027_0",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.7111121861418974,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "交叉熵前向按 16 行合并，各行独立保留 64 列归约。拆回标量后按原顺序执行对数、除法与写回。忽略标签时原样清零对应输入行并保留原 loss。仅验证不求梯度的路径。",
+  "mode_change": "simd → mix_simd_simt"
+}

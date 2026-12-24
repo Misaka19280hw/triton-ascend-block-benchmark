@@ -1,0 +1,14 @@
+{
+  "case": "lk040_4",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.2088542063599386,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "Z 轴合并 4 个相邻的 V 梯度输出列块，使用原有点积及邻域，逐块的归约长度不变。",
+  "mode_change": null
+}

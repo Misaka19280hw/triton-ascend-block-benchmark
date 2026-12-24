@@ -1,0 +1,14 @@
+{
+  "case": "gc054",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.0924902549261732,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "沿 X 合并相邻四个槽位块。每组保留原因果掩码、时间方向和分块内反向累加，仍然对 doo 原地读写。每次调用前单独恢复跨块累积值。",
+  "mode_change": null
+}

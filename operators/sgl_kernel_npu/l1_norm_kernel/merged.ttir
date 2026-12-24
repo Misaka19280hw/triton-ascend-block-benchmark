@@ -1,0 +1,93 @@
+#loc = loc("sg035_56_8_8.py":6:0)
+#loc1 = loc(unknown)
+#loc17 = loc("sg035_56_8_8.py":20:34)
+#loc24 = loc("input_ptr"(#loc))
+#loc25 = loc("output_ptr"(#loc))
+#loc26 = loc("batch_size"(#loc))
+#loc40 = loc("buffered_values"(#loc17))
+#loc43 = loc(callsite(#loc1 at #loc40))
+module attributes {hacc.target = #hacc.target<"Ascend950PR_9579">} {
+  tt.func public @l1_norm_kernel(%input_ptr: !tt.ptr<f32> loc("input_ptr"(#loc)), %output_ptr: !tt.ptr<f32> loc("output_ptr"(#loc)), %batch_size: i32 loc("batch_size"(#loc))) attributes {noinline = false} {
+    %c8_i32 = arith.constant 8 : i32 loc(#loc1)
+    %c56_i32 = arith.constant 56 : i32 loc(#loc1)
+    %c1_i32 = arith.constant 1 : i32 loc(#loc1)
+    %physical = tt.get_program_id x : i32
+    %factor = arith.constant 8 : i32
+    %pid = arith.muli %physical, %factor : i32 loc(#loc27)
+    %block_size = arith.subi %batch_size, %c1_i32 : i32 loc(#loc28)
+    %block_size_0 = arith.divsi %block_size, %c56_i32 : i32 loc(#loc29)
+    %block_size_1 = arith.addi %block_size_0, %c1_i32 : i32 loc(#loc30)
+    %row_begin = arith.muli %pid, %block_size_1 : i32 loc(#loc31)
+    %row_end = arith.addi %pid, %c1_i32 : i32 loc(#loc32)
+    %row_end_2 = arith.muli %row_end, %block_size_1 : i32 loc(#loc33)
+    %row_end_3 = arith.minsi %row_end_2, %batch_size : i32 loc(#loc34)
+    %lane = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32>
+    %stride = arith.muli %block_size_1, %c8_i32 : i32
+    %strideV = tt.splat %stride : i32 -> tensor<8xi32>
+    %rowStart = arith.muli %lane, %strideV : tensor<8xi32>
+    %rowStartE = tt.expand_dims %rowStart {axis = 1 : i32} : tensor<8xi32> -> tensor<8x1xi32>
+    %rowStartB = tt.broadcast %rowStartE : tensor<8x1xi32> -> tensor<8x8xi32>
+    %idx = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32>
+    %idxE = tt.expand_dims %idx {axis = 0 : i32} : tensor<8xi32> -> tensor<1x8xi32>
+    %idxB = tt.broadcast %idxE : tensor<1x8xi32> -> tensor<8x8xi32>
+    %cols = arith.addi %rowStartB, %idxB : tensor<8x8xi32> loc(#loc35)
+    scf.for %row_idx = %row_begin to %row_end_3 step %c1_i32  : i32 {
+      %buffered_values = arith.muli %row_idx, %c8_i32 : i32 loc(#loc36)
+      %buffered_values_4 = tt.addptr %input_ptr, %buffered_values : !tt.ptr<f32>, i32 loc(#loc37)
+      %buffered_values_5 = tt.splat %buffered_values_4 : !tt.ptr<f32> -> tensor<8x8x!tt.ptr<f32>> loc(#loc38)
+      %buffered_values_6 = tt.addptr %buffered_values_5, %cols : tensor<8x8x!tt.ptr<f32>>, tensor<8x8xi32> loc(#loc38)
+      %buffered_values_7 = tt.load %buffered_values_6 : tensor<8x8x!tt.ptr<f32>> loc(#loc39)
+      %buffered_values_8 = tt.reshape %buffered_values_7 allow_reorder : tensor<8x8xf32> -> tensor<8x8xf32> loc(#loc42)
+      %buffered_values_9 = "tt.reduce"(%buffered_values_8) <{axis = 1 : i32}> ({
+      ^bb0(%buffered_values_12: f32 loc(callsite(#loc1 at #loc40)), %buffered_values_13: f32 loc(callsite(#loc1 at #loc40))):
+        %buffered_values_14 = arith.addf %buffered_values_12, %buffered_values_13 : f32 loc(#loc44)
+        tt.reduce.return %buffered_values_14 : f32 loc(#loc42)
+      }) : (tensor<8x8xf32>) -> tensor<8xf32> loc(#loc42)
+      %sumE = tt.expand_dims %buffered_values_9 {axis = 1 : i32} : tensor<8xf32> -> tensor<8x1xf32>
+      %buffered_values_10 = tt.broadcast %sumE : tensor<8x1xf32> -> tensor<8x8xf32> loc(#loc41)
+      %buffered_values_11 = arith.divf %buffered_values_7, %buffered_values_10 : tensor<8x8xf32> loc(#loc41)
+      %0 = tt.addptr %output_ptr, %buffered_values : !tt.ptr<f32>, i32 loc(#loc20)
+      %1 = tt.splat %0 : !tt.ptr<f32> -> tensor<8x8x!tt.ptr<f32>> loc(#loc21)
+      %2 = tt.addptr %1, %cols : tensor<8x8x!tt.ptr<f32>>, tensor<8x8xi32> loc(#loc21)
+      tt.store %2, %buffered_values_11 : tensor<8x8x!tt.ptr<f32>> loc(#loc22)
+    } loc(#loc11)
+    tt.return loc(#loc23)
+  } loc(#loc)
+} loc(#loc)
+#loc2 = loc("sg035_56_8_8.py":13:24)
+#loc3 = loc("sg035_56_8_8.py":14:31)
+#loc4 = loc("sg035_56_8_8.py":14:37)
+#loc5 = loc("sg035_56_8_8.py":14:49)
+#loc6 = loc("sg035_56_8_8.py":15:22)
+#loc7 = loc("sg035_56_8_8.py":16:32)
+#loc8 = loc("sg035_56_8_8.py":16:37)
+#loc9 = loc("sg035_56_8_8.py":16:49)
+#loc10 = loc("sg035_56_8_8.py":18:28)
+#loc11 = loc("sg035_56_8_8.py":17:36)
+#loc12 = loc("sg035_56_8_8.py":19:56)
+#loc13 = loc("sg035_56_8_8.py":19:46)
+#loc14 = loc("sg035_56_8_8.py":19:70)
+#loc15 = loc("sg035_56_8_8.py":19:34)
+#loc16 = loc("standard.py":302:36)
+#loc18 = loc("standard.py":272:15)
+#loc19 = loc("sg035_56_8_8.py":20:27)
+#loc20 = loc("sg035_56_8_8.py":22:25)
+#loc21 = loc("sg035_56_8_8.py":22:49)
+#loc22 = loc("sg035_56_8_8.py":22:55)
+#loc23 = loc("sg035_56_8_8.py":17:4)
+#loc27 = loc("pid"(#loc2))
+#loc28 = loc("block_size"(#loc3))
+#loc29 = loc("block_size"(#loc4))
+#loc30 = loc("block_size"(#loc5))
+#loc31 = loc("row_begin"(#loc6))
+#loc32 = loc("row_end"(#loc7))
+#loc33 = loc("row_end"(#loc8))
+#loc34 = loc("row_end"(#loc9))
+#loc35 = loc("cols"(#loc10))
+#loc36 = loc("buffered_values"(#loc12))
+#loc37 = loc("buffered_values"(#loc13))
+#loc38 = loc("buffered_values"(#loc14))
+#loc39 = loc("buffered_values"(#loc15))
+#loc41 = loc("buffered_values"(#loc19))
+#loc42 = loc(callsite(#loc16 at #loc40))
+#loc44 = loc(callsite(#loc18 at #loc42))

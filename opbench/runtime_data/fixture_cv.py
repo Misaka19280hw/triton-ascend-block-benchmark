@@ -1,5 +1,15 @@
 """Rebuild measured inputs, validate outputs and prepare the launch callback."""
 from reference import REFS, reference, validate
+from cv20_reference import prepare_cv20, check_cv20
+from cv21_reference import initialize_cv21, check_cv21
+from cv24_reference import initialize_cv24, check_cv24
+from cv25_reference import initialize_cv25, check_cv25
+from cv27_reference import initialize_cv27, check_cv27
+from oja27_reference import initialize_oja27, check_oja27
+from gsa28_reference import initialize_gsa28, check_gsa28
+from dqk28_reference import initialize_dqk28, check_dqk28
+from simple31_reference import initialize_simple31, check_simple31
+from tri_reference34 import initialize_tri34, check_tri34
 
 def chunk_output_reference(torch, args, buffers, guard):
     """Independent FP64 reference for the fixed-length IPLR chunk output."""
@@ -112,6 +122,25 @@ def prepare(n):
         buf = slabs[k] = x.npu()
         tensors[k] = buf.as_strided(shape, stride, guard + offset)
     values = [tensors.get(k, r['args'][k]) for k in r['order']]
+    # Snapshot the inter-chunk prefix values before each in-place suffix sum.
+    refs27 = initialize_cv27(n, torch, r['args'], buffers, slabs, guard)
+    if n == 'gc054':
+        assert cfg.get('restore', {}).get(n) == ['doo']
+    refs_oja27 = initialize_oja27(n, torch, r['args'], buffers, slabs, guard)
+    if refs_oja27 is not None:
+        assert cfg.get('restore', {}).get(n, []) == (['o'] if n == 'fl056' else [])
+    refs_tri34 = initialize_tri34(n, torch, r['args'], buffers, slabs, guard)
+    if refs_tri34 is not None:
+        assert not cfg.get('restore', {}).get(n, [])
+    refs_simple31 = initialize_simple31(n, torch, r['args'], buffers, slabs, guard)
+    if refs_simple31 is not None:
+        assert not cfg.get('restore', {}).get(n, [])
+    refs_dqk28 = initialize_dqk28(n, torch, r['args'], buffers, slabs, guard)
+    if refs_dqk28 is not None:
+        assert not cfg.get('restore', {}).get(n, [])
+    refs_gsa28 = initialize_gsa28(n, torch, r['args'], buffers, slabs, guard)
+    if refs_gsa28 is not None:
+        assert cfg.get('restore', {}).get(n, []) == (['o'] if n == 'fl088' else ['dv', 'dg'])
     snapshots = {}
     for k in cfg.get('restore', {}).get(n, []):
         snapshots[k] = slabs[k][guard:-guard].clone()
@@ -125,6 +154,9 @@ def prepare(n):
 
     def digest(t):
         return sha(memoryview(t.view(torch.uint8).numpy()))
+    refs21 = initialize_cv21(n, torch, r['args'], buffers, slabs, guard)
+    refs24 = initialize_cv24(n, torch, r['args'], buffers, slabs, guard)
+    refs25 = initialize_cv25(n, torch, r['args'], buffers, slabs, guard)
     init = {k: digest(x) for k, x in buffers.items()}
 
     def check():
@@ -147,6 +179,7 @@ def prepare(n):
             slabs[k].copy_(buffers[k])
     baseline = None
     own_ref = {}
+    extra_refs = prepare_cv20(n, torch, r['args'], buffers, guard)
     numeric = n in REFS
     if numeric:
         references = reference(n, torch, r, buffers, guard)
@@ -178,6 +211,36 @@ def prepare(n):
                 torch.testing.assert_close(val, fp64, atol=1.2e-7, rtol=0.002)
                 info.setdefault('independent_fp64', {})[label] = dict(
                     count=val.numel(), max_error=float((val - fp64).abs().max()), atol=1.2e-7, rtol=0.002)
+            if extra_refs is not None:
+                assert set(extra_refs) == set(got) and baseline == got
+                check_cv20(n, torch, extra_refs, slabs, guard, info, label)
+            if refs21 is not None:
+                assert set(got) == set(refs21) and baseline == got
+                check_cv21(n, torch, refs21, slabs, guard, info, label)
+            if refs24 is not None:
+                assert set(got) == set(refs24) and baseline == got
+                check_cv24(n, torch, refs24, slabs, guard, info, label)
+            if refs25 is not None:
+                assert set(got) == set(refs25) and baseline == got
+                check_cv25(n, torch, refs25, slabs, guard, info, label)
+            if refs27 is not None:
+                assert set(got) == set(refs27) and baseline == got
+                check_cv27(n, torch, refs27, slabs, guard, info, label)
+            if refs_oja27 is not None:
+                assert set(got) == set(refs_oja27) and baseline == got
+                check_oja27(n, torch, refs_oja27, slabs, guard, info, label)
+            if refs_gsa28 is not None:
+                assert set(got) == set(refs_gsa28) and baseline == got
+                check_gsa28(n, torch, refs_gsa28, slabs, guard, info, label)
+            if refs_dqk28 is not None:
+                assert set(got) == set(refs_dqk28) and baseline == got
+                check_dqk28(n, torch, refs_dqk28, slabs, guard, info, label)
+            if refs_tri34 is not None:
+                assert set(got) == set(refs_tri34) and baseline == got
+                check_tri34(n, torch, refs_tri34, slabs, guard, info, label, r['args'])
+            if refs_simple31 is not None:
+                assert set(got) == set(refs_simple31) and baseline == got
+                check_simple31(n, torch, refs_simple31, slabs, guard, info, label)
             own_ref[label] = got
             for _ in range(3):
                 launch(label)

@@ -1,0 +1,14 @@
+{
+  "case": "gc100",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 6.460782212216451,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Z 轴并行合并 32 个逻辑 PID，逐项保留块号上下界和因果判断。仅在组内存在有效写入时进入原写回分支，并按每个 PID 的原条件写入。",
+  "mode_change": "simd → mix_simd_simt"
+}

@@ -1,5 +1,5 @@
 {
-  "id": "SRC0438",
+  "id": "vl023_14336_8",
   "definition_id": 438,
   "name": "_build_final_chunk_indices_kernel",
   "kernel_symbol": "_build_final_chunk_indices_kernel",
@@ -8,9 +8,9 @@
   "type": "vv",
   "repo": "vllm-ascend",
   "path": "operators/vllm_ascend/_build_final_chunk_indices_kernel",
-  "implementation": "source_archive",
-  "runner": null,
-  "validation": "SOURCE_ONLY",
+  "implementation": "manual_ttir_pair",
+  "runner": "ttir",
+  "validation": "PAIRED_VALIDATED",
   "source": {
     "repository": "TritonAscendTest/vllm-ascend",
     "revision": "30d4b84c7da4c27d6a1b3c257896c12de8f8280b",
@@ -21,6 +21,20 @@
     "sha256": "b1cd05ad825524c9c95a32ffda056741018cd049c1658bb19a5a7b82750911b6",
     "repository_license": "Apache-2.0"
   },
-  "case_count": 0,
-  "reason": "No reviewed F1 and manual TTIR pair in this snapshot."
+  "case_count": 1,
+  "baseline_id": "baseline",
+  "required_input_file": null,
+  "execution": {
+    "kernel": "kernels.py",
+    "kernel_sha256": "f3cb5d93b3f6ef633e5b5ec8004d04c522cd90325000dae74e4ef53f0813e475",
+    "preserve_decorators": true,
+    "fixed_launch": true,
+    "precision_suite": "other"
+  },
+  "correctness": {
+    "mode": "generated_inputs",
+    "runner": "opbench/runtime.py",
+    "checked_before_profiling": true
+  },
+  "historical_result": "results/20261224/summary.json"
 }

@@ -26,8 +26,10 @@ def case_path(name, root=ROOT):
 
 
 def retained(entry):
-    """Exclude a case if a valid paired replay contradicted its archived pass."""
-    return bool(entry["runner"]) and entry["validation"] not in {"PAIRED_BELOW_THRESHOLD", "PAIRED_MIXED"}
+    """Keep the replay available while excluding unresolved correctness and scope issues."""
+    return bool(entry["runner"]) and entry["validation"] not in {
+        "PAIRED_BELOW_THRESHOLD", "PAIRED_MIXED", "UNDER_REVIEW"
+    }
 
 
 def select(query, root=ROOT):
@@ -77,6 +79,11 @@ def build(root=ROOT):
                     validation[name] = "PAIRED_MIXED"
                 else:
                     validation[name] = states[state]
+    holds = load(root / "docs/under-review.json")
+    if set(holds) - hits or not all(isinstance(v, str) and v.strip() for v in holds.values()):
+        raise ValueError("Review entries must identify an executable case and a reason")
+    for name in holds:
+        validation[name] = "UNDER_REVIEW"
     counts = Counter((row["repo"], row["kernel"].lower()) for row in inv)
     result = []
     for row in inv:

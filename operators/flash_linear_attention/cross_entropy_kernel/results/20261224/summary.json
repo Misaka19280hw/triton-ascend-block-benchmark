@@ -1,0 +1,14 @@
+{
+  "case": "gc023",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.5985209588713682,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 4 行，保留逐行交叉熵和原地梯度。遇到忽略标签时按原逻辑逐行处理，该行清零梯度并保留原 loss。并行和逐行路径各保留两处同步，计时前逐次恢复 logits 和 loss。",
+  "mode_change": "simd → mix_simd_simt"
+}

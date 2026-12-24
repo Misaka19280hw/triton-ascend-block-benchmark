@@ -1,0 +1,64 @@
+{
+  "order": [
+    "dy_ptr",
+    "dy_stride",
+    "y_ptr",
+    "y_stride",
+    "dx_ptr",
+    "dx_stride",
+    "n_rows",
+    "n_cols",
+    "BLOCK_SIZE"
+  ],
+  "args": {
+    "dy_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "dy_stride": 64,
+    "y_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "y_stride": 64,
+    "dx_ptr": {
+      "shape": [
+        56,
+        64
+      ],
+      "stride": [
+        64,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "dx_stride": 64,
+    "n_rows": 56,
+    "n_cols": 64,
+    "BLOCK_SIZE": 256
+  },
+  "options": {
+    "num_warps": 4
+  },
+  "writes": [
+    "dx_ptr"
+  ],
+  "seed": 2805
+}

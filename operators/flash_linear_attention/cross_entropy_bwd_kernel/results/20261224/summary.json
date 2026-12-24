@@ -1,0 +1,14 @@
+{
+  "case": "gc018",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.8658754910361224,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 行交叉熵反向。整组有效时并行计算，含忽略标签时逐行执行原分支，保留各行 dloss 条件读取、词表掩码和梯度公式。",
+  "mode_change": null
+}

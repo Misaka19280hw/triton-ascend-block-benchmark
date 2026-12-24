@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sys
 
 from run import require, sha
 
@@ -71,6 +72,18 @@ def build(root, row, dest, case):
         rec = prior["compiled"][label]
         require(rec["grid"] == case[grid] and rec["mask"] == 262647, "Invalid launch metadata")
         require(rec["input"] == sha(file) == case[key]["original_sha256"], "Unapproved TTIR")
+    if f1.is_relative_to(root / "native20"):
+        # These searches tested multiple shapes and candidates in one worker.
+        # Materialize just the frozen pair, never the search or the autotuner.
+        sys.path.insert(0, str(REPO))
+        from opbench.catalog import select
+        from opbench.runtime import _prepare_case
+        data = REPO / "opbench/runtime_data"
+        recipe = read(data / "recipes.json")[tag]
+        require(recipe["arm"] == arm, "Unapproved variant")
+        library = read(REPO / "data/manifest.json")["measurement_library_sha256"]
+        return _prepare_case(REPO, data, select(tag)[0], case, recipe, library,
+                             dest, False, False)
     source = (base / "device.py").read_text(encoding="utf8")
     files = ["config.json"]
     if "from vv import" in source:
@@ -113,7 +126,7 @@ def main():
     require(not out.is_relative_to(REPO), "Keep private runtime sources out of the repository")
     cases = {z["case"]:z for z in read(REPO / "data/manifest.json")["cases"]}
     rows = {}
-    for batch in ("native18", "native19"):
+    for batch in ("native18", "native19", "native20"):
         path = root / batch / "retained.csv"
         if path.is_file():
             with path.open(encoding="utf-8-sig", newline="") as f:

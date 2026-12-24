@@ -1,0 +1,14 @@
+{
+  "case": "fl103",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.888817046206511,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "将同一头连续的 8 个 32 列 V 块合并。物理 PID 乘 8 后按原映射解码，保持原 8 行归约、时间循环与门控逻辑。",
+  "mode_change": null
+}

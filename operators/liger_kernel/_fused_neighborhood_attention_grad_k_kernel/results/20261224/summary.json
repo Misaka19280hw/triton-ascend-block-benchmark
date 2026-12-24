@@ -1,0 +1,14 @@
+{
+  "case": "lk039_3",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.807120565526686,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "Z 轴将 4 个输出块拼在一起，保持原有转置地址、归约和缩放，未增加转置或改动输入布局。",
+  "mode_change": null
+}

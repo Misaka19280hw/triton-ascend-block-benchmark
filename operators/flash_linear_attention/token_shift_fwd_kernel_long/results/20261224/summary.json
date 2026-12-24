@@ -6,9 +6,9 @@
   "timing_file": "timings.json",
   "batches": 10,
   "samples_per_batch": 16,
-  "speedup": 3.5914626960547245,
+  "speedup": 3.693103410154966,
   "passed_pairs": 10,
   "threshold": 1.5,
-  "review": "Y 轴并行合并 8 个序列。每个逻辑 PID 独立判断首行，分支按行掩码执行，保留原列掩码、两支减法和时间循环。",
+  "review": "沿 Y 合并 8 个相邻的通道块。组内时间位置相同，保留原有标量 scf.if 和原分支内的读写、减法及边界。",
   "mode_change": null
 }

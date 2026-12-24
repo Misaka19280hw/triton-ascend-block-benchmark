@@ -1,0 +1,14 @@
+{
+  "case": "gc066",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.7779315514006218,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 3 个相邻的 64 行状态块，物理网格从 3×1×224 缩至 1×1×224。每个位置仍沿原有时间顺序累加，保留分段、门控和首段写回边界。",
+  "mode_change": null
+}

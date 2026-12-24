@@ -1,0 +1,14 @@
+{
+  "case": "fl087",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.7819550607292443,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "沿 X 合并 6 个 V 块，保留原 K 循环、门控和点积顺序。原来只有 i_v 为零的 PID 写出 A，合并后仍恰好写一次。",
+  "mode_change": null
+}

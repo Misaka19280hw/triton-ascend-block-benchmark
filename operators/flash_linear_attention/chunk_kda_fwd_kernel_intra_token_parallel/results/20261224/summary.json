@@ -1,0 +1,14 @@
+{
+  "case": "gc092",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.941375070700283,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 合并 8 个相邻头块，每块原先覆盖 8 个头。保留 64 通道归约、16 列子块及两份输出各自的三角写回。",
+  "mode_change": null
+}

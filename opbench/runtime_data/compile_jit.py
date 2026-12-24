@@ -35,6 +35,8 @@ def compile_inputs(tag, r, info, tensors):
     opts = opt.copy()
     if 'num_warps' in bound:
         opts['num_warps'] = native.metadata.num_warps
+    if 'num_stages' in bound:
+        opts['num_stages'] = native.metadata.num_stages
     if tag not in ('V04-04', 'V53-02'):
         opts['block_compile_context'] = (arch, a, tuple(cap), st)
 
@@ -80,5 +82,11 @@ def compile_inputs(tag, r, info, tensors):
         info['same_f1_bins'] = info['compiled']['f1']['binary'] == info['compiled']['noop']['binary']
         if tag == 'V04-04':
             assert info['same_f1_bins']
-        add(cfg['arm'], Path('approved.merged').read_text(), cfg['merged_grid'])
+        if cfg['arm'] == 'reconstructed':
+            src = reconstructed_source(r, native)
+            obj = build(src, target=GPUTarget('npu', arch, 0), options=opts.copy())
+            add('reconstructed', obj.asm['ttir'], cfg['merged_grid'], obj)
+            info['compiled']['reconstructed']['source_sha256'] = cfg['reconstructed_sha256']
+        else:
+            add(cfg['arm'], Path('approved.merged').read_text(), cfg['merged_grid'])
     return jobs

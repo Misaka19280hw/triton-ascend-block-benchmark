@@ -1,0 +1,4519 @@
+{
+  "backend": {
+    "max_shared_mem": 1,
+    "num_aicore": 28,
+    "num_vectorcore": 56
+  },
+  "probe_count": 9,
+  "util_source": "bc6383e1482705a7be5d8b7f0a00c2af5cf9d35b31ee4e0e6b3b267aff8e76aa",
+  "counts": {
+    "no_autotune_decorator": 107,
+    "other_parameters": 44,
+    "different_axis": 5,
+    "maximum_on_axis": 34,
+    "larger_available": 2
+  },
+  "cases": [
+    {
+      "case": "lk001_4",
+      "repo": "LigerKernel",
+      "source_sha256": "1487dcbbf92e7b36408f716fc8cd3edab86125f25cde5afb0dee798e55998ff5",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.929092234472693
+    },
+    {
+      "case": "lk002_4",
+      "repo": "LigerKernel",
+      "source_sha256": "9763895e1cf9e96bccc0e538a49bd6385bd9e019269a2699ee5daa30b8345474",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.8783602309046472
+    },
+    {
+      "case": "lk003_4",
+      "repo": "LigerKernel",
+      "source_sha256": "21586f9c4195718f775d4c80f73652a6393475885c1c5b9b5c9f29f5fcbb8abc",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        112,
+        1,
+        1
+      ],
+      "merged_grid": [
+        28,
+        1,
+        1
+      ],
+      "archived_speedup": 1.752155508070941
+    },
+    {
+      "case": "L09-05",
+      "repo": "LigerKernel",
+      "source_sha256": "5fd2a6435a828f3ee74b8a7a3fa873744275091cdd1ff760f7640c4880a7b724",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        16,
+        1,
+        1
+      ],
+      "merged_grid": [
+        4,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6659056587155798
+    },
+    {
+      "case": "lk010_0",
+      "repo": "LigerKernel",
+      "source_sha256": "9bd8a994a45d8b4bffd163e82b92041123a2f884e5096e9c688636b3f4977f50",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.9733553850389445
+    },
+    {
+      "case": "lk011",
+      "repo": "LigerKernel",
+      "source_sha256": "acc2f967d7e4ba7962dffd22f2db011b8782a608033991aaeebb7ca04485e46c",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6721195581776973
+    },
+    {
+      "case": "lk012",
+      "repo": "LigerKernel",
+      "source_sha256": "1d243c6a6ba7680de2cf8c85df023467b2bba9b81c99dd9891dd9cff992e3ee9",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        896,
+        1,
+        1
+      ],
+      "archived_speedup": 1.8274377650009381
+    },
+    {
+      "case": "lk015_0",
+      "repo": "LigerKernel",
+      "source_sha256": "8e517f5726392734bdb559878989065e27f89c94cac85e3132736ae3e9946044",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        112,
+        1,
+        1
+      ],
+      "merged_grid": [
+        28,
+        1,
+        1
+      ],
+      "archived_speedup": 1.530191549765627
+    },
+    {
+      "case": "lk016",
+      "repo": "LigerKernel",
+      "source_sha256": "46d018751d8a8cde5cfa3f0ac928cdc833002b6f69ecf6a7c62816f3fd07a4b6",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        112,
+        1,
+        1
+      ],
+      "merged_grid": [
+        56,
+        1,
+        1
+      ],
+      "archived_speedup": 1.697532334342693
+    },
+    {
+      "case": "lk020_9",
+      "repo": "LigerKernel",
+      "source_sha256": "67385607cc5683a1602a0b2a9cfe21485a7137b2da8e01e3184a6ee97fb36071",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6609509388249546
+    },
+    {
+      "case": "lk022_0",
+      "repo": "LigerKernel",
+      "source_sha256": "d08fd0cf414a68ffa1b131032c3429ab2e598219c1275a0cd38834fe751eb702",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.8014142089493101
+    },
+    {
+      "case": "lk026_9",
+      "repo": "LigerKernel",
+      "source_sha256": "3e4e943d76198e72a9432869a61c7ae4faf7081cc7e808c798f9927243005c45",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 2.1147521517857415
+    },
+    {
+      "case": "lk027_0",
+      "repo": "LigerKernel",
+      "source_sha256": "593db7d597c9a326b800c7edeb4283dcea0ebd8191f445be1e9b1fa039d03032",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        64,
+        1,
+        1
+      ],
+      "archived_speedup": 1.7111121861418974
+    },
+    {
+      "case": "DyT_1024_beta1",
+      "repo": "LigerKernel",
+      "source_sha256": "2e3ea8033ce0a5f08a075b9b5c4f0d1709649c9f8e6ecc7082cc300181671b58",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        4096,
+        1
+      ],
+      "merged_grid": [
+        1,
+        1024,
+        1
+      ],
+      "archived_speedup": 3.4685815703755
+    },
+    {
+      "case": "lk029_0",
+      "repo": "LigerKernel",
+      "source_sha256": "ba4df1d2b8f9c0e7e1e4ac4ed5fddf1fff8c1620ec734f8090510e6282ed73e1",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        56,
+        1
+      ],
+      "merged_grid": [
+        1,
+        14,
+        1
+      ],
+      "archived_speedup": 2.0150811647992612
+    },
+    {
+      "case": "lk030_0",
+      "repo": "LigerKernel",
+      "source_sha256": "c02d6f9ff53fe42e4d3b0092a0806c4119823e737c02cd282df8adf261238f80",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 2.8833240627573256
+    },
+    {
+      "case": "lk031_0",
+      "repo": "LigerKernel",
+      "source_sha256": "2ee519fd49c883ea166367262fdf6706bc4db61f41c22ef35a7f091b210c9628",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 4.519010630938636
+    },
+    {
+      "case": "lk033",
+      "repo": "LigerKernel",
+      "source_sha256": "8d0c01dd9616da4f9daee155ad705ce7d822f0706bd0420cd8a27342d129a099",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 2.3233902416845367
+    },
+    {
+      "case": "lk034_0",
+      "repo": "LigerKernel",
+      "source_sha256": "8fd1a8d79a16af82d92560504dfa67af29c908a7b0e4e9a9eba9d9bb8e0b7d74",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 2.0297170450176507
+    },
+    {
+      "case": "lk035",
+      "repo": "LigerKernel",
+      "source_sha256": "fcb8e88c931ede038ff3d9622ffbaaeac094538e94c254c21a19b575c1836003",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        128,
+        1,
+        1
+      ],
+      "merged_grid": [
+        8,
+        1,
+        1
+      ],
+      "archived_speedup": 1.732896762901699
+    },
+    {
+      "case": "lk037_1",
+      "repo": "LigerKernel",
+      "source_sha256": "c0ab57f1f4ed815fb9d755be56ad84611c80859cd7f4af6dd248b6a2ea2d6d85",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        4
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "archived_speedup": 3.2233493035110605
+    },
+    {
+      "case": "lk042",
+      "repo": "LigerKernel",
+      "source_sha256": "fe715221d47e567cb0d5b3787fd6c0f577cd2bafd6616390a00dde08caad4542",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 2.816061198459079
+    },
+    {
+      "case": "lk043",
+      "repo": "LigerKernel",
+      "source_sha256": "4797ad259b75a9061d2df7d2be7191484f0522cff8922776d978dba65631146c",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 5.164006766326539
+    },
+    {
+      "case": "lk044",
+      "repo": "LigerKernel",
+      "source_sha256": "d9249ed593ed173324516cbea84ec112850314586dd3a5e3f8d571613597c2da",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        896,
+        1,
+        1
+      ],
+      "merged_grid": [
+        56,
+        1,
+        1
+      ],
+      "archived_speedup": 7.068371703220951
+    },
+    {
+      "case": "lk046",
+      "repo": "LigerKernel",
+      "source_sha256": "a2a6d6223acf452305f840b699f1dfcaa8fe84436d3957f504a7e5e1b4e5c707",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        8,
+        224,
+        1
+      ],
+      "merged_grid": [
+        8,
+        28,
+        1
+      ],
+      "archived_speedup": 2.0456633857622517
+    },
+    {
+      "case": "lk047",
+      "repo": "LigerKernel",
+      "source_sha256": "769312a3204185f267352888ffe98ac12b7811234056d0c6fbebb834e45ef4cf",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        8,
+        224,
+        1
+      ],
+      "merged_grid": [
+        8,
+        28,
+        1
+      ],
+      "archived_speedup": 2.0009357927640843
+    },
+    {
+      "case": "lk049",
+      "repo": "LigerKernel",
+      "source_sha256": "7fe9dd6a8674765824e0a0db0165d2274911a7a01a3bb350bb0f6eee01c4c338",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 2.6596768475390657
+    },
+    {
+      "case": "lk050",
+      "repo": "LigerKernel",
+      "source_sha256": "9f844a5649792f1cbe644c63c9352dc714e2eca9d087e4622d0c3b444d5ccb27",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 2.0130623948764113
+    },
+    {
+      "case": "lk051",
+      "repo": "LigerKernel",
+      "source_sha256": "d110dce6a9e17a861acbbf69efb3556f38b369f7d767b8623563acad2be68997",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 2.847753807986878
+    },
+    {
+      "case": "lk052",
+      "repo": "LigerKernel",
+      "source_sha256": "d86b4c448bfa2a68d9b334ac5858e4109a67792b32e35939a8f37586be58e9da",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 2.5549824985214036
+    },
+    {
+      "case": "lk053_2",
+      "repo": "LigerKernel",
+      "source_sha256": "1edf1ac016af5b192c422452c932028d37f94cd4728db86be41d57c24016fead",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 2.1362930729130927
+    },
+    {
+      "case": "lk054",
+      "repo": "LigerKernel",
+      "source_sha256": "2a7b3d7b42f9a77aa1757e94348b376d5cfb844bf102b75cc4b1e1900ff0d550",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        256,
+        8,
+        1
+      ],
+      "merged_grid": [
+        8,
+        8,
+        1
+      ],
+      "archived_speedup": 2.2932863613686347
+    },
+    {
+      "case": "lk057",
+      "repo": "LigerKernel",
+      "source_sha256": "4202c3c86b1fccb5081b07c263ea7533336c396631dcfd6d627c44c165662929",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 2.321565071833354
+    },
+    {
+      "case": "lk059",
+      "repo": "LigerKernel",
+      "source_sha256": "85f00bafb0b93d27df53e301beb4e88449cf6a79baca80f11f18b65bb31f7542",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        64,
+        1,
+        1
+      ],
+      "archived_speedup": 1.557333743509976
+    },
+    {
+      "case": "lk060",
+      "repo": "LigerKernel",
+      "source_sha256": "dd4ab25190de4c9356997f57bf3e101dc609b2e469c011550e235c9dafbf0541",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 2.700100171290358
+    },
+    {
+      "case": "lk061_1",
+      "repo": "LigerKernel",
+      "source_sha256": "1c53a3f5fddb8c2495f574de1be52e894860868b368842aea51ee3e20d5d20ad",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 2.078710791495978
+    },
+    {
+      "case": "lk062",
+      "repo": "LigerKernel",
+      "source_sha256": "725871cf1b5bf4abafa2fd0a8c6babc18eea87a75c210f245baee0a8b6d31f86",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        256,
+        1,
+        1
+      ],
+      "archived_speedup": 2.0641489270732087
+    },
+    {
+      "case": "lk064",
+      "repo": "LigerKernel",
+      "source_sha256": "6f4af296ab328b9c1d5322bae4efa916a6393f132a058f169e98d8caefd9db20",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "archived_speedup": 1.8267985262414224
+    },
+    {
+      "case": "lk065",
+      "repo": "LigerKernel",
+      "source_sha256": "f0591fc713f5c347bace8e154611d1aee7a6327c26f4797eb0ab366111359deb",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 3.161594607122085
+    },
+    {
+      "case": "lk067",
+      "repo": "LigerKernel",
+      "source_sha256": "f3189c6fc06e68abaf05015433fca7c1a1397aa85d9131c8f876907ce92707e1",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 3.3735718234606553
+    },
+    {
+      "case": "lk069",
+      "repo": "LigerKernel",
+      "source_sha256": "846d51fb22276cd9a7c631f198141ee868072e2398f73d230483403774f22064",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6303401281893546
+    },
+    {
+      "case": "lk070",
+      "repo": "LigerKernel",
+      "source_sha256": "7270ed6c0073d80d3c18360a3a2368fc156bb0ec58c060d1fd5f45d2032f4afb",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        256,
+        1,
+        1
+      ],
+      "archived_speedup": 1.5291535209685874
+    },
+    {
+      "case": "lk071",
+      "repo": "LigerKernel",
+      "source_sha256": "6d1f16e29da11e22ac7b3dcc9232c2f33b948d9be5373e70bede65dbca985464",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 2.5728565684073192
+    },
+    {
+      "case": "lk072",
+      "repo": "LigerKernel",
+      "source_sha256": "8eb0065975d744e7de52789797c802e620137a47b6cebd4e6938f979daca3a04",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        3584,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 5.293933168129421
+    },
+    {
+      "case": "lk073",
+      "repo": "LigerKernel",
+      "source_sha256": "281fd15e18b1934a13e462cd7c3811fb400407c02fd04113c977049cd7e735dc",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 2.1434929154919398
+    },
+    {
+      "case": "lk074",
+      "repo": "LigerKernel",
+      "source_sha256": "38adc1a09debc282972e57987dea1a213831e2a90b7df48066f88e49b23731a5",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6595292951911675
+    },
+    {
+      "case": "gc015",
+      "repo": "flash-linear-attention",
+      "source_sha256": "be81b0b368e5213a8269877f963331150eddb541f8e7c2b8edd9ee0027a0eeb0",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        128,
+        4,
+        1
+      ],
+      "merged_grid": [
+        32,
+        4,
+        1
+      ],
+      "archived_speedup": 1.8692059024845422
+    },
+    {
+      "case": "gc019",
+      "repo": "flash-linear-attention",
+      "source_sha256": "0d7a3dfba3e9a6b6b9c0f66ed2ef0823251adf12face5b0a667cffabb502e5aa",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        896,
+        1,
+        1
+      ],
+      "merged_grid": [
+        112,
+        1,
+        1
+      ],
+      "archived_speedup": 1.658294196033175
+    },
+    {
+      "case": "gc018",
+      "repo": "flash-linear-attention",
+      "source_sha256": "769f4bf903bade680bb1c650d1a71c6b56284a4277b9c4fd25e9f80c7e902582",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        896,
+        1,
+        1
+      ],
+      "merged_grid": [
+        112,
+        1,
+        1
+      ],
+      "archived_speedup": 1.8658754910361224
+    },
+    {
+      "case": "gc020",
+      "repo": "flash-linear-attention",
+      "source_sha256": "2abe591096417982812cc603fe377aff6fe76e47fac6c9dd92237afad9b9260a",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 8.927236485182567
+    },
+    {
+      "case": "gc021",
+      "repo": "flash-linear-attention",
+      "source_sha256": "c054a5aeacd53b37a525a22ce44016dbf3fe6c0f4d4fde552f31cb3a3efd5a3c",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "archived_speedup": 2.595101590539749
+    },
+    {
+      "case": "fl001",
+      "repo": "flash-linear-attention",
+      "source_sha256": "16e322e7497b599442b776d5b42e713a5cecaf14d7bcb373a146abfa8e1b8eac",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "archived_speedup": 4.623806953960059
+    },
+    {
+      "case": "gc023",
+      "repo": "flash-linear-attention",
+      "source_sha256": "31784755418ebea9b9fc7a68a998bb70f2f9a2f162221cf32d9a1ad2f910f363",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1088,
+        1,
+        1
+      ],
+      "merged_grid": [
+        272,
+        1,
+        1
+      ],
+      "archived_speedup": 1.5985209588713682
+    },
+    {
+      "case": "gc022",
+      "repo": "flash-linear-attention",
+      "source_sha256": "a5cbb63cd5c03a3ea6e3e5c6fb91c82b44acd57a07b454f0df61267c2daee0aa",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "archived_speedup": 2.5739359487262234
+    },
+    {
+      "case": "gc024",
+      "repo": "flash-linear-attention",
+      "source_sha256": "fdc25376397b1c076470e072b17cf3777c715049a723b5a80031c9f5248dfc8a",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [2, 4, 8, 16]]",
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "merged_grid": [
+        2048,
+        1,
+        1
+      ],
+      "archived_speedup": 2.6438618008942183
+    },
+    {
+      "case": "gc029",
+      "repo": "flash-linear-attention",
+      "source_sha256": "fbb3d1d3ad298f8edb500fa6af239b295da11fb29707dc0b266ebe690493fa26",
+      "mode": "different_axis",
+      "selected": {
+        "BLOCK_SIZE": 1024
+      },
+      "config_expression": "[triton.Config({'BLOCK_SIZE': BLOCK_SIZE}, num_warps=NUM_WARPS, num_stages=NUM_STAGES) for BLOCK_SIZE in [1024, 2048, 4096, 8192] for NUM_WARPS in NUM_WARPS_AUTOTUNE for NUM_STAGES in [1, 2, 4]]",
+      "grid": [
+        14336,
+        1,
+        1
+      ],
+      "merged_grid": [
+        1792,
+        1,
+        1
+      ],
+      "archived_speedup": 1.7352104696014647,
+      "alternatives": {
+        "BLOCK_SIZE": [
+          1024,
+          2048,
+          4096,
+          8192
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [],
+      "larger": [],
+      "program_ids": [
+        "row_idx = tl.program_id(0)"
+      ]
+    },
+    {
+      "case": "gc028",
+      "repo": "flash-linear-attention",
+      "source_sha256": "30ed5c0f0eb5e4f97b9615e5d1741ce88b3c59f2aa19a0030bffaeb464dafcc9",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=NUM_WARPS, num_stages=NUM_STAGES) for NUM_WARPS in [32] for NUM_STAGES in [4]]",
+      "grid": [
+        14336,
+        1,
+        1
+      ],
+      "merged_grid": [
+        896,
+        1,
+        1
+      ],
+      "archived_speedup": 2.305985787864495
+    },
+    {
+      "case": "gc031",
+      "repo": "flash-linear-attention",
+      "source_sha256": "627ecd450d59689dc68e9ec933213bc12f400e936be6c10816ffff80c7535ca3",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in NUM_WARPS_AUTOTUNE]",
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "merged_grid": [
+        2048,
+        1,
+        1
+      ],
+      "archived_speedup": 4.655227634083792
+    },
+    {
+      "case": "gc032",
+      "repo": "flash-linear-attention",
+      "source_sha256": "d2681a80e0fcbcb56e2a7f3fb068e35ebabdc0d3c57d05d6ade9957b8b35c4db",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in NUM_WARPS_AUTOTUNE]",
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "merged_grid": [
+        1024,
+        1,
+        1
+      ],
+      "archived_speedup": 2.0126694871649278
+    },
+    {
+      "case": "gc035",
+      "repo": "flash-linear-attention",
+      "source_sha256": "cd631be14dcc736102df7ca951a785f82a9bb5b7973088a59011b2dbb65cfdda",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [2, 4, 8, 16]]",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "archived_speedup": 3.868842880199768
+    },
+    {
+      "case": "fl006",
+      "repo": "flash-linear-attention",
+      "source_sha256": "825fbfae3cec0a0e1d204d4e7d256374ab8d8d33bf0ef0b3ce615246d9c0b000",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        256,
+        1,
+        1
+      ],
+      "archived_speedup": 2.917546361719096
+    },
+    {
+      "case": "gc038",
+      "repo": "flash-linear-attention",
+      "source_sha256": "53f8533be5473bd0c65cb3bfd29938088a2d87f177f21154cb0c73487a5a6b5f",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [2, 3, 4]]",
+      "grid": [
+        16,
+        32,
+        16
+      ],
+      "merged_grid": [
+        16,
+        32,
+        1
+      ],
+      "archived_speedup": 6.961638908128437
+    },
+    {
+      "case": "gc042",
+      "repo": "flash-linear-attention",
+      "source_sha256": "d34352b537c40d7d093bdfc4bcc9e23266f056467514e14af930dc63315f131b",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [1, 2, 3]]",
+      "grid": [
+        32,
+        512,
+        1
+      ],
+      "merged_grid": [
+        1,
+        512,
+        1
+      ],
+      "archived_speedup": 8.330374820139442
+    },
+    {
+      "case": "gc039",
+      "repo": "flash-linear-attention",
+      "source_sha256": "907b1ec596a264d34aa79d70de00a5b6143e798796f698c3350b47d5239cbf35",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [1, 2, 3]]",
+      "grid": [
+        128,
+        8,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 3.693103410154966
+    },
+    {
+      "case": "gc040",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f406c7b6f85fb0446a42412ccc4b1ccea4eb757ed6098288b052ea43527a5a55",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [1, 2, 3]]",
+      "grid": [
+        32,
+        512,
+        1
+      ],
+      "merged_grid": [
+        1,
+        512,
+        1
+      ],
+      "archived_speedup": 8.041513921386766
+    },
+    {
+      "case": "gc041",
+      "repo": "flash-linear-attention",
+      "source_sha256": "7f08698cdd5b3bce4a469e93d99e80b32b10929ee41335ab0f700e5ceb3de662",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [1, 2, 3]]",
+      "grid": [
+        128,
+        8,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 3.652509729737702
+    },
+    {
+      "case": "gc044",
+      "repo": "flash-linear-attention",
+      "source_sha256": "8b5da502c26b7a71ccdd341a1270a8c6a20248054853fd1486b46ef7b541651f",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        6,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "archived_speedup": 2.2918953387624827
+    },
+    {
+      "case": "gc055",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f766d63e085d6160d3ff1f463645f8d7b2f1d035ecdee3d7651f2b8500cdeca1",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 3.6791894137470784
+    },
+    {
+      "case": "gc046",
+      "repo": "flash-linear-attention",
+      "source_sha256": "40f03fc395924a74975cf632d2ad54bb3d489c7e9ba5de1757bffcac13273bd7",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        6,
+        4,
+        56
+      ],
+      "merged_grid": [
+        1,
+        4,
+        56
+      ],
+      "archived_speedup": 2.0421983762833578
+    },
+    {
+      "case": "gc047",
+      "repo": "flash-linear-attention",
+      "source_sha256": "4dd426279cff77f1051bc6b64cd4fcc86833b79aad4a45f592154d559b9b1cdd",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        4,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "archived_speedup": 2.7482136863869258
+    },
+    {
+      "case": "gc049",
+      "repo": "flash-linear-attention",
+      "source_sha256": "c85aa4a04dbabcf5f9dc47d8d520e7d31d93e43c29b0596bcda5393da4e4fdba",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 3.384860931441943
+    },
+    {
+      "case": "gc052",
+      "repo": "flash-linear-attention",
+      "source_sha256": "7ddbb74c71ce97884826d5b35473fb9e018a3eb8a546e59e7ffe33fc1981e09d",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 2.4950304134401615
+    },
+    {
+      "case": "gc054",
+      "repo": "flash-linear-attention",
+      "source_sha256": "b1d49ac0635cf15ed4e853d494508d2a4e4a3faf8c81b9fbf666c5612cd6b76f",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 2.0924902549261732
+    },
+    {
+      "case": "gc057",
+      "repo": "flash-linear-attention",
+      "source_sha256": "bce1cfb455ce5fe381e3cd8e6cbb00b6fdc805ee95eb3b692c139f0ee19395d3",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        98304,
+        1,
+        1
+      ],
+      "merged_grid": [
+        3072,
+        1,
+        1
+      ],
+      "archived_speedup": 17.08935010159847
+    },
+    {
+      "case": "fl016",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f3e030dbdbb92468895b306b99d1c0eb27fbcedbb8b7bbfab9ea48d5a3e2fd33",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        8,
+        8
+      ],
+      "merged_grid": [
+        1,
+        4,
+        8
+      ],
+      "archived_speedup": 2.0043758550268516
+    },
+    {
+      "case": "FLA244",
+      "repo": "flash-linear-attention",
+      "source_sha256": "6cecfc22a0a7915cf969c15baf5e5351c8ba4be7abe00cfde0885cc52f1a4c9b",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        32,
+        256,
+        1
+      ],
+      "merged_grid": [
+        32,
+        32,
+        1
+      ],
+      "archived_speedup": 6.383955783853028
+    },
+    {
+      "case": "gc060",
+      "repo": "flash-linear-attention",
+      "source_sha256": "76c4a86ff8a49b30daad972649f08197886ea2f3a9d9a618ae228f9ff20ccee1",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        32,
+        256,
+        1
+      ],
+      "merged_grid": [
+        32,
+        32,
+        1
+      ],
+      "archived_speedup": 5.503624992314059
+    },
+    {
+      "case": "fl019",
+      "repo": "flash-linear-attention",
+      "source_sha256": "926fb04d557112948a6a8182607222bc73d3e39a91441f743b59754a5e988784",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BV': BV}, num_warps=num_warps, num_stages=num_stages) for num_warps in [2, 4] for num_stages in ([2, 3, 4] if check_shared_mem('ampere') else [2, 1]) for BV in ([32, 64] if check_shared_mem('ada') else [32])]",
+      "grid": [
+        8,
+        28,
+        1
+      ],
+      "merged_grid": [
+        1,
+        28,
+        1
+      ],
+      "archived_speedup": 3.870518485202547,
+      "alternatives": {
+        "BV": [
+          32
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_nh = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "fl020",
+      "repo": "flash-linear-attention",
+      "source_sha256": "354f6b1ab6248486fd550836813d0fb5db3133a5f660e5076a2843d8f2a270d9",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BV': BV}, num_warps=num_warps, num_stages=num_stages) for num_warps in [2, 4] for num_stages in ([2, 3, 4] if check_shared_mem('ampere') else [1]) for BV in ([32, 64] if check_shared_mem('ada') else [32])]",
+      "grid": [
+        8,
+        28,
+        1
+      ],
+      "merged_grid": [
+        2,
+        28,
+        1
+      ],
+      "archived_speedup": 2.910213121938714,
+      "alternatives": {
+        "BV": [
+          32
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_nh = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "fl021",
+      "repo": "flash-linear-attention",
+      "source_sha256": "8b02f11c7b53c217f7bbacf5ccb5a49769218628bbf090d2430f8563e095c35c",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in BKV_LIST for BV in BKV_LIST for num_warps in [1, 2, 4, 8] for num_stages in [2, 3, 4]]",
+      "grid": [
+        4,
+        4,
+        32
+      ],
+      "merged_grid": [
+        1,
+        1,
+        32
+      ],
+      "archived_speedup": 8.654259951800874,
+      "alternatives": {
+        "BK": [
+          16,
+          32
+        ],
+        "BV": [
+          16,
+          32
+        ]
+      },
+      "merged_axes": [
+        0,
+        1
+      ],
+      "affected_parameters": [
+        "BK",
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl022",
+      "repo": "flash-linear-attention",
+      "source_sha256": "6077f01637261ecab4f9666c36f2995f3327aab892e5f9d82e7f829753189e0d",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in BKV_LIST for BV in BKV_LIST for num_warps in [1, 2, 4, 8] for num_stages in [2, 3, 4]]",
+      "grid": [
+        4,
+        4,
+        32
+      ],
+      "merged_grid": [
+        1,
+        1,
+        32
+      ],
+      "archived_speedup": 11.67594114392167,
+      "alternatives": {
+        "BK": [
+          16,
+          32
+        ],
+        "BV": [
+          16,
+          32
+        ]
+      },
+      "merged_axes": [
+        0,
+        1
+      ],
+      "affected_parameters": [
+        "BK",
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl023",
+      "repo": "flash-linear-attention",
+      "source_sha256": "37ba1943d979823aac142e6f863c700122f89055024cbeff9c31a70f437eb077",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 128
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in [32, 64, 128] for BV in [32, 64, 128] for num_warps in [2, 4, 8, 16] for num_stages in [2, 3]]",
+      "grid": [
+        1,
+        4,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "archived_speedup": 1.521193910062048,
+      "alternatives": {
+        "BK": [
+          32,
+          64,
+          128
+        ],
+        "BV": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc064",
+      "repo": "flash-linear-attention",
+      "source_sha256": "55452985ec6eb211b85b4cb7d09ae9164d5248755518d9fb84d594774fd49733",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 128
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in [32, 64, 128] for BV in [32, 64, 128] for num_warps in [2, 4, 8, 16] for num_stages in [2, 3]]",
+      "grid": [
+        1,
+        4,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "archived_speedup": 1.5114753452156964,
+      "alternatives": {
+        "BK": [
+          32,
+          64,
+          128
+        ],
+        "BV": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl024",
+      "repo": "flash-linear-attention",
+      "source_sha256": "412f2f1658f915cd95ae8faed67284df596150dd2f569de17aa4277e5e6c8802",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 64,
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in [32, 64] for BV in [32, 64] for num_warps in [2, 4, 8] for num_stages in [2, 3]]",
+      "grid": [
+        2,
+        2,
+        32
+      ],
+      "merged_grid": [
+        1,
+        1,
+        32
+      ],
+      "archived_speedup": 2.5849519358126463,
+      "alternatives": {
+        "BK": [
+          32,
+          64
+        ],
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0,
+        1
+      ],
+      "affected_parameters": [
+        "BK",
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_sh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc066",
+      "repo": "flash-linear-attention",
+      "source_sha256": "629c74707fde51b6a43ebf8210a187722341adfa1bae00c2a85ae7b1ca0df672",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 64,
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in [32, 64] for BV in [32, 64] for num_warps in [2, 4, 8] for num_stages in [2, 3, 4]]",
+      "grid": [
+        3,
+        1,
+        224
+      ],
+      "merged_grid": [
+        1,
+        1,
+        224
+      ],
+      "archived_speedup": 1.7779315514006218,
+      "alternatives": {
+        "BK": [
+          32,
+          64
+        ],
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BK"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc067",
+      "repo": "flash-linear-attention",
+      "source_sha256": "0920c05f528ac3384e225cbe1b4e5720006b95d19e585dfea2f72613104b6e3f",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 64,
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in [32, 64] for BV in [32, 64] for num_warps in [2, 4, 8] for num_stages in [2, 3]]",
+      "grid": [
+        2,
+        2,
+        32
+      ],
+      "merged_grid": [
+        1,
+        1,
+        32
+      ],
+      "archived_speedup": 2.829586813812166,
+      "alternatives": {
+        "BK": [
+          32,
+          64
+        ],
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0,
+        1
+      ],
+      "affected_parameters": [
+        "BK",
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_sh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc068",
+      "repo": "flash-linear-attention",
+      "source_sha256": "bb6524608f991a7b72c3093adfb4ffb77cffde44e1bee4fcaa3bb548e31ade75",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 64,
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in [32, 64] for BV in [32, 64] for num_warps in [2, 4, 8] for num_stages in [2, 3, 4]]",
+      "grid": [
+        3,
+        1,
+        224
+      ],
+      "merged_grid": [
+        1,
+        1,
+        224
+      ],
+      "archived_speedup": 1.7787909518555804,
+      "alternatives": {
+        "BK": [
+          32,
+          64
+        ],
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BK"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl025",
+      "repo": "flash-linear-attention",
+      "source_sha256": "897ead753d61ec07c717453666436d82f8cf1f8f9bdfd80852d07ec2eef54604",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 128,
+        "BV": 128
+      },
+      "config_expression": "[triton.Config({'BK': 128, 'BV': 128}, num_warps=8, num_stages=3), triton.Config({'BK': 64, 'BV': 64}, num_warps=4, num_stages=3), triton.Config({'BK': 32, 'BV': 32}, num_warps=2, num_stages=3)]",
+      "grid": [
+        3,
+        1,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "archived_speedup": 2.7931607993322496,
+      "alternatives": {
+        "BK": [
+          32,
+          64,
+          128
+        ],
+        "BV": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl027",
+      "repo": "flash-linear-attention",
+      "source_sha256": "bccfb305cc8b436ce4b93acb57d039330d6eb82834ec9bf49f26bc523ee3399d",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS for num_stages in [2, 3, 4]]",
+      "grid": [
+        4,
+        2,
+        12
+      ],
+      "merged_grid": [
+        1,
+        2,
+        12
+      ],
+      "archived_speedup": 2.5005662010854346
+    },
+    {
+      "case": "fl029",
+      "repo": "flash-linear-attention",
+      "source_sha256": "0ad640a424d3196bd8fb2a4406b49fa8b774094e0b6c1eab5a040935a33bf72c",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BV in BKV_LIST for num_warps in NUM_WARPS for num_stages in [2, 3, 4]]",
+      "grid": [
+        4,
+        1,
+        28
+      ],
+      "merged_grid": [
+        2,
+        1,
+        28
+      ],
+      "archived_speedup": 2.143446735895121,
+      "alternatives": {
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_k, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl031",
+      "repo": "flash-linear-attention",
+      "source_sha256": "24257625b63972f0f3b98a466a33998bd3580e850fc83e3b4f201209689c50a1",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [4, 8]]",
+      "grid": [
+        4,
+        1,
+        224
+      ],
+      "merged_grid": [
+        1,
+        1,
+        224
+      ],
+      "archived_speedup": 2.5750042254523144
+    },
+    {
+      "case": "gc072",
+      "repo": "flash-linear-attention",
+      "source_sha256": "606a95e6fe6cb2fdd3f4f72853ac5ddc87c8e381cfee0fa69826f63e0df30303",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        16,
+        1,
+        32
+      ],
+      "merged_grid": [
+        4,
+        1,
+        32
+      ],
+      "archived_speedup": 1.9810964830315387
+    },
+    {
+      "case": "gc071",
+      "repo": "flash-linear-attention",
+      "source_sha256": "b9a51b8c3be493b425799a4f997743e82f7c1ecfa43536074f4a3f4e6f44970e",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        1,
+        448
+      ],
+      "merged_grid": [
+        1,
+        1,
+        28
+      ],
+      "archived_speedup": 2.6989677467997044
+    },
+    {
+      "case": "fl036",
+      "repo": "flash-linear-attention",
+      "source_sha256": "88ae91734ca8ea8a1bb972903e3896e180dcebb95b9d22d3192c449ed71a1c65",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=1), triton.Config({}, num_warps=2)]",
+      "grid": [
+        2,
+        1024,
+        1
+      ],
+      "merged_grid": [
+        2,
+        256,
+        1
+      ],
+      "archived_speedup": 1.7345759079031342
+    },
+    {
+      "case": "fl042",
+      "repo": "flash-linear-attention",
+      "source_sha256": "40d5d400975cafb7b4a740347c91308d2ddd47caf1941de3d8197ff432e6745c",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BV': BV}, num_warps=num_warps, num_stages=num_stages) for num_warps in [2, 4] for num_stages in [2, 3, 4] for BV in [32, 64]]",
+      "grid": [
+        4,
+        28,
+        1
+      ],
+      "merged_grid": [
+        1,
+        28,
+        1
+      ],
+      "archived_speedup": 2.5586911131090115,
+      "alternatives": {
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_nh = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "fl044",
+      "repo": "flash-linear-attention",
+      "source_sha256": "505b1760016fe3d5c08db1d5e25a6f0c4b9e44fcaa13abd277b0cdc6e3917bf5",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 64,
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in BKV_LIST for BV in BKV_LIST for num_warps in NUM_WARPS for num_stages in [2, 3, 4]]",
+      "grid": [
+        4,
+        1,
+        28
+      ],
+      "merged_grid": [
+        2,
+        1,
+        28
+      ],
+      "archived_speedup": 2.9895287498806686,
+      "alternatives": {
+        "BK": [
+          32,
+          64
+        ],
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl046",
+      "repo": "flash-linear-attention",
+      "source_sha256": "90551e4f914c9bb023392df72563fc812b4dca7dd53b9236cb5f31506ef36417",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        8,
+        8,
+        1
+      ],
+      "merged_grid": [
+        4,
+        8,
+        1
+      ],
+      "archived_speedup": 2.0690554409515665
+    },
+    {
+      "case": "FLA046",
+      "repo": "flash-linear-attention",
+      "source_sha256": "9a72b55f71799445bba7eec4bbf101c52f500340318187fe1c7269667ee924a1",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        32,
+        32,
+        1
+      ],
+      "merged_grid": [
+        32,
+        4,
+        1
+      ],
+      "archived_speedup": 4.576381975134767
+    },
+    {
+      "case": "FLA268",
+      "repo": "flash-linear-attention",
+      "source_sha256": "8bc9b2dc82f0b26398ddbed6388ca90fce2d719905a50c60156e4b972295180e",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        128,
+        64,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 10.570366863146642
+    },
+    {
+      "case": "gc076",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f58b7b4b788d888d4d972520e15a867d69f0e97490a15702c5fcc58d61ac8384",
+      "mode": "different_axis",
+      "selected": {
+        "BT": 128
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=num_warps, num_stages=num_stages) for BT in [32, 64, 128] for num_warps in [1, 2, 4, 8] for num_stages in [2, 3]]",
+      "grid": [
+        32,
+        64,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "archived_speedup": 7.6523152008589,
+      "alternatives": {
+        "BT": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [],
+      "larger": [],
+      "program_ids": [
+        "i_t, i_h = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "fl051",
+      "repo": "flash-linear-attention",
+      "source_sha256": "724af10474b4b8db5a2d012ceb6a6797f06d663610f1b896e19a1cdb725c4708",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS for num_stages in [2, 3, 4]]",
+      "grid": [
+        8,
+        1,
+        28
+      ],
+      "merged_grid": [
+        2,
+        1,
+        28
+      ],
+      "archived_speedup": 2.2166335372580823
+    },
+    {
+      "case": "fl056",
+      "repo": "flash-linear-attention",
+      "source_sha256": "b00dfb7dd8269d09a0fc6d89981cbed1d1ee27290ec69c1cabef844dc06d3a58",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 2.2965667752601524
+    },
+    {
+      "case": "fl058",
+      "repo": "flash-linear-attention",
+      "source_sha256": "6c35a8e80787bc170451592a9c649b6d1a5b3fed4e8e85d5bc82293a0be93c65",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 2.421344511261396
+    },
+    {
+      "case": "gc080",
+      "repo": "flash-linear-attention",
+      "source_sha256": "b761ed496c2bd4e1df6c52b3316665fe5c4baada829c6ac621a17a6a63b994a7",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        896,
+        1
+      ],
+      "merged_grid": [
+        1,
+        112,
+        1
+      ],
+      "archived_speedup": 1.9557204694230417
+    },
+    {
+      "case": "gc084",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f36f0f27e0642e82f464b4c3a53bc3c087157ee53b5ff3b8ebb2cf991eae70d1",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [2, 3, 4]]",
+      "grid": [
+        1,
+        8,
+        16
+      ],
+      "merged_grid": [
+        1,
+        1,
+        16
+      ],
+      "archived_speedup": 3.5165965857078105
+    },
+    {
+      "case": "fl063",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f724a023fe6c1b0813d5d82fd232eeb1904881dd0b8f9686019dc3008fb87fce",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [2, 3, 4]]",
+      "grid": [
+        1,
+        8,
+        16
+      ],
+      "merged_grid": [
+        1,
+        1,
+        16
+      ],
+      "archived_speedup": 2.4021822425133728
+    },
+    {
+      "case": "fl064",
+      "repo": "flash-linear-attention",
+      "source_sha256": "e7db155c85cc83a4074d3a3ea7813ed858249329a12f699f79f5caa60cc24b35",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [2, 3, 4]]",
+      "grid": [
+        8,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 2.7846262682909746
+    },
+    {
+      "case": "fl065",
+      "repo": "flash-linear-attention",
+      "source_sha256": "118809894998dad4e9e9a43765ffe2f902fcc4c17566c1c0d3a3d40e942c91a1",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [2, 3, 4] for BK in BK_LIST for BV in BK_LIST]",
+      "grid": [
+        8,
+        4,
+        28
+      ],
+      "merged_grid": [
+        1,
+        4,
+        28
+      ],
+      "archived_speedup": 3.2987987336561986,
+      "alternatives": {
+        "BK": [
+          16,
+          32
+        ],
+        "BV": [
+          16,
+          32
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl066",
+      "repo": "flash-linear-attention",
+      "source_sha256": "786fb03cf5ffb53f37fa13dcc9d3ce354eab464c7a1b993d91b49a8a8ce1786c",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in BK_LIST for BV in BK_LIST for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [2, 3, 4]]",
+      "grid": [
+        8,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 3.914630144295669,
+      "alternatives": {
+        "BK": [
+          16,
+          32
+        ],
+        "BV": [
+          16,
+          32
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc086",
+      "repo": "flash-linear-attention",
+      "source_sha256": "628ac9a60c02acdde5e7c0f7e07c8aaa11c0b3a6c93eaa92eeefc470f44874ce",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BV in [16, 32, 64] for num_warps in [2, 4, 8, 16] for num_stages in [2, 3, 4]]",
+      "grid": [
+        4,
+        224,
+        1
+      ],
+      "merged_grid": [
+        1,
+        224,
+        1
+      ],
+      "archived_speedup": 2.7419609048591074,
+      "alternatives": {
+        "BV": [
+          16,
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_nh = tl.program_id(0).to(tl.int64), tl.program_id(1).to(tl.int64)"
+      ]
+    },
+    {
+      "case": "gc087",
+      "repo": "flash-linear-attention",
+      "source_sha256": "4559f1d8efb8c2c7ace1728897a3d1d61f9c2c25d6bb2eae841fecbfd5c99b60",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8, 16]]",
+      "grid": [
+        8,
+        448,
+        1
+      ],
+      "merged_grid": [
+        8,
+        14,
+        1
+      ],
+      "archived_speedup": 1.6722409942223422
+    },
+    {
+      "case": "fl070",
+      "repo": "flash-linear-attention",
+      "source_sha256": "bc4f7e99b9d642240fb8dedd30328993a7ec4cc856eab8110cca11dde2c77bf9",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [2, 4] + ([] if check_shared_mem('hopper') else [8])]",
+      "grid": [
+        1,
+        8,
+        16
+      ],
+      "merged_grid": [
+        1,
+        1,
+        16
+      ],
+      "archived_speedup": 3.244924655890851
+    },
+    {
+      "case": "fl072",
+      "repo": "flash-linear-attention",
+      "source_sha256": "7707114223bbdd918b72f00a94b76cf64ad920602416ffb49174972c24743652",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 64,
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps) for BK in BKV_LIST for BV in BKV_LIST for num_warps in [2, 4, 8]]",
+      "grid": [
+        8,
+        2,
+        56
+      ],
+      "merged_grid": [
+        2,
+        2,
+        56
+      ],
+      "archived_speedup": 2.261656582104953,
+      "alternatives": {
+        "BK": [
+          32,
+          64
+        ],
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc088",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f5edb77be68e389c9923a2fa9b9eb15f607e0420c544f1b603d1b5b817fdb9b8",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in [2, 4, 8, 16] for num_stages in [2, 3]]",
+      "grid": [
+        1,
+        1792,
+        1
+      ],
+      "merged_grid": [
+        1,
+        56,
+        1
+      ],
+      "archived_speedup": 2.358446896757134
+    },
+    {
+      "case": "gc090",
+      "repo": "flash-linear-attention",
+      "source_sha256": "3d61bc1592773976077da33249922f3054e60117716c3443f7311aef270c8b7a",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=1), triton.Config({}, num_warps=2), triton.Config({}, num_warps=4), triton.Config({}, num_warps=8)]",
+      "grid": [
+        32,
+        4,
+        64
+      ],
+      "merged_grid": [
+        32,
+        4,
+        4
+      ],
+      "archived_speedup": 3.0173020677186266
+    },
+    {
+      "case": "fl083",
+      "repo": "flash-linear-attention",
+      "source_sha256": "5d75e53908f34c9bc67be082d290065f82fd177b178571c1aaba0f36a7f47454",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in [1, 2, 4, 8] for num_stages in [2, 3, 4]]",
+      "grid": [
+        16,
+        2,
+        28
+      ],
+      "merged_grid": [
+        4,
+        2,
+        28
+      ],
+      "archived_speedup": 2.409393094229168
+    },
+    {
+      "case": "fl085",
+      "repo": "flash-linear-attention",
+      "source_sha256": "da4f420b17ecda1bcc775790b25551c3a685e8714e02ad3c62faf0a2f24d0adb",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in BK_LIST for BV in BV_LIST for num_warps in [2, 4, 8] for num_stages in [2, 3, 4]]",
+      "grid": [
+        8,
+        2,
+        28
+      ],
+      "merged_grid": [
+        1,
+        2,
+        28
+      ],
+      "archived_speedup": 2.3758209698172923,
+      "alternatives": {
+        "BK": [
+          16,
+          32
+        ],
+        "BV": [
+          16,
+          32
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl087",
+      "repo": "flash-linear-attention",
+      "source_sha256": "8d5769e2d44afa926483833dbf15c97f447b7c4faa28b062ba6721e86868c85c",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in [32, 64] for BV in [32, 64] for num_warps in [2, 4, 8] for num_stages in [2, 3, 4]]",
+      "grid": [
+        12,
+        2,
+        56
+      ],
+      "merged_grid": [
+        2,
+        2,
+        56
+      ],
+      "archived_speedup": 2.7819550607292443,
+      "alternatives": {
+        "BK": [
+          32,
+          64
+        ],
+        "BV": [
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl088",
+      "repo": "flash-linear-attention",
+      "source_sha256": "5997c7af26a3048654a613f6ee14df9a77ef60dee59adb6d33001bc271153606",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 2.1115045015641174
+    },
+    {
+      "case": "fl091",
+      "repo": "flash-linear-attention",
+      "source_sha256": "85c3e513fd130cbd7deeb404e55229d8abef5e264f9a8cfc2c8c7ce74a7797ee",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 2.2281171863879266
+    },
+    {
+      "case": "gc091",
+      "repo": "flash-linear-attention",
+      "source_sha256": "fcd34cd9748fdfe25daa3c22eae569300ec72dc5d57cb6a23a73a41ef07ad3f2",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        896,
+        1,
+        1
+      ],
+      "merged_grid": [
+        56,
+        1,
+        1
+      ],
+      "archived_speedup": 1.5395480948200377
+    },
+    {
+      "case": "fl092",
+      "repo": "flash-linear-attention",
+      "source_sha256": "00ff8054ae9293e8c4ad9d04c2c11a013829a3ca8cdf072de542274e41cc84a1",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BD": 128
+      },
+      "config_expression": "[triton.Config({'BD': 32}, num_warps=1), triton.Config({'BD': 32}, num_warps=2), triton.Config({'BD': 32}, num_warps=4), triton.Config({'BD': 32}, num_warps=8), triton.Config({'BD': 64}, num_warps=1), triton.Config({'BD': 64}, num_warps=2), triton.Config({'BD': 64}, num_warps=4), triton.Config({'BD': 64}, num_warps=8), triton.Config({'BD': 128}, num_warps=1), triton.Config({'BD': 128}, num_warps=2), triton.Config({'BD': 128}, num_warps=4), triton.Config({'BD': 128}, num_warps=8)]",
+      "grid": [
+        4,
+        1,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "archived_speedup": 3.6826682326807574,
+      "alternatives": {
+        "BD": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BD"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_d, i_t, i_b = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl093",
+      "repo": "flash-linear-attention",
+      "source_sha256": "a523fac82fec45fadc19bc53b0066282b823e6d60212b927bd6fa2042523fa1d",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        896,
+        1
+      ],
+      "merged_grid": [
+        1,
+        112,
+        1
+      ],
+      "archived_speedup": 1.7690152821784177
+    },
+    {
+      "case": "fl094",
+      "repo": "flash-linear-attention",
+      "source_sha256": "e86fa5663c602491c84f060bf15b2b1045df6eb0e600dc022b9f2fb38ac56fbe",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BD": 128
+      },
+      "config_expression": "[triton.Config({'BD': BD}, num_warps=num_warps) for BD in [32, 64, 128] for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        4,
+        1,
+        56
+      ],
+      "merged_grid": [
+        1,
+        1,
+        56
+      ],
+      "archived_speedup": 2.940009636543473,
+      "alternatives": {
+        "BD": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BD"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_d, i_t, i_b = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl095",
+      "repo": "flash-linear-attention",
+      "source_sha256": "8d2b61e1446e34ef30fc9992ffc88d8ac26534997a7332a342a1368e54acb200",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        896,
+        1
+      ],
+      "merged_grid": [
+        1,
+        56,
+        1
+      ],
+      "archived_speedup": 8.529110680381013
+    },
+    {
+      "case": "fl096",
+      "repo": "flash-linear-attention",
+      "source_sha256": "355b94624333a72f76ad587bb377320ca9486ef18155db94e0e4640b25de2974",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BD": 128
+      },
+      "config_expression": "[triton.Config({'BD': BD}, num_warps=num_warps) for BD in [32, 64, 128] for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        4,
+        56,
+        1
+      ],
+      "merged_grid": [
+        1,
+        56,
+        1
+      ],
+      "archived_speedup": 3.5026258295503823,
+      "alternatives": {
+        "BD": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BD"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_d, i_n = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "fl097",
+      "repo": "flash-linear-attention",
+      "source_sha256": "c6034587e190fc6238d919322b5f7185a630f056f73b337b6d91b1e48346fa0a",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BD": 128
+      },
+      "config_expression": "[triton.Config({'BD': BD}, num_warps=num_warps) for BD in [32, 64, 128] for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        4,
+        56,
+        1
+      ],
+      "merged_grid": [
+        1,
+        56,
+        1
+      ],
+      "archived_speedup": 2.2693673684019426,
+      "alternatives": {
+        "BD": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BD"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_d, i_n = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "gc092",
+      "repo": "flash-linear-attention",
+      "source_sha256": "6a82c1b068f4ad0cd2ef1e15dcf12b4dd47e17fefbe42044941a0d0010b6b2d0",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BH": 8
+      },
+      "config_expression": "[triton.Config({'BH': BH}, num_warps=num_warps) for BH in [1, 2, 4, 8] for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        128,
+        8,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 2.941375070700283,
+      "alternatives": {
+        "BH": [
+          1,
+          2,
+          4,
+          8
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [
+        "BH"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_tg, i_hg = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "fl103",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f79dd3654458a597fe38618fc3d697ad545075fc46dbe6cd2458333f3173f892",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1792,
+        1,
+        1
+      ],
+      "merged_grid": [
+        224,
+        1,
+        1
+      ],
+      "archived_speedup": 3.888817046206511
+    },
+    {
+      "case": "fl104",
+      "repo": "flash-linear-attention",
+      "source_sha256": "a5fd65bd6940ad3a7471bbe73a9b23c0c4c4739dbc2996d13e32e7a12c36ac62",
+      "mode": "different_axis",
+      "selected": {
+        "BT": 128
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=num_warps, num_stages=num_stages) for BT in BT_LIST_AUTOTUNE for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [2, 3]]",
+      "grid": [
+        28,
+        32,
+        1
+      ],
+      "merged_grid": [
+        28,
+        1,
+        1
+      ],
+      "archived_speedup": 6.148248782201684,
+      "alternatives": {
+        "BT": [
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [],
+      "larger": [],
+      "program_ids": [
+        "i_t, i_h = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "gc093",
+      "repo": "flash-linear-attention",
+      "source_sha256": "746c141e7ea149713bcc4562c7bc69d8a73999be4fccb96f596e3e1603113daf",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [2, 3]]",
+      "grid": [
+        512,
+        16,
+        1
+      ],
+      "merged_grid": [
+        512,
+        2,
+        1
+      ],
+      "archived_speedup": 3.386129445817151
+    },
+    {
+      "case": "gc094",
+      "repo": "flash-linear-attention",
+      "source_sha256": "1694c5cf40982c2120d1e83f57a6bc56f9b49dc1c4109b29bc90db5d675b817c",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BS": 32
+      },
+      "config_expression": "[triton.Config({'BS': BS}, num_warps=num_warps) for BS in BS_LIST for num_warps in [2, 4, 8]]",
+      "grid": [
+        16,
+        32,
+        16
+      ],
+      "merged_grid": [
+        1,
+        32,
+        16
+      ],
+      "archived_speedup": 2.561113913871986,
+      "alternatives": {
+        "BS": [
+          16,
+          32
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BS"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_s, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc096",
+      "repo": "flash-linear-attention",
+      "source_sha256": "5965c65c3762ed7320791312bdfc6fc0b7d0caee532db321c377498f7d24bab5",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        224,
+        1,
+        1
+      ],
+      "merged_grid": [
+        56,
+        1,
+        1
+      ],
+      "archived_speedup": 1.974139435838326
+    },
+    {
+      "case": "gc098",
+      "repo": "flash-linear-attention",
+      "source_sha256": "842ecfe3f190ff41eb8b0b86f844ce00ec1e5254543e74fe883fec3c5cb55280",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4]]",
+      "grid": [
+        1023,
+        1,
+        2
+      ],
+      "merged_grid": [
+        78,
+        1,
+        2
+      ],
+      "archived_speedup": 2.3361174242668628
+    },
+    {
+      "case": "fl124",
+      "repo": "flash-linear-attention",
+      "source_sha256": "a6c5f086eb017565fb61a2407337ed457c54aee1b8474c4bac87690b2feb07a5",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4]]",
+      "grid": [
+        512,
+        4,
+        1
+      ],
+      "merged_grid": [
+        64,
+        4,
+        1
+      ],
+      "archived_speedup": 2.3743710753253
+    },
+    {
+      "case": "gc100",
+      "repo": "flash-linear-attention",
+      "source_sha256": "2be9e541060910a3c40ad7fa9918234db4fa2d8bc83d879dcaf8d06404a4523f",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        512,
+        1,
+        32
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "archived_speedup": 6.460782212216451
+    },
+    {
+      "case": "gc102",
+      "repo": "flash-linear-attention",
+      "source_sha256": "74c69770fdff1bed4881e5f0c6e9a7778653d7e28c285f39fed3ba0c8536aea3",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "archived_speedup": 2.358025422037251
+    },
+    {
+      "case": "gc101",
+      "repo": "flash-linear-attention",
+      "source_sha256": "cd1205e67e982f1e4b0a51607424119967e9d98b6dab3f52e88db04fb6c70ae4",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "archived_speedup": 2.2595571586003027
+    },
+    {
+      "case": "gc105",
+      "repo": "flash-linear-attention",
+      "source_sha256": "4ec823fe584bcac7d9cf0c2e70c5c37fb85fa2dfd6a2bf794c9202ad11f72e2e",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=1), triton.Config({}, num_warps=2), triton.Config({}, num_warps=4), triton.Config({}, num_warps=8)]",
+      "grid": [
+        32,
+        4,
+        64
+      ],
+      "merged_grid": [
+        32,
+        4,
+        4
+      ],
+      "archived_speedup": 2.5370059955013096
+    },
+    {
+      "case": "fl142",
+      "repo": "flash-linear-attention",
+      "source_sha256": "5046eb17271e9faef3ebd3046aee1fe48a3b4c1d6ba7af797e18fe487aa9b363",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BK": 32,
+        "BV": 32
+      },
+      "config_expression": "[triton.Config({'BK': BK, 'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BK in BK_LIST for BV in BV_LIST for num_warps in [1, 2, 4, 8] for num_stages in [2, 3, 4]]",
+      "grid": [
+        4,
+        4,
+        32
+      ],
+      "merged_grid": [
+        2,
+        1,
+        32
+      ],
+      "archived_speedup": 3.873300991730228,
+      "alternatives": {
+        "BK": [
+          16,
+          32
+        ],
+        "BV": [
+          16,
+          32
+        ]
+      },
+      "merged_axes": [
+        0,
+        1
+      ],
+      "affected_parameters": [
+        "BK",
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_k, i_v, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl143",
+      "repo": "flash-linear-attention",
+      "source_sha256": "b147dd02be216ca690bc9e987e55c73a37c3ef187dc782df0991889ad204ab88",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        4,
+        8,
+        28
+      ],
+      "merged_grid": [
+        1,
+        8,
+        28
+      ],
+      "archived_speedup": 2.4042408566872613
+    },
+    {
+      "case": "gc107",
+      "repo": "flash-linear-attention",
+      "source_sha256": "662b4ff070ee4a36f38556dfe708a6e762624611d3c60c1fd365af0b4a390dd8",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8, 16]]",
+      "grid": [
+        8,
+        1,
+        16
+      ],
+      "merged_grid": [
+        2,
+        1,
+        16
+      ],
+      "archived_speedup": 2.2554405493440144
+    },
+    {
+      "case": "gc106",
+      "repo": "flash-linear-attention",
+      "source_sha256": "51c12a549a3ac490f36af4f6efc41e55f267a7cfae7edc238bc9d9ddbec49bfc",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=1), triton.Config({}, num_warps=2), triton.Config({}, num_warps=4)]",
+      "grid": [
+        4,
+        16,
+        16
+      ],
+      "merged_grid": [
+        4,
+        4,
+        16
+      ],
+      "archived_speedup": 2.3459783684054507
+    },
+    {
+      "case": "gc114",
+      "repo": "flash-linear-attention",
+      "source_sha256": "5b00f4e50c1587eea073e82b789fe0202bb93008e37ec180150d4d4e3204b2e2",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BT": 8
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [1, 2, 3] for BT in [2, 4, 8]]",
+      "grid": [
+        8,
+        128,
+        1
+      ],
+      "merged_grid": [
+        8,
+        32,
+        1
+      ],
+      "archived_speedup": 2.403276009021301,
+      "alternatives": {
+        "BT": [
+          2,
+          4,
+          8
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [
+        "BT"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_b, i_t = tl.program_id(0), tl.program_id(1) * BT"
+      ]
+    },
+    {
+      "case": "gc113",
+      "repo": "flash-linear-attention",
+      "source_sha256": "b91f6e50e1a373b126deff3751d80b6c3fa393bf8ef2c5c3e29f423cd1c9e334",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BT": 8
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=num_warps, num_stages=num_stages) for num_warps in NUM_WARPS_AUTOTUNE for num_stages in [1, 2, 3] for BT in [2, 4, 8]]",
+      "grid": [
+        8,
+        128,
+        1
+      ],
+      "merged_grid": [
+        8,
+        32,
+        1
+      ],
+      "archived_speedup": 1.6956299047633887,
+      "alternatives": {
+        "BT": [
+          2,
+          4,
+          8
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [
+        "BT"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_b, i_t = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "gc117",
+      "repo": "flash-linear-attention",
+      "source_sha256": "445d77d6c133278fda2c8fd7fb16467aead6e71125b422077306eb14339c718f",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=w, num_stages=s) for w in NUM_WARPS_AUTOTUNE for s in [1, 2, 3]]",
+      "grid": [
+        112,
+        32,
+        1
+      ],
+      "merged_grid": [
+        112,
+        2,
+        1
+      ],
+      "archived_speedup": 10.713202118863284
+    },
+    {
+      "case": "gc118",
+      "repo": "flash-linear-attention",
+      "source_sha256": "a06bb3bb3a9732f930195377541bc8a34110e390c6b31c4cbc10adb6e49c4e54",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=w, num_stages=s) for w in NUM_WARPS_AUTOTUNE for s in [1, 2, 3]]",
+      "grid": [
+        1,
+        64,
+        8
+      ],
+      "merged_grid": [
+        1,
+        64,
+        1
+      ],
+      "archived_speedup": 7.066409753941178
+    },
+    {
+      "case": "gc115",
+      "repo": "flash-linear-attention",
+      "source_sha256": "42df4d9bc0235a2a8e409211949e22f1d94ea518faf6c44a4ac4af31d583b6e7",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BT": 8
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=w, num_stages=s) for w in NUM_WARPS_AUTOTUNE for s in [1, 2, 3] for BT in [2, 4, 8]]",
+      "grid": [
+        32,
+        64,
+        1
+      ],
+      "merged_grid": [
+        32,
+        4,
+        1
+      ],
+      "archived_speedup": 4.726119049671963,
+      "alternatives": {
+        "BT": [
+          2,
+          4,
+          8
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [
+        "BT"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_b, i_t_base = tl.program_id(0), tl.program_id(1) * BT"
+      ]
+    },
+    {
+      "case": "gc116",
+      "repo": "flash-linear-attention",
+      "source_sha256": "d326e9084a9be15c266f47d93e71047bdfe733734f89421438492a9ec0bccfc0",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=w, num_stages=s) for w in NUM_WARPS_AUTOTUNE for s in [1, 2, 3]]",
+      "grid": [
+        1,
+        64,
+        8
+      ],
+      "merged_grid": [
+        1,
+        64,
+        1
+      ],
+      "archived_speedup": 6.562254849995691
+    },
+    {
+      "case": "gc119",
+      "repo": "flash-linear-attention",
+      "source_sha256": "30c506b0872455d530f65457ccd6d634a51262338ff88f03f5ee7ef47e07458c",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BV": 64
+      },
+      "config_expression": "[triton.Config({'BV': BV}, num_warps=num_warps, num_stages=num_stages) for BV in [16, 32, 64] for num_warps in [2, 4, 8, 16] for num_stages in [2, 3, 4]]",
+      "grid": [
+        4,
+        112,
+        1
+      ],
+      "merged_grid": [
+        1,
+        112,
+        1
+      ],
+      "archived_speedup": 2.262318174540968,
+      "alternatives": {
+        "BV": [
+          16,
+          32,
+          64
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BV"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_v, i_nh = tl.program_id(0).to(tl.int64), tl.program_id(1).to(tl.int64)"
+      ]
+    },
+    {
+      "case": "gc121",
+      "repo": "flash-linear-attention",
+      "source_sha256": "98ed0dadb2b921c2189d3a9609519a48e45be669170442d8f7de541726172ff8",
+      "mode": "larger_available",
+      "selected": {
+        "BT": 4
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=num_warps) for num_warps in [2, 4, 8] for BT in [2, 4, 8]]",
+      "grid": [
+        2,
+        256,
+        16
+      ],
+      "merged_grid": [
+        2,
+        32,
+        16
+      ],
+      "archived_speedup": 5.356961205544148,
+      "alternatives": {
+        "BT": [
+          2,
+          4,
+          8
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [
+        "BT"
+      ],
+      "larger": [
+        "BT"
+      ],
+      "program_ids": [
+        "pid_b, pid_t_block = tl.program_id(0), tl.program_id(1)",
+        "pid_h = tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc120",
+      "repo": "flash-linear-attention",
+      "source_sha256": "5bd8fca840944d67e30a797e54b0d2d1b1f2b7fb8a892fc1d76e176be2dcfcb9",
+      "mode": "larger_available",
+      "selected": {
+        "BT": 4
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=num_warps, num_stages=num_stages) for num_warps in [2, 4, 8] for num_stages in [1, 2, 4] for BT in [2, 4, 8]]",
+      "grid": [
+        2,
+        256,
+        16
+      ],
+      "merged_grid": [
+        2,
+        32,
+        16
+      ],
+      "archived_speedup": 3.4792316838640556,
+      "alternatives": {
+        "BT": [
+          2,
+          4,
+          8
+        ]
+      },
+      "merged_axes": [
+        1
+      ],
+      "affected_parameters": [
+        "BT"
+      ],
+      "larger": [
+        "BT"
+      ],
+      "program_ids": [
+        "pid_b, pid_t_block = tl.program_id(0), tl.program_id(1)",
+        "pid_h = tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "fl147",
+      "repo": "flash-linear-attention",
+      "source_sha256": "ff74090c476eced849dbab9c6df8ab59c87f05a9c324d1dd06479869326faa06",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps, num_stages=num_stages) for num_warps in [2, 4, 8, 16] for num_stages in [2, 3, 4]]",
+      "grid": [
+        6,
+        1,
+        28
+      ],
+      "merged_grid": [
+        2,
+        1,
+        28
+      ],
+      "archived_speedup": 3.077850317763909
+    },
+    {
+      "case": "gc127",
+      "repo": "flash-linear-attention",
+      "source_sha256": "fa9e279ec5cb86bfb90432f49abb02db21316c88534008c392cbfcab536fd4af",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        16,
+        32,
+        1
+      ],
+      "merged_grid": [
+        16,
+        4,
+        1
+      ],
+      "archived_speedup": 3.2534321528901167
+    },
+    {
+      "case": "gc128",
+      "repo": "flash-linear-attention",
+      "source_sha256": "38843fa37fc433d34063afcee74eba0fbb87082b124e0a927643f6313a2b4492",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BS": 32
+      },
+      "config_expression": "[triton.Config({'BS': BS}, num_warps=num_warps) for BS in BS_LIST for num_warps in [2, 4, 8]]",
+      "grid": [
+        16,
+        32,
+        16
+      ],
+      "merged_grid": [
+        4,
+        32,
+        16
+      ],
+      "archived_speedup": 1.9233504849798866,
+      "alternatives": {
+        "BS": [
+          16,
+          32
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BS"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_s, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc125",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f4ca93b6e659526ede1bb4fddcb34b76ed134e3b341b1f792339d4fcfc21668d",
+      "mode": "different_axis",
+      "selected": {
+        "BT": 256
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=num_warps, num_stages=num_stages) for BT in [32, 64, 128, 256] for num_warps in [2, 4, 8] for num_stages in [1, 2, 3, 4]]",
+      "grid": [
+        512,
+        1,
+        1
+      ],
+      "merged_grid": [
+        64,
+        1,
+        1
+      ],
+      "archived_speedup": 2.4601069503526,
+      "alternatives": {
+        "BT": [
+          32,
+          64,
+          128,
+          256
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [],
+      "larger": [],
+      "program_ids": [
+        "i_nh = tl.program_id(0)"
+      ]
+    },
+    {
+      "case": "gc126",
+      "repo": "flash-linear-attention",
+      "source_sha256": "657290b64d128b1162f92fcbefe1428eec17bfc9ec69b46cc158e4fe8726f3ed",
+      "mode": "different_axis",
+      "selected": {
+        "BT": 128
+      },
+      "config_expression": "[triton.Config({'BT': BT}, num_warps=num_warps, num_stages=num_stages) for BT in [16, 32, 64, 128] for num_warps in [2, 4, 8] for num_stages in [1, 2, 3, 4]]",
+      "grid": [
+        16,
+        16,
+        1
+      ],
+      "merged_grid": [
+        8,
+        16,
+        1
+      ],
+      "archived_speedup": 1.6766432618011042,
+      "alternatives": {
+        "BT": [
+          16,
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [],
+      "larger": [],
+      "program_ids": [
+        "i_s, i_nh = tl.program_id(0), tl.program_id(1)"
+      ]
+    },
+    {
+      "case": "gc129",
+      "repo": "flash-linear-attention",
+      "source_sha256": "9361c8263f1a0f633c7ff637aa365a19aeff57c3c9aee770771cefaca8f3ae84",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [4, 8, 16, 32]]",
+      "grid": [
+        896,
+        1,
+        1
+      ],
+      "merged_grid": [
+        56,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6107373825927587
+    },
+    {
+      "case": "gc131",
+      "repo": "flash-linear-attention",
+      "source_sha256": "2d722be10510cc80de81844290d6aed783f7d825a60b1eaf1bc8803d476a394b",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [1, 2, 4, 8, 16, 32]]",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 4.456435029250133
+    },
+    {
+      "case": "gc133",
+      "repo": "flash-linear-attention",
+      "source_sha256": "a58f4e01bee99c79c721663512c500c9cf628a988808ac4df93541c577de917c",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in [4, 8, 16, 32]]",
+      "grid": [
+        1,
+        512,
+        4
+      ],
+      "merged_grid": [
+        1,
+        32,
+        4
+      ],
+      "archived_speedup": 1.5372253780437148
+    },
+    {
+      "case": "gc134",
+      "repo": "flash-linear-attention",
+      "source_sha256": "f5f1d6129662b831e8f8bef3ea8afd6330323422e565f32997151587c51f8cbf",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BD": 128
+      },
+      "config_expression": "[triton.Config({'BD': BD}, num_warps=num_warps) for BD in [16, 32, 64, 128] for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        8,
+        28,
+        8
+      ],
+      "merged_grid": [
+        2,
+        28,
+        8
+      ],
+      "archived_speedup": 1.8498217322905535,
+      "alternatives": {
+        "BD": [
+          16,
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BD"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_d, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc135",
+      "repo": "flash-linear-attention",
+      "source_sha256": "d4e0f557616a0e8221d887b03c4daa747978c28508f69ec18d5c44da58d654b7",
+      "mode": "maximum_on_axis",
+      "selected": {
+        "BD": 128
+      },
+      "config_expression": "[triton.Config({'BD': BD}, num_warps=num_warps) for BD in [16, 32, 64, 128] for num_warps in [1, 2, 4, 8]]",
+      "grid": [
+        8,
+        28,
+        8
+      ],
+      "merged_grid": [
+        1,
+        28,
+        8
+      ],
+      "archived_speedup": 1.6341842951700465,
+      "alternatives": {
+        "BD": [
+          16,
+          32,
+          64,
+          128
+        ]
+      },
+      "merged_axes": [
+        0
+      ],
+      "affected_parameters": [
+        "BD"
+      ],
+      "larger": [],
+      "program_ids": [
+        "i_d, i_t, i_bh = tl.program_id(0), tl.program_id(1), tl.program_id(2)"
+      ]
+    },
+    {
+      "case": "gc136",
+      "repo": "flash-linear-attention",
+      "source_sha256": "d56b41d75e7531b69f1f19f107ee662b99d5c1bbcfb963c8e7096ebcd7e75b32",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in NUM_WARPS_AUTOTUNE]",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 1.710388330536875
+    },
+    {
+      "case": "gc137",
+      "repo": "flash-linear-attention",
+      "source_sha256": "fb39e9f7fe3ffa63c3c1d71d5a297b3a0d3b85939465a1445347754432d7f071",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({}, num_warps=num_warps) for num_warps in NUM_WARPS_AUTOTUNE]",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 1.5543127330102735
+    },
+    {
+      "case": "gc140",
+      "repo": "flash-linear-attention",
+      "source_sha256": "2b1b620ce1a3d193d0ef1d973d22bc9efc200237a67b210c73279d934d1db456",
+      "mode": "other_parameters",
+      "selected": {},
+      "config_expression": "[triton.Config({'DOT_PRECISION': 'ieee'}, num_warps=num_warps, num_stages=num_stages) for num_warps in [1, 2, 4, 8] for num_stages in [2, 3, 4, 5]]",
+      "grid": [
+        8,
+        448,
+        1
+      ],
+      "merged_grid": [
+        8,
+        14,
+        1
+      ],
+      "archived_speedup": 1.5877794617629033
+    },
+    {
+      "case": "sg002",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "5e66cbefa22427ff45ffcfbb4b91984c2ade2233309a3b723b80a512309b08d3",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        28,
+        8,
+        1
+      ],
+      "merged_grid": [
+        28,
+        2,
+        1
+      ],
+      "archived_speedup": 2.178259221128968
+    },
+    {
+      "case": "sg010",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "547409acaf34c04db1e731ec61d9ff6c04ee656efa54b50ec6edc24c49700425",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        8,
+        1
+      ],
+      "merged_grid": [
+        7,
+        8,
+        1
+      ],
+      "archived_speedup": 3.3428058941522796
+    },
+    {
+      "case": "sg011",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "001e1d86e5335f055162dd837aa8fb1742e100beff3822639d8e7f08604ddf8e",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.762818205961152
+    },
+    {
+      "case": "K13-02",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "74b4fef747ce93ed67a3f42622391db4eabae8dd79bfc2611f43dc5eb73d7bf8",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        48,
+        1,
+        1
+      ],
+      "merged_grid": [
+        6,
+        1,
+        1
+      ],
+      "archived_speedup": 1.7194541251595301
+    },
+    {
+      "case": "sg013_32_8_512_8",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "24a8b7aba3ea1e927d487e3e445bbecb633e8ecaa4fbcc4d50b33f788e471fa3",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        8,
+        32,
+        4
+      ],
+      "merged_grid": [
+        1,
+        32,
+        4
+      ],
+      "archived_speedup": 2.354525688293757
+    },
+    {
+      "case": "l2",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "b0bf4a6ea35827722619a5fb42a02684e240704a610e7b3ec6de57582466dcff",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "merged_grid": [
+        1024,
+        1,
+        1
+      ],
+      "archived_speedup": 3.711468927517797
+    },
+    {
+      "case": "sg016",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "e72c11ffbc8d3738cad65b520e629a06b626a3f15c5b23a4af90c9671d149437",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        14,
+        1,
+        1
+      ],
+      "archived_speedup": 2.0693608802972236
+    },
+    {
+      "case": "sg025",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "cafd1e100ba3baaf1481fdece1214a1645d4752102eb5bdba2b62cacd795c1c2",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        16,
+        8,
+        1
+      ],
+      "merged_grid": [
+        16,
+        1,
+        1
+      ],
+      "archived_speedup": 2.593047183731409
+    },
+    {
+      "case": "sg027_1024_64_2_8",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "29b9cfba61a221c2581dc4f2195d669742b27914f08a270528fd8127a024a0fc",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1024,
+        1,
+        1
+      ],
+      "merged_grid": [
+        128,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6188500069537146
+    },
+    {
+      "case": "sg029",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "e16ede80879d6530f54f73c57d1b105456e7514db8b517e44f2af98ca195cfed",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.932233814809846
+    },
+    {
+      "case": "sg030_2048_128_8",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "d7b87859991d4bec9118e7a204d0ed977d7318d6171e9204b887c53e7d66b857",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        2048,
+        1,
+        1
+      ],
+      "merged_grid": [
+        256,
+        1,
+        1
+      ],
+      "archived_speedup": 4.031451766905061
+    },
+    {
+      "case": "sg031",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "198dd963357077a88736884774375f01a95f3b539ea04d3c93ac52e0ef28bba2",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6703061712348044
+    },
+    {
+      "case": "K33-04",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "ce2030f2119dd100b8fcf67be3ea256a27a8507b0656d786f5c4c6281dfc2f84",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.9327862981250017
+    },
+    {
+      "case": "sg033",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "7b62a472236612207450c602ab8343c1235ff05dfbd376c1ff783388596f0187",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        256,
+        1,
+        1
+      ],
+      "merged_grid": [
+        32,
+        1,
+        1
+      ],
+      "archived_speedup": 1.5077968115498086
+    },
+    {
+      "case": "qk4096",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "4031af18e08f623f9decdd6a7c906e3be35b159a915901f83667b1654004b74a",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        4096,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "archived_speedup": 5.455670067343103
+    },
+    {
+      "case": "sg035_56_8_8",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "3e6efd8bd4f251f49297707ed284bdd96131b6271ff3091e1dcff05d2df240ad",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6809031485755623
+    },
+    {
+      "case": "sg036",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "a3762e8a9f3b3fb3e855e7e4c6041b3e83177e0a4dc2c059fa05b2f9021aa8d9",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        14,
+        1,
+        1
+      ],
+      "archived_speedup": 1.6152868388737358
+    },
+    {
+      "case": "sg045_56_128_4",
+      "repo": "sgl-kernel-npu",
+      "source_sha256": "4395f73ef43ff30ffb420cc9e0efd660612ab2d8a5d965f2208e0109ba4e584f",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        14,
+        1,
+        1
+      ],
+      "archived_speedup": 3.0057598651654565
+    },
+    {
+      "case": "V04-04",
+      "repo": "vllm-ascend",
+      "source_sha256": "e4d2527e3072754db61cbf027936f9d7a7511d2fb4b382dc3a80eba768982cde",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        8192,
+        1,
+        1
+      ],
+      "merged_grid": [
+        512,
+        1,
+        1
+      ],
+      "archived_speedup": 7.938668204948314
+    },
+    {
+      "case": "vl006_56_4096_8",
+      "repo": "vllm-ascend",
+      "source_sha256": "0c80c2907482b9d1bbd6386b9a1cf73cd6d4cc63b471016f84af9cb3ad381215",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        16,
+        1
+      ],
+      "merged_grid": [
+        7,
+        16,
+        1
+      ],
+      "archived_speedup": 2.5515062565210513
+    },
+    {
+      "case": "vl012",
+      "repo": "vllm-ascend",
+      "source_sha256": "a21d2f48d1a32bc384edfcf68e9e062403eae67d05088227e5adb2f155d4e9d6",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        8,
+        1
+      ],
+      "merged_grid": [
+        7,
+        8,
+        1
+      ],
+      "archived_speedup": 3.3451622046147245
+    },
+    {
+      "case": "vl016_32_8_512_8",
+      "repo": "vllm-ascend",
+      "source_sha256": "fec4991519a134aa3ed36c6b3b9f10f0a6fb74e55f685c020bf7823d5c1e50d0",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1,
+        8,
+        256
+      ],
+      "merged_grid": [
+        1,
+        1,
+        256
+      ],
+      "archived_speedup": 2.9710457123604774
+    },
+    {
+      "case": "vl023_14336_8",
+      "repo": "vllm-ascend",
+      "source_sha256": "b1cd05ad825524c9c95a32ffda056741018cd049c1658bb19a5a7b82750911b6",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.64817709340196
+    },
+    {
+      "case": "vl024",
+      "repo": "vllm-ascend",
+      "source_sha256": "94c8d7f8f4cd45171569216f3db7ab59c058011cdab40aca283fef752374f1a3",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        1792,
+        1,
+        1
+      ],
+      "merged_grid": [
+        112,
+        1,
+        1
+      ],
+      "archived_speedup": 1.5703577647174116
+    },
+    {
+      "case": "vl043_1x64_16_8_pid",
+      "repo": "vllm-ascend",
+      "source_sha256": "1fc2b626492e245171376ff733b93dbf931d839c94f15b7808a1b86ad8500975",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        56,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.925048441847713
+    },
+    {
+      "case": "vl046_217_8",
+      "repo": "vllm-ascend",
+      "source_sha256": "248f67eda8e386dcae1e991772553b54fa17a76ef4824c9ec481cdf41f17ea86",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        55,
+        1,
+        1
+      ],
+      "merged_grid": [
+        7,
+        1,
+        1
+      ],
+      "archived_speedup": 1.699455308716217
+    },
+    {
+      "case": "V53-02",
+      "repo": "vllm-ascend",
+      "source_sha256": "00255b7f17d65620c07c411835023cb24974e2b35419e0b73836b8cf7e9ebefc",
+      "mode": "no_autotune_decorator",
+      "selected": {},
+      "config_expression": "",
+      "grid": [
+        96,
+        1,
+        1
+      ],
+      "merged_grid": [
+        48,
+        1,
+        1
+      ],
+      "archived_speedup": 1.5561503683601148
+    }
+  ]
+}

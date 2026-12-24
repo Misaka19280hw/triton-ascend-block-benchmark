@@ -1,0 +1,184 @@
+{
+  "order": [
+    "q",
+    "k",
+    "v",
+    "g",
+    "beta",
+    "A_log",
+    "dt_bias",
+    "o",
+    "h0",
+    "ht",
+    "cu_seqlens",
+    "ssm_state_indices",
+    "num_accepted_tokens",
+    "lower_bound",
+    "scale",
+    "N",
+    "T",
+    "H",
+    "HV",
+    "K",
+    "V",
+    "BK",
+    "BV",
+    "stride_init_state_token",
+    "stride_final_state_token",
+    "stride_indices_seq",
+    "stride_indices_tok",
+    "USE_INITIAL_STATE",
+    "INPLACE_FINAL_STATE",
+    "IS_BETA_HEADWISE",
+    "USE_QK_L2NORM_IN_KERNEL",
+    "IS_VARLEN",
+    "IS_CONTINUOUS_BATCHING",
+    "IS_SPEC_DECODING",
+    "STORE_FINAL_STATE",
+    "HAS_DT_BIAS",
+    "USE_GATE_IN_KERNEL",
+    "USE_LOWER_BOUND",
+    "APPLY_BETA_SIGMOID",
+    "STATE_V_FIRST",
+    "num_stages"
+  ],
+  "args": {
+    "q": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        4,
+        4,
+        8
+      ],
+      "stride": [
+        128,
+        32,
+        8,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "k": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        4,
+        4,
+        8
+      ],
+      "stride": [
+        128,
+        32,
+        8,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "v": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        4,
+        4,
+        256
+      ],
+      "stride": [
+        4096,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "g": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        4,
+        4,
+        8
+      ],
+      "stride": [
+        128,
+        32,
+        8,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "beta": {
+      "dtype": "torch.float32",
+      "shape": [
+        56,
+        4,
+        4
+      ],
+      "stride": [
+        16,
+        4,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "A_log": null,
+    "dt_bias": null,
+    "o": {
+      "dtype": "torch.float16",
+      "shape": [
+        56,
+        4,
+        4,
+        256
+      ],
+      "stride": [
+        4096,
+        1024,
+        256,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "h0": null,
+    "ht": null,
+    "cu_seqlens": null,
+    "ssm_state_indices": null,
+    "num_accepted_tokens": null,
+    "lower_bound": null,
+    "scale": 0.3535533905932738,
+    "N": 56,
+    "T": 4,
+    "H": 4,
+    "HV": 4,
+    "K": 8,
+    "V": 256,
+    "BK": 8,
+    "BV": 32,
+    "stride_init_state_token": 1,
+    "stride_final_state_token": 1,
+    "stride_indices_seq": 1,
+    "stride_indices_tok": 1,
+    "USE_INITIAL_STATE": false,
+    "INPLACE_FINAL_STATE": false,
+    "IS_BETA_HEADWISE": false,
+    "USE_QK_L2NORM_IN_KERNEL": false,
+    "IS_VARLEN": false,
+    "IS_CONTINUOUS_BATCHING": false,
+    "IS_SPEC_DECODING": false,
+    "STORE_FINAL_STATE": false,
+    "HAS_DT_BIAS": false,
+    "USE_GATE_IN_KERNEL": false,
+    "USE_LOWER_BOUND": false,
+    "APPLY_BETA_SIGMOID": false,
+    "STATE_V_FIRST": false,
+    "num_stages": 2
+  },
+  "options": {
+    "num_warps": 4,
+    "num_ctas": 1
+  },
+  "writes": [
+    "o"
+  ],
+  "seed": 21256
+}

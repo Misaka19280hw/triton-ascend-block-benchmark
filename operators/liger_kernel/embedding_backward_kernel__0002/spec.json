@@ -1,0 +1,66 @@
+{
+  "order": [
+    "grad_output_ptr",
+    "grad_weight_ptr",
+    "indices_ptr",
+    "n_elements",
+    "embedding_dim",
+    "BLOCK_SIZE_M",
+    "BLOCK_SIZE_N",
+    "NUM_STAGES"
+  ],
+  "args": {
+    "grad_output_ptr": {
+      "shape": [
+        1,
+        28672
+      ],
+      "stride": [
+        28672,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "grad_weight_ptr": {
+      "shape": [
+        129,
+        28672
+      ],
+      "stride": [
+        28672,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "indices_ptr": {
+      "shape": [
+        1
+      ],
+      "stride": [
+        1
+      ],
+      "dtype": "torch.int64",
+      "storage_offset": 0
+    },
+    "n_elements": 1,
+    "embedding_dim": 28672,
+    "BLOCK_SIZE_M": 1,
+    "BLOCK_SIZE_N": 128,
+    "NUM_STAGES": 3
+  },
+  "options": {},
+  "index_values": {
+    "indices_ptr": [
+      0
+    ]
+  },
+  "writes": [
+    "grad_weight_ptr"
+  ],
+  "restore": [
+    "grad_weight_ptr"
+  ],
+  "seed": 3006
+}

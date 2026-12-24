@@ -10,6 +10,7 @@ from bench import verify, require
 from opbench.catalog import catalog, load
 from opbench.runtime import prepare
 from tools.build_catalog import generate
+from tools.reconstructed_index import index
 
 
 def main():
@@ -28,6 +29,8 @@ def main():
         require(info["id"] == entry["id"] and info["source"]["symbol"] == entry["kernel_symbol"],
                 "Source mismatch")
     generate(check=True)
+    require(index().encode("utf8") == (ROOT / "docs/reconstructed-index.md").read_bytes(),
+            "Reconstructed kernel index differs from the checkout")
     active = [e for e in entries if e["runner"]]
     with tempfile.TemporaryDirectory() as folder:
         bundle = prepare(ROOT, active, Path(folder))

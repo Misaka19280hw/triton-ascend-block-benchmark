@@ -1,0 +1,14 @@
+{
+  "case": "sg030_2048_128_8",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 4.031451766905061,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个 token，每行独立按原索引计算权重并清零。两份原地修改的输入每次启动前还原。",
+  "mode_change": null
+}

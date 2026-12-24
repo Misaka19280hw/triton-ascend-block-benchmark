@@ -1,0 +1,14 @@
+{
+  "case": "gc096",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.974139435838326,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 4 个 batch。单头，保留尾块边界以及 q、k、v、g 和 level_scales 各自的读写范围。",
+  "mode_change": null
+}

@@ -1,0 +1,14 @@
+{
+  "case": "gc055",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 3.6791894137470784,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "将 4 个相邻的 64 列槽位块沿 X 合并，保留时间方向的 16 行子块、64 行分块、原因果掩码和点积收缩维 16。每个槽位独立写出 o，每个输出元素恰好写一次。",
+  "mode_change": null
+}

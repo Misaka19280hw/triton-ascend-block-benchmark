@@ -52,12 +52,40 @@ def score(groups, kind, same_binary):
                 passed=speed >= threshold and (same_binary or control >= threshold))
 
 
+def verify_grid(rec):
+    a, b = rec["grid"], rec["merged_grid"]
+    name = rec["case"]
+    require(len(a) == len(b) == 3 and all(type(x) is int and x > 0 for x in a + b)
+            and math.prod(a) > math.prod(b), f"{name}: invalid grid")
+    if "mapping" not in rec:
+        require(all(x % y == 0 for x, y in zip(a, b)), f"{name}: missing partial group map")
+        return
+    layout = rec["mapping"]
+    if "masked_tail" in layout:
+        require(set(layout) == {"axis", "width", "elements", "block_size", "masked_tail"}
+                and all(type(v) is int for v in layout.values()), f"{name}: malformed partial group")
+        axis, width, elements, tile, tail = (layout[k] for k in
+                                            ("axis", "width", "elements", "block_size", "masked_tail"))
+        require(0 <= axis < 3 and width > 1 and tile > 0 and elements > 0
+                and 0 < tail < tile * width, f"{name}: invalid masked tail")
+        require(a[axis] == (elements + tile - 1) // tile and b[axis] * width * tile == elements + tail
+                and all(a[i] == b[i] for i in range(3) if i != axis), f"{name}: partial grid mismatch")
+        return
+    # A prefix of unmerged PIDs aligns the remaining groups with causal boundaries.
+    axis, single, width = layout["axis"], layout["single_prefix"], layout["width"]
+    require(all(type(i) is int for i in (axis, single, width)) and 0 <= axis < 3
+            and width > 1 and 0 < single < b[axis], f"{name}: invalid grouped axis")
+    restored = b.copy()
+    restored[axis] = single + (b[axis] - single) * width
+    require(restored == a, f"{name}: incomplete logical PID coverage")
+
+
 def verify(root=ROOT):
     manifest = read(root / "data/manifest.json")
     with (root / "data/inventory.csv").open(encoding="utf-8", newline="") as stream:
         inv = list(csv.DictReader(stream))
     records = manifest["cases"]
-    require(len(inv) == 474 and len(records) == 112 and manifest["schema"] == 1, "Snapshot size or schema")
+    require(len(inv) == 474 and len(records) == 199 and manifest["schema"] == 1, "Snapshot size or schema")
     require([int(x["id"]) for x in inv] == list(range(1, 475)), "Invalid inventory IDs")
     require(len({c["case"].casefold() for c in records}) == len(records), "Duplicate case")
     eligible = {int(x["id"]): x for x in inv if x["case"]}
@@ -77,8 +105,7 @@ def verify(root=ROOT):
         source = eligible[rec["id"]]
         require(all(source[k] == rec[k] for k in ["repo", "kernel", "case", "kind"]), name)
         a, b = rec["grid"], rec["merged_grid"]
-        require(len(a) == len(b) == 3 and all(x > 0 and y > 0 and x % y == 0 for x, y in zip(a, b))
-                and math.prod(a) > math.prod(b), f"{name}: invalid grid mapping")
+        verify_grid(rec)
         for arm in ["f1", "merged"]:
             path = loc / (arm + ".ttir")
             require(fingerprint(path) == rec[arm]["sha256"], f"{name}: modified {arm} TTIR")

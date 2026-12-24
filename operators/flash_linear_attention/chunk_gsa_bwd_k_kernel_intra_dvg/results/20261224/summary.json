@@ -1,0 +1,14 @@
+{
+  "case": "fl091",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.2281171863879266,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "GSA 沿 X 合并相邻的 4 个 64 列槽位块。时间子块和点积的收缩维保持为 16，保留全部读写和原门控。每次调用前恢复 dv 与 dg。",
+  "mode_change": null
+}

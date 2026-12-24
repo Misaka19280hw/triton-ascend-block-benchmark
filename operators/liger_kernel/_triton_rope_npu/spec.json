@@ -1,0 +1,108 @@
+{
+  "order": [
+    "q_ptr",
+    "q_row_stride",
+    "k_ptr",
+    "k_row_stride",
+    "cos",
+    "cos_row_stride",
+    "sin",
+    "sin_row_stride",
+    "sl",
+    "total_rows",
+    "cos_bs",
+    "n_qh",
+    "n_kh",
+    "hd",
+    "BLOCK_Q",
+    "BLOCK_K",
+    "NUM_STAGES",
+    "BACKWARD_PASS"
+  ],
+  "args": {
+    "q_ptr": {
+      "shape": [
+        4,
+        14,
+        2,
+        128
+      ],
+      "stride": [
+        3584,
+        256,
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "q_row_stride": 256,
+    "k_ptr": {
+      "shape": [
+        4,
+        14,
+        2,
+        128
+      ],
+      "stride": [
+        3584,
+        256,
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "k_row_stride": 256,
+    "cos": {
+      "shape": [
+        4,
+        14,
+        128
+      ],
+      "stride": [
+        1792,
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "cos_row_stride": 128,
+    "sin": {
+      "shape": [
+        4,
+        14,
+        128
+      ],
+      "stride": [
+        1792,
+        128,
+        1
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0
+    },
+    "sin_row_stride": 128,
+    "sl": 14,
+    "total_rows": 56,
+    "cos_bs": 4,
+    "n_qh": 2,
+    "n_kh": 2,
+    "hd": 128,
+    "BLOCK_Q": 2,
+    "BLOCK_K": 2,
+    "NUM_STAGES": 3,
+    "BACKWARD_PASS": false
+  },
+  "options": {},
+  "writes": [
+    "q_ptr",
+    "k_ptr"
+  ],
+  "restore": [
+    "q_ptr",
+    "k_ptr"
+  ],
+  "seed": 3901
+}

@@ -1,0 +1,104 @@
+{
+  "order": [
+    "g",
+    "gk",
+    "gv",
+    "dhs",
+    "dhr",
+    "dh0",
+    "cu_seqlens",
+    "split_offsets",
+    "T",
+    "S",
+    "H",
+    "HQ",
+    "K",
+    "V",
+    "BT",
+    "BK",
+    "BV",
+    "NG",
+    "USE_G",
+    "USE_GK",
+    "USE_GV",
+    "STORE_INITIAL_STATE_GRADIENT",
+    "IS_VARLEN"
+  ],
+  "args": {
+    "g": {
+      "dtype": "torch.float32",
+      "storage_offset": 0,
+      "shape": [
+        56,
+        768,
+        4
+      ],
+      "stride": [
+        3072,
+        4,
+        1
+      ]
+    },
+    "gk": null,
+    "gv": null,
+    "dhs": {
+      "dtype": "torch.float32",
+      "shape": [
+        168,
+        4,
+        192,
+        32
+      ],
+      "storage_offset": 0,
+      "stride": [
+        24576,
+        6144,
+        32,
+        1
+      ]
+    },
+    "dhr": {
+      "dtype": "torch.float32",
+      "shape": [
+        168,
+        4,
+        192,
+        32
+      ],
+      "storage_offset": 0,
+      "stride": [
+        24576,
+        6144,
+        32,
+        1
+      ]
+    },
+    "dh0": null,
+    "cu_seqlens": null,
+    "split_offsets": null,
+    "T": 768,
+    "S": 256,
+    "H": 4,
+    "HQ": 4,
+    "K": 192,
+    "V": 32,
+    "BT": 64,
+    "BK": 64,
+    "BV": 32,
+    "NG": 1,
+    "USE_G": true,
+    "USE_GK": false,
+    "USE_GV": false,
+    "STORE_INITIAL_STATE_GRADIENT": false,
+    "IS_VARLEN": false
+  },
+  "options": {
+    "num_warps": 2,
+    "num_stages": 3,
+    "num_ctas": 1
+  },
+  "writes": [
+    "dhr"
+  ],
+  "seed": 21224
+}

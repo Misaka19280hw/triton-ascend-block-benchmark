@@ -65,10 +65,12 @@ def compile_inputs(tag, r, info):
     jobs = {}
     plan = [('f1', raw, r['grid'])]
     if not baseline_only:
-        plan.append((cfg['arm'], Path('approved.merged').read_text(), cfg['merged_grid']))
+        merged = None if cfg['arm'] == 'reconstructed' else Path('approved.merged').read_text()
+        plan.append((cfg['arm'], merged, cfg['merged_grid']))
     for name, text, grid in plan:
         p = Path(tag + '.' + name + '.ttir')
-        p.write_text(text)
+        if text is not None:
+            p.write_text(text)
         try:
             if name == 'f1':
                 obj = obj0
@@ -84,14 +86,21 @@ def compile_inputs(tag, r, info):
                 info['native_grid'] = tuple(r['grid'])
                 info['metadata'] = {f: str(getattr(obj.metadata, f, None)) for f in ['num_warps', 'num_stages', 'num_ctas', 'rule_mask', 'block_batching_axis', 'block_batching_factor', 'enable_auto_blockify', 'tensor_kinds']}
             else:
-                x = Input(p)
-                obj = compile_one(x)
-                assert x.parsed
+                if name == 'reconstructed':
+                    obj = compile_one(reconstructed_source(r, obj0))
+                    text = obj.asm['ttir']
+                    p.write_text(text)
+                else:
+                    x = Input(p)
+                    obj = compile_one(x)
+                    assert x.parsed
                 assert all((str(getattr(obj.metadata, k, None)) == v for k, v in info['metadata'].items()))
             if name != 'f1':
                 assert text != raw and math.prod(grid) < math.prod(r['grid'])
             jobs[name] = (obj, tuple(grid))
             info['compiled'][name] = dict(input=sha(text), ttir=sha(obj.asm['ttir']), binary=sha(obj.asm['npubin']), grid=grid, mask=mask)
+            if name == 'reconstructed':
+                info['compiled'][name]['source_sha256'] = cfg['reconstructed_sha256']
         except Exception:
             info['failures'][name] = traceback.format_exc()[-1250:]
             if name == 'f1':

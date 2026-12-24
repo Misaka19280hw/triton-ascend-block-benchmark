@@ -1,0 +1,14 @@
+{
+  "case": "lk038_2",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.823479957223954,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "Z 轴合并 4 个相邻的梯度输出列块。保留原邻域、缩放因子、归约宽度和张量步长。",
+  "mode_change": null
+}

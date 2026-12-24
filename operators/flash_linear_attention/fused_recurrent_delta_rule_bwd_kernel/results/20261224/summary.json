@@ -1,0 +1,14 @@
+{
+  "case": "gc071",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.6989677467997044,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Z 合并同一 batch 的 16 个独立头。两段循环间的 barrier、DK 与 DV 的 FP16 中间写回和五次归约均保留，核对五个梯度张量。",
+  "mode_change": null
+}

@@ -1,0 +1,14 @@
+{
+  "case": "lk029_0",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.0150811647992612,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 Y 合并 4 个逻辑 PID。保留 56 个原始部分梯度的槽位和行间步长，逐行检查边界。独立验证 DX、DA、DG 和 DB。",
+  "mode_change": null
+}

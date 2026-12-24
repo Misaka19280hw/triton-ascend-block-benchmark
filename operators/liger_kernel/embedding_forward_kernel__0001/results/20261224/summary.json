@@ -1,0 +1,14 @@
+{
+  "case": "lk001_4",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.929092234472693,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "Ascend embedding 正向，两个 token、28672 列。仅合并八个连续的 128 列块，原始 56 个 PID 的网格步长和每个 token 的索引均保留。",
+  "mode_change": null
+}

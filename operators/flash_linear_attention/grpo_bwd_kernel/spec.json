@@ -1,0 +1,146 @@
+{
+  "order": [
+    "dloss_ptr",
+    "dlogits_ptr",
+    "logits_ptr",
+    "ref_logp_ptr",
+    "input_ids_ptr",
+    "advantages_ptr",
+    "completion_mask_ptr",
+    "lse_ptr",
+    "beta",
+    "B",
+    "N",
+    "L",
+    "start_idx",
+    "BLOCK_SIZE"
+  ],
+  "args": {
+    "dloss_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        28,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "dlogits_ptr": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        28,
+        513,
+        32
+      ],
+      "stride": [
+        16416,
+        32,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "logits_ptr": {
+      "dtype": "torch.bfloat16",
+      "shape": [
+        28,
+        513,
+        32
+      ],
+      "stride": [
+        16416,
+        32,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "ref_logp_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        28,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "input_ids_ptr": {
+      "dtype": "torch.int64",
+      "shape": [
+        28,
+        529
+      ],
+      "stride": [
+        529,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "advantages_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        28
+      ],
+      "stride": [
+        1
+      ],
+      "storage_offset": 0
+    },
+    "completion_mask_ptr": {
+      "dtype": "torch.int32",
+      "shape": [
+        28,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "lse_ptr": {
+      "dtype": "torch.float32",
+      "shape": [
+        28,
+        512
+      ],
+      "stride": [
+        512,
+        1
+      ],
+      "storage_offset": 0
+    },
+    "beta": 0.1,
+    "B": 28,
+    "N": 32,
+    "L": 512,
+    "start_idx": 17,
+    "BLOCK_SIZE": 32
+  },
+  "options": {
+    "num_warps": 32,
+    "num_stages": 4,
+    "num_ctas": 1
+  },
+  "index_values": {
+    "input_ids_ptr": 0,
+    "completion_mask_ptr": 1
+  },
+  "aliases": [
+    [
+      "logits_ptr",
+      "dlogits_ptr"
+    ]
+  ],
+  "writes": [
+    "logits_ptr"
+  ],
+  "restore": [
+    "logits_ptr"
+  ],
+  "seed": 40001
+}

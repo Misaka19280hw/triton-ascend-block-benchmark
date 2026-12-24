@@ -1,0 +1,127 @@
+{
+  "order": [
+    "logits_ptr",
+    "ref_logp_ptr",
+    "input_ids_ptr",
+    "advantages_ptr",
+    "completion_mask_ptr",
+    "loss_ptr",
+    "lse_ptr",
+    "beta",
+    "save_kl",
+    "B",
+    "M",
+    "N",
+    "L",
+    "start_idx",
+    "BLOCK_SIZE"
+  ],
+  "args": {
+    "logits_ptr": {
+      "shape": [
+        28,
+        513,
+        64
+      ],
+      "dtype": "torch.bfloat16",
+      "storage_offset": 0,
+      "stride": [
+        32832,
+        64,
+        1
+      ]
+    },
+    "ref_logp_ptr": {
+      "shape": [
+        28,
+        512
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0,
+      "stride": [
+        512,
+        1
+      ]
+    },
+    "input_ids_ptr": {
+      "shape": [
+        28,
+        529
+      ],
+      "dtype": "torch.int64",
+      "storage_offset": 0,
+      "stride": [
+        529,
+        1
+      ]
+    },
+    "advantages_ptr": {
+      "shape": [
+        28
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "completion_mask_ptr": {
+      "shape": [
+        28,
+        512
+      ],
+      "dtype": "torch.int32",
+      "storage_offset": 0,
+      "stride": [
+        512,
+        1
+      ]
+    },
+    "loss_ptr": {
+      "shape": [
+        56,
+        512
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0,
+      "stride": [
+        512,
+        1
+      ]
+    },
+    "lse_ptr": {
+      "shape": [
+        28,
+        512
+      ],
+      "dtype": "torch.float32",
+      "storage_offset": 0,
+      "stride": [
+        512,
+        1
+      ]
+    },
+    "beta": 0.1,
+    "save_kl": true,
+    "B": 28,
+    "M": 14336,
+    "N": 64,
+    "L": 512,
+    "start_idx": 17,
+    "BLOCK_SIZE": 1024
+  },
+  "options": {
+    "num_warps": 4,
+    "num_stages": 1,
+    "num_ctas": 1
+  },
+  "index_values": {
+    "input_ids_ptr": 0,
+    "completion_mask_ptr": 1
+  },
+  "writes": [
+    "loss_ptr",
+    "lse_ptr"
+  ],
+  "seed": 41002
+}

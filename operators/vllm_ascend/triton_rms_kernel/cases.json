@@ -1,4 +1,57 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "vl043_1x64_16_8_pid",
+      "suite": "fp32",
+      "spec": "spec.json",
+      "seed": 20225,
+      "tensors": {
+        "hidden_state_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            64,
+            16
+          ],
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        },
+        "norm_output_ptr": {
+          "dtype": "torch.float32",
+          "shape": [
+            64,
+            16
+          ],
+          "stride": [
+            16,
+            1
+          ],
+          "storage_offset": 0
+        }
+      },
+      "outputs": [
+        "norm_output_ptr"
+      ],
+      "options": {},
+      "baseline": {
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          7,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

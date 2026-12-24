@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
 import sys
 from functools import lru_cache
@@ -63,6 +64,12 @@ def profile(folder):
         symbol = report["cases"][tag]["symbol"]
         check(row["Name"] in (symbol, symbol[-49:]), "Unexpected profiler entry")
         check(row["Device_id"] == str(report["card"]), "Unexpected device")
+        if (tag, symbol) in {
+            ("lk031_0", "embedding_backward_kernel"),
+            ("vl006_56_4096_8", "token_bin_counts_and_mask_kernel"),
+        }:
+            expected = math.prod(report["cases"][tag]["compiled"][arm]["grid"])
+            check(int(row["Block Num"]) == expected, "Scatter grid changed")
         samples.setdefault((tag, arm, batch), []).append(float(row["Duration(us)"]))
     return report, samples
 
@@ -88,6 +95,12 @@ def inputs(folder, tag, entry):
     args = {k: cfg["args"][k] for k in cfg["order"]}
     if not cfg.get("writes"):
         cfg["writes"] = list(entry["outputs"])
+    resets = {"gc054": ["doo"], "fl056": ["o"], "fl088": ["o"], "fl091": ["dv", "dg"]}
+    if tag in resets:
+        # These in-place kernels record the reset in the batch configuration.
+        restore = read(folder / "config.json")["restore"][tag]
+        check(restore == entry["restore"] == resets[tag] and set(restore) <= set(cfg["writes"]), tag)
+        cfg["restore"] = restore
     check(set(cfg["writes"]).issubset(args), tag)
     return {"order": cfg["order"], "args": args, "options": options,
             **{k: cfg[k] for k in ["index_values", "aliases", "writes", "restore"] if cfg.get(k)}}
@@ -100,11 +113,25 @@ def run(archive, dest):
     inventory = rows(archive / "scope_474.csv")
     types = {int(r["id"]): r for r in rows(archive / "merge_only/target_474.csv")}
     check(len(inventory) == 474 and len(selected) == 104 and not rows(review / "pending.csv"), "Wrong snapshot")
-    additions = archive / "native19"
-    extra = read(additions / "reviewed.json")
-    check(approved.keys().isdisjoint(extra), "Duplicate review")
-    approved.update(extra)
-    selected.extend(rows(additions / "retained.csv"))
+    for batch in ("native19", "native20"):
+        additions = archive / batch
+        extra = read(additions / "reviewed.json")
+        for key in approved.keys() & extra.keys():
+            old, new = approved[key], extra[key]
+            check(new.get("supersedes") == old["hashes"] and old["name"] == new["name"],
+                  "Unapproved replacement " + key)
+            previous, = (r for r in selected if r["定义ID"] == key)
+            current, = (r for r in rows(additions / "retained.csv") if r["定义ID"] == key)
+            def baseline(row):
+                path = archive / row["原始TTIR"]
+                case = profile(path.parent)[0]["cases"][path.name[:-8]]
+                # Repackaging the same function changes source paths and line numbers.
+                ir = re.sub(rb'loc\("[^"]+":\d+:\d+\)', b'loc(unknown)', path.read_bytes())
+                return ir, case["grid"], case["compiled"]["f1"]["binary"]
+            check(baseline(previous) == baseline(current), "Replacement changes F1 " + key)
+            selected.remove(previous)
+        approved.update(extra)
+        selected.extend(rows(additions / "retained.csv"))
     check(set(approved) == {r["定义ID"] for r in selected}, "Review mismatch")
     source_revs = {r["repo"]: r["revision"] for r in inventory}
     names = {int(z["定义ID"]): z["编号"] for z in selected}
@@ -150,6 +177,8 @@ def run(archive, dest):
         rec = dict(case=name, id=i, repo=src["repo"], kernel=src["kernel"], kind=row["类型"],
                    grid=compiled["f1"]["grid"], merged_grid=compiled[arm]["grid"],
                    review=lock["reason"], mode_change=row["编译器自动切换模式"] or None)
+        if "mapping" in lock:
+            rec["mapping"] = lock["mapping"]
         for j, (key, path) in enumerate([("f1", base), ("merged", merged)]):
             check(compiled[pair[key]]["input"] == lock["hashes"][j], name)
             rec[key] = clean_ir(path, case / (key + ".ttir"), lock["hashes"][j])

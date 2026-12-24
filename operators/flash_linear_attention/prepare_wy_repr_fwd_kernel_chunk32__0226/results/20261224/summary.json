@@ -1,0 +1,14 @@
+{
+  "case": "gc087",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 1.6722409942223422,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "DPLR 三角求逆。沿 Y 一次合并 32 个头，保持每头独立的 16×16 矩阵、15 轮循环、两个归约和原有 FP32 精度。输入 14×128×32×16。",
+  "mode_change": null
+}

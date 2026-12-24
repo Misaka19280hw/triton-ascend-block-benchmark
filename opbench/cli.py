@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from statistics import median
 
-from opbench.catalog import ROOT, load, select
+from opbench.catalog import ROOT, load, retained, select
 
 
 def emit(obj):
@@ -26,6 +26,8 @@ def plan(entries, suite, variants, case_ids):
     plans = []
     for entry in entries:
         loc = ROOT / entry["path"]
+        if variants == "reconstructed" and not retained(entry):
+            raise ValueError(f"{entry['id']}: reconstructed requires a retained operator")
         configs = load(loc / "cases.json")["cases"]
         if not configs:
             if case_ids:
@@ -38,18 +40,30 @@ def plan(entries, suite, variants, case_ids):
                 raise ValueError(f"Unknown case for {entry['id']}: {case_ids}")
             if suite not in ("smoke", "all", spec["suite"]):
                 continue
-            arms = ["baseline"] if variants == "baseline" else ["baseline", "manual"]
+            arms = {"baseline": spec["baseline"]}
+            if variants == "reconstructed":
+                arms = {
+                    "baseline": {"grid": spec["baseline"]["grid"], "source": "kernels.py"},
+                    "noop": spec["baseline"],
+                    "reconstructed": {"grid": spec["manual"]["grid"], "source": "merged_kernel.py"},
+                }
+            elif variants != "baseline":
+                arms["manual"] = spec["manual"]
             plans.append(dict(id=entry["id"], kernel=entry["kernel_symbol"], type=entry["type"],
                               path=entry["path"], status="ready", case_id=spec["id"],
                               suite=spec["suite"], tensors=spec["tensors"], arguments="spec.json",
-                              requested=variants, variants={arm: spec[arm] for arm in arms}))
+                              requested=variants, variants=arms))
+            if variants == "reconstructed":
+                plans[-1]["correctness_only"] = True
     if not plans:
         raise ValueError("No matching cases for this suite")
     return plans
 
 
-def result_table(out, results):
+def result_table(out, results, *, reconstructed=False):
     write(out / "summary.json", results)
+    if reconstructed:
+        return
     with (out / "performance.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(["id", "status", "f1_us", "merged_us", "speedup", "threshold", "passed_pairs"])
@@ -71,7 +85,9 @@ def run(entries, plans, args):
         raise ValueError("Expected a local environment JSON with python, pythonpath and/or physical_card")
     python = settings.get("python") or sys.executable
     card = args.physical_card if args.physical_card is not None else settings.get("physical_card")
-    options = {"baseline_only": args.variants == "baseline", "correctness_only": args.correctness_only}
+    reconstructed = args.variants == "reconstructed"
+    options = {"baseline_only": args.variants == "baseline",
+               "correctness_only": args.correctness_only or reconstructed}
     ready = {p["id"] for p in plans if p["status"] == "ready"}
     if ready and (type(card) is not int or card < 0):
         raise ValueError("Specify --physical-card or set physical_card in a local environment file")
@@ -81,7 +97,7 @@ def run(entries, plans, args):
     out.mkdir(parents=True, exist_ok=False)
     write(out / "plan.json", plans)
     results = {p["id"]: p for p in plans if p["status"] == "not_executable"}
-    result_table(out, results)
+    result_table(out, results, reconstructed=reconstructed)
     if not ready:
         emit(results)
         return 2
@@ -89,20 +105,25 @@ def run(entries, plans, args):
     selected = [e for e in entries if e["id"] in ready]
     with tempfile.TemporaryDirectory(dir=out, prefix=".runtime-") as temp:
         bundle = Path(temp)
-        specs = prepare(ROOT, selected, bundle, **options)
+        specs = prepare(ROOT, selected, bundle, reconstructed=reconstructed, **options)
         for entry in selected:
             name = entry["id"]
             try:
                 result = launch(name, specs[name], card, out, bundle=bundle, python=python, extra_env=env, **options)
-                result["status"] = ("correct" if args.correctness_only else "baseline" if options["baseline_only"]
+                result["status"] = ("correct" if options["correctness_only"] else "baseline" if options["baseline_only"]
                                     else "passed" if result["passed"] else "below_threshold")
             except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
                 result = dict(status="invalid", error=str(exc))
+            if reconstructed:
+                result.update(variant="reconstructed", correctness_only=True)
             results[name] = result
             (out / name).mkdir(exist_ok=True)
             write(out / name / "result.json", result)
-            result_table(out, results)
-            print(name, result["status"], result.get("speedup", ""), flush=True)
+            result_table(out, results, reconstructed=reconstructed)
+            if reconstructed:
+                print(name, "reconstructed", result["status"], "(correctness only)", flush=True)
+            else:
+                print(name, result["status"], result.get("speedup", ""), flush=True)
     if any(row["status"] == "invalid" for row in results.values()):
         return 2
     return int(any(row["status"] == "below_threshold" for row in results.values()))
@@ -116,7 +137,9 @@ def main():
         command = sub.add_parser(mode)
         command.add_argument("--operator", required=True)
         command.add_argument("--suite", choices=["smoke", "fp32", "bf16", "fp16", "other", "all"], default="all")
-        command.add_argument("--variants", choices=["baseline", "manual", "all"], default="all")
+        command.add_argument("--variants", choices=["baseline", "manual", "all", "reconstructed"], default="all",
+                             help="reconstructed checks F1, noop and merged_kernel.py on retained operators only. "
+                                  "It never measures performance.")
         command.add_argument("--case-id", action="append", default=[])
         if mode == "run":
             command.add_argument("--physical-card", type=int)

@@ -1,4 +1,57 @@
 {
-  "external_input_required": null,
-  "cases": []
+  "external_input_required": false,
+  "cases": [
+    {
+      "id": "gc129",
+      "suite": "other",
+      "spec": "spec.json",
+      "seed": 21124,
+      "tensors": {
+        "y": {
+          "dtype": "torch.int32",
+          "shape": [
+            21634
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1
+          ]
+        },
+        "cu_seqlens": {
+          "dtype": "torch.int64",
+          "shape": [
+            897
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1
+          ]
+        }
+      },
+      "outputs": [
+        "y"
+      ],
+      "options": {
+        "num_warps": 32,
+        "num_stages": 3,
+        "num_ctas": 1
+      },
+      "baseline": {
+        "grid": [
+          896,
+          1,
+          1
+        ],
+        "ttir": "f1.ttir"
+      },
+      "manual": {
+        "grid": [
+          56,
+          1,
+          1
+        ],
+        "ttir": "merged.ttir"
+      }
+    }
+  ]
 }

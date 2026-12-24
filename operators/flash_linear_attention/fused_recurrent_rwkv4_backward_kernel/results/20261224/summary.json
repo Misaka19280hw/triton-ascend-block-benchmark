@@ -1,0 +1,14 @@
+{
+  "case": "gc101",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.2595571586003027,
+  "passed_pairs": 10,
+  "threshold": 1.5,
+  "review": "沿 X 合并 8 个 batch，保持 RWKV4 反向递推、梯度及状态步长。初始状态和正向轨迹由 CPU 按原算子生成，gw 和 gu 逐 batch 写回。",
+  "mode_change": null
+}

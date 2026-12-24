@@ -8,9 +8,11 @@
 
 [固定配置的 Triton 函数](kernels.py) · [输入与分块](spec.json) · [F1 TTIR](f1.ttir) · [手改 TTIR](merged.ttir)
 
-逻辑网格 [128, 8, 1] → [128, 1, 1]。Y 轴并行合并 8 个序列。每个逻辑 PID 独立判断末行，分支按行掩码执行，保留原列掩码、两支减法和时间循环。
+逻辑网格 [128, 8, 1] → [128, 1, 1]。沿 Y 合并 8 个相邻的通道块。组内时间位置相同，保留原有标量 scf.if 和原分支内的读写、减法及边界。
 
-[历史配对中位数](results/20261224/summary.json) **3.689×**，10/10 组过线。[设备计时](results/20261224/timings.json)
+[历史配对中位数](results/20261224/summary.json) **3.653×**，10/10 组过线。[设备计时](results/20261224/timings.json)
+
+[合并版 Triton Python](merged_kernel.py) · [反抽与验证说明](../../../docs/RECONSTRUCTED.md)。上面的计时来自手改 TTIR。
 
 [新入口验证](../../../docs/VALIDATION.md) · PAIRED_VALIDATED
 

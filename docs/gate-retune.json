@@ -1,0 +1,586 @@
+{
+  "seed": 21358,
+  "trace": "3113b58334401ac715900a290f2731e1388495f25f5259248a7e388a0d6cd1a2",
+  "card": "0",
+  "utilization": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "groups": 10,
+  "samples": 16,
+  "cases": {
+    "gc120": {
+      "tuning": {
+        "BT: 2, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.21648600697517395, 0.2164482057094574, 0.2166108012199402]",
+        "BT: 4, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.1505419984459877, 0.14994999766349792, 0.1511480063199997]",
+        "BT: 8, num_warps: 2, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.1563439965248108, 0.15537919700145722, 0.15753699541091917]",
+        "BT: 2, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.20254800468683243, 0.2017969936132431, 0.203358992934227]",
+        "BT: 4, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.1441420018672943, 0.14361999928951263, 0.14485299587249756]",
+        "BT: 8, num_warps: 2, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.15564200282096863, 0.15481600165367126, 0.15689300000667572]",
+        "BT: 2, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.20259950309991837, 0.20182179808616638, 0.20338479876518248]",
+        "BT: 4, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.144119992852211, 0.14348900318145752, 0.14486399292945862]",
+        "BT: 8, num_warps: 2, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.15559199452400208, 0.1547597974538803, 0.15680060684680938]",
+        "BT: 2, num_warps: 4, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.21701699495315552, 0.21646240055561067, 0.21764680445194245]",
+        "BT: 4, num_warps: 4, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.1505720019340515, 0.15000960528850554, 0.15132119953632356]",
+        "BT: 8, num_warps: 4, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.15647000074386597, 0.15549480319023132, 0.15766780376434325]",
+        "BT: 2, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.2025260031223297, 0.20182680189609528, 0.2034354031085968]",
+        "BT: 4, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.1441659927368164, 0.1435060054063797, 0.14489200711250305]",
+        "BT: 8, num_warps: 4, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.15567299723625183, 0.15474600195884705, 0.15672199726104735]",
+        "BT: 2, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.20259349793195724, 0.20180100202560425, 0.20347200334072113]",
+        "BT: 4, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.1441740021109581, 0.14337640404701232, 0.14482579827308656]",
+        "BT: 8, num_warps: 4, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.1555510014295578, 0.15465880632400514, 0.15671220123767854]",
+        "BT: 2, num_warps: 8, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.21692050248384476, 0.21631779670715331, 0.21769619584083558]",
+        "BT: 4, num_warps: 8, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.15055999904870987, 0.15006380081176757, 0.15125439465045928]",
+        "BT: 8, num_warps: 8, num_ctas: 1, num_stages: 1, maxnreg: None": "[0.15647349506616592, 0.1553343951702118, 0.15753600001335144]",
+        "BT: 2, num_warps: 8, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.20254600048065186, 0.201814204454422, 0.20334679782390594]",
+        "BT: 4, num_warps: 8, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.14407099783420563, 0.14340700209140778, 0.1449580043554306]",
+        "BT: 8, num_warps: 8, num_ctas: 1, num_stages: 2, maxnreg: None": "[0.1556520015001297, 0.15469439923763276, 0.15670060217380521]",
+        "BT: 2, num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.20261599868535995, 0.2018957942724228, 0.20360539555549623]",
+        "BT: 4, num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.14410899579524994, 0.14345639646053313, 0.14486600160598756]",
+        "BT: 8, num_warps: 8, num_ctas: 1, num_stages: 4, maxnreg: None": "[0.15572649985551834, 0.1547074019908905, 0.15689099729061126]"
+      },
+      "winner": {
+        "tile": "BT",
+        "params": {
+          "BT": 4
+        },
+        "grid": [
+          2,
+          256,
+          16
+        ],
+        "opt": {
+          "block_compile_context": [
+            "Ascend950PR_9579",
+            28,
+            [
+              false,
+              28,
+              56
+            ],
+            null
+          ],
+          "num_warps": 8,
+          "num_stages": 2,
+          "num_ctas": 1
+        },
+        "binary": "b3e97e29ef92ec59ca205f9d76360a737d9c07fc1b481a59c989c3bbd1657750"
+      },
+      "variants": {
+        "f1": {
+          "binary": "b3e97e29ef92ec59ca205f9d76360a737d9c07fc1b481a59c989c3bbd1657750",
+          "grid": [
+            2,
+            256,
+            16
+          ],
+          "us": [
+            97.95500000000001,
+            97.7365,
+            97.882,
+            98.0835,
+            97.707,
+            97.89850000000001,
+            98.0035,
+            97.94550000000001,
+            97.61,
+            97.673
+          ],
+          "speedup": {
+            "f1": 1.0,
+            "noop": 0.9991286646022769
+          }
+        },
+        "noop": {
+          "binary": "b3e97e29ef92ec59ca205f9d76360a737d9c07fc1b481a59c989c3bbd1657750",
+          "grid": [
+            2,
+            256,
+            16
+          ],
+          "us": [
+            97.6695,
+            97.75999999999999,
+            97.6815,
+            97.7735,
+            97.65350000000001,
+            97.7815,
+            97.81700000000001,
+            98.112,
+            97.8375,
+            98.107
+          ],
+          "speedup": {
+            "f1": 1.0008722003931967,
+            "noop": 1.0
+          }
+        },
+        "gatey2": {
+          "binary": "82ebde085e1a552ffc5e46394741df70bda96a84ac45cf5d03f544c81d019e74",
+          "grid": [
+            2,
+            128,
+            16
+          ],
+          "us": [
+            65.9435,
+            65.8515,
+            65.6455,
+            66.214,
+            65.7895,
+            65.97049999999999,
+            66.21350000000001,
+            65.5595,
+            65.7595,
+            66.018
+          ],
+          "speedup": {
+            "f1": 1.484271884776767,
+            "noop": 1.4844424851490743
+          }
+        },
+        "gatey4": {
+          "binary": "a2ca569e3873cade8121b67ebf3e82707909fb9911d584f94b86f79890902d10",
+          "grid": [
+            2,
+            64,
+            16
+          ],
+          "us": [
+            47.3435,
+            46.774,
+            47.257000000000005,
+            47.0135,
+            47.172,
+            47.0025,
+            47.057500000000005,
+            47.141999999999996,
+            47.296499999999995,
+            47.067499999999995
+          ],
+          "speedup": {
+            "f1": 2.0764191173872373,
+            "noop": 2.079179794448895
+          }
+        },
+        "gatey8": {
+          "binary": "baba19f9450b5447d46ddba34683e3d2faa311fa512c726e34317f84a4eede00",
+          "grid": [
+            2,
+            32,
+            16
+          ],
+          "us": [
+            30.183,
+            29.989,
+            30.2335,
+            31.4385,
+            29.941499999999998,
+            31.47,
+            30.2185,
+            31.471,
+            29.916,
+            31.1055
+          ],
+          "speedup": {
+            "f1": 3.240348412101123,
+            "noop": 3.2334068748678444
+          }
+        }
+      },
+      "output_hashes": {
+        "grad_g_ptr": "d267d0224dde47bbfda5bb5adec8af6fe57061c549ec0f5e590ff3a591f0ebaf",
+        "grad_k_ptr": "4beb29b813307b8c0e257bae9623b31a6d25be2941b3bdf2b87b4cfa91a86a3b",
+        "grad_o_ptr": "85b81b57803872400b7e4f630ddb44625258a2c449c59b2fae1e88353b571ab9",
+        "grad_r_k_intermediate_ptr": "a2436a90481bf33d11049b9268a0809f645db1d5b532ab529efcc7f21150e504",
+        "grad_r_ptr": "c7b28a39aba5470fab45ce3a3a734122a67776a3483b6d14597f678e78dab014",
+        "grad_v_ptr": "779d4d4f98c282304db354bc4cb70c23c99098287e6a0425040cd08a75f3e2c8"
+      },
+      "checks": {
+        "f1": {
+          "exact": true,
+          "outputs": {
+            "grad_g_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_o_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_v_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_k_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_k_intermediate_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        },
+        "noop": {
+          "exact": true,
+          "outputs": {
+            "grad_g_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_o_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_v_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_k_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_k_intermediate_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        },
+        "gatey2": {
+          "exact": true,
+          "outputs": {
+            "grad_g_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_o_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_v_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_k_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_k_intermediate_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        },
+        "gatey4": {
+          "exact": true,
+          "outputs": {
+            "grad_g_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_o_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_v_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_k_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_k_intermediate_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        },
+        "gatey8": {
+          "exact": true,
+          "outputs": {
+            "grad_g_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_o_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_v_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_k_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            },
+            "grad_r_k_intermediate_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        }
+      }
+    },
+    "gc121": {
+      "tuning": {
+        "BT: 2, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.15824000537395477, 0.15460000038146973, 0.21595260202884675]",
+        "BT: 4, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.10506799817085266, 0.10038140118122102, 0.18598679900169374]",
+        "BT: 8, num_warps: 2, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.11807949841022491, 0.11420919746160507, 0.17251239717006683]",
+        "BT: 2, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.14869800209999084, 0.14664059281349182, 0.15318619906902314]",
+        "BT: 4, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.08962299674749374, 0.08910920023918151, 0.09024399966001512]",
+        "BT: 8, num_warps: 4, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.10139450058341026, 0.1008090004324913, 0.10204900056123734]",
+        "BT: 2, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.14784599840641022, 0.1459053993225098, 0.14964180290699006]",
+        "BT: 4, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.08960550278425217, 0.08908999711275101, 0.09026999771595001]",
+        "BT: 8, num_warps: 8, num_ctas: 1, num_stages: 3, maxnreg: None": "[0.10121899843215942, 0.10067040175199508, 0.10189300030469894]"
+      },
+      "winner": {
+        "tile": "BT",
+        "params": {
+          "BT": 4
+        },
+        "grid": [
+          2,
+          256,
+          16
+        ],
+        "opt": {
+          "block_compile_context": [
+            "Ascend950PR_9579",
+            28,
+            [
+              false,
+              28,
+              56
+            ],
+            null
+          ],
+          "num_warps": 8,
+          "num_stages": 3,
+          "num_ctas": 1
+        },
+        "binary": "d11d47bec1582200239f721ba21b74e25cff65bd478b9c810680e91ca229adca"
+      },
+      "variants": {
+        "f1": {
+          "binary": "d11d47bec1582200239f721ba21b74e25cff65bd478b9c810680e91ca229adca",
+          "grid": [
+            2,
+            256,
+            16
+          ],
+          "us": [
+            66.7275,
+            66.737,
+            66.89750000000001,
+            66.8715,
+            66.86349999999999,
+            66.93,
+            66.774,
+            66.8835,
+            66.259,
+            66.723
+          ],
+          "speedup": {
+            "f1": 1.0,
+            "noop": 1.0008054197030165
+          }
+        },
+        "noop": {
+          "binary": "d11d47bec1582200239f721ba21b74e25cff65bd478b9c810680e91ca229adca",
+          "grid": [
+            2,
+            256,
+            16
+          ],
+          "us": [
+            66.8315,
+            66.96549999999999,
+            66.8785,
+            66.7525,
+            66.87299999999999,
+            66.935,
+            66.67099999999999,
+            67.2145,
+            66.782,
+            66.821
+          ],
+          "speedup": {
+            "f1": 0.9991956674334177,
+            "noop": 1.0
+          }
+        },
+        "gatey2": {
+          "binary": "8b917583fce7f6f7e68a1f78e4995c73571b28734c49c6f01ba7a33b14c20fed",
+          "grid": [
+            2,
+            128,
+            16
+          ],
+          "us": [
+            32.468500000000006,
+            32.6085,
+            32.5685,
+            32.382000000000005,
+            32.306,
+            32.5015,
+            32.340500000000006,
+            32.447,
+            32.227000000000004,
+            32.32
+          ],
+          "speedup": {
+            "f1": 2.0603024735471207,
+            "noop": 2.061470162578771
+          }
+        },
+        "gatey4": {
+          "binary": "00c57fb767d582024e8dd6c85d9e7c8e363af58fa62c8297273047f3d8008f92",
+          "grid": [
+            2,
+            64,
+            16
+          ],
+          "us": [
+            16.831000000000003,
+            16.7685,
+            16.866,
+            16.773,
+            16.8145,
+            16.799,
+            16.820500000000003,
+            16.7535,
+            16.674500000000002,
+            16.874499999999998
+          ],
+          "speedup": {
+            "f1": 3.975105240487608,
+            "noop": 3.978431116125171
+          }
+        },
+        "gatey8": {
+          "binary": "eb3853e41b751f0e085e1bf5364e1d6a6ef69d6823756a1fda43109198251bf7",
+          "grid": [
+            2,
+            32,
+            16
+          ],
+          "us": [
+            12.3625,
+            12.3275,
+            12.1645,
+            12.178,
+            12.126999999999999,
+            12.1445,
+            11.993,
+            11.8705,
+            12.1745,
+            12.115
+          ],
+          "speedup": {
+            "f1": 5.503437040933929,
+            "noop": 5.5046952595154455
+          }
+        }
+      },
+      "output_hashes": {
+        "output_ptr": "e269fc63412e53beda7473cca1083fca45f593cc51f6004fdd057bb50f81703c"
+      },
+      "checks": {
+        "f1": {
+          "exact": true,
+          "outputs": {
+            "output_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        },
+        "noop": {
+          "exact": true,
+          "outputs": {
+            "output_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        },
+        "gatey2": {
+          "exact": true,
+          "outputs": {
+            "output_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        },
+        "gatey4": {
+          "exact": true,
+          "outputs": {
+            "output_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        },
+        "gatey8": {
+          "exact": true,
+          "outputs": {
+            "output_ptr": {
+              "numel": 2097152,
+              "nonzero": 2097152
+            }
+          }
+        }
+      }
+    }
+  }
+}

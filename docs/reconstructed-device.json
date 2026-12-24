@@ -1,0 +1,438 @@
+{
+  "mode": "reconstructed",
+  "correctness_only": true,
+  "attempts": [
+    {
+      "case": "fl019",
+      "seed": 14004,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "3",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "5c2bec0436a9718b7040ccd35acad1cd02e33e4995fdb3f42e37b4af971c6895",
+      "report_sha256": "332439c3dd4737d3410b97cda72a64d26016a75c9a842a693288f8ea38b99e9f",
+      "binaries": {
+        "noop": "69d089e7508d15f93632a065f78da9b71bb3b0040a0839168e29e6ec6e8ed69d",
+        "f1": "69d089e7508d15f93632a065f78da9b71bb3b0040a0839168e29e6ec6e8ed69d",
+        "reconstructed": "8f4ff1a250f87d64f25ffc1b4a9cb51264855c80df7b47f8a9e9f51d608b7039"
+      },
+      "grids": {
+        "noop": [
+          8,
+          28,
+          1
+        ],
+        "f1": [
+          8,
+          28,
+          1
+        ],
+        "reconstructed": [
+          1,
+          28,
+          1
+        ]
+      },
+      "source_sha256": "75c2fb953b10bafeeff486eed4a0a3305cd94f27664bf0daea5affdcd3e273e0",
+      "generated_ttir_sha256": "c05e1bc2b1f01c6952d39e3146320f73fc405ba859670ed3aeb27853cbd6d11a"
+    },
+    {
+      "case": "fl020",
+      "seed": 14004,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "5c2bec0436a9718b7040ccd35acad1cd02e33e4995fdb3f42e37b4af971c6895",
+      "report_sha256": "9f25f3863bb9dc9004460235623b2b837d3705322c6beca16a15c567883a9568",
+      "binaries": {
+        "noop": "9cf3091cbd9ddb15d6c0801c82808df875de67d2ddb8bc2110ba44d8e9880f64",
+        "f1": "9ff39ffc6090713d6610c1ec27acc6d5ca4d060777cb2ec3b81615180b6be7dd",
+        "reconstructed": "f54e9cc015d7b38158fd961a9dde5deda2be9a1225a28b4ad1669ee8defbf9b2"
+      },
+      "grids": {
+        "noop": [
+          8,
+          28,
+          1
+        ],
+        "f1": [
+          8,
+          28,
+          1
+        ],
+        "reconstructed": [
+          2,
+          28,
+          1
+        ]
+      },
+      "source_sha256": "4e1167b728e53760bdd68ab996d0df71e58bbb8462fc58ab9b1e641370b0d088",
+      "generated_ttir_sha256": "7c070ffd599fbcddb007bfc2dc09c59864b8c2ab91f3316ecae150e52ebe1775"
+    },
+    {
+      "case": "fl042",
+      "seed": 14004,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "3",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "5c2bec0436a9718b7040ccd35acad1cd02e33e4995fdb3f42e37b4af971c6895",
+      "report_sha256": "2d0d5d5852119b5dad543fad1d070e7bcced359cf7fcf92ae663d2353d1b8eb2",
+      "binaries": {
+        "noop": "a2b42b7d8563f711c20cbf4ce9ef09d5b92cfdbecf1032ca9251307016465dc1",
+        "f1": "a2b42b7d8563f711c20cbf4ce9ef09d5b92cfdbecf1032ca9251307016465dc1",
+        "reconstructed": "405fdbd408e8e94eda3f1ef0b52c6ec69a3d5de320f1f828abd487c977fc7dba"
+      },
+      "grids": {
+        "noop": [
+          4,
+          28,
+          1
+        ],
+        "f1": [
+          4,
+          28,
+          1
+        ],
+        "reconstructed": [
+          1,
+          28,
+          1
+        ]
+      },
+      "source_sha256": "e3aef49534a5d81bd97a7f68e6c764ef3ad0d92045f754ca0bbb028ef983a880",
+      "generated_ttir_sha256": "3be8d2fbd28e50eb07673c37509e8442dfb09b5f83b249c60b76e54f592126d3"
+    },
+    {
+      "case": "gc028",
+      "seed": 40001,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "9b74cb61501555f08ce16d365c4d668482bfebba51010f6c5fc861b425702582",
+      "report_sha256": "6337be3dd669fc392ead9b82a85d7fd77571ad702a1c88326863bd951ef56904",
+      "binaries": {
+        "f1": "8e16e26d8f0a6b38450cea5ced1b3d18e28585ef3986d06624cafbb2d614ad51",
+        "noop": "8e16e26d8f0a6b38450cea5ced1b3d18e28585ef3986d06624cafbb2d614ad51",
+        "reconstructed": "30c45ae8c9c36d3be1623e1fce1326a464ef893fed0094629463b4efe0345b85"
+      },
+      "grids": {
+        "f1": [
+          14336,
+          1,
+          1
+        ],
+        "noop": [
+          14336,
+          1,
+          1
+        ],
+        "reconstructed": [
+          896,
+          1,
+          1
+        ]
+      },
+      "source_sha256": "4b3065c2d10e52d70f0dda04b8c13dce71ea705e23f5416c3fe17a8d3f5dbdaf",
+      "generated_ttir_sha256": "e868466dd24fea9df2f638de4f87ef81091d2972baf0507f64d4dfc64dbc9636"
+    },
+    {
+      "case": "gc029",
+      "seed": 41002,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "9b74cb61501555f08ce16d365c4d668482bfebba51010f6c5fc861b425702582",
+      "report_sha256": "4977c988fb196152dbc9461c4f26b59cb4b32703db1d0f7da484552e2565ac44",
+      "binaries": {
+        "f1": "fc9c6457d94d9c7c64407cef6aae1fbcb9372b333a315c3293644d2553a651e3",
+        "noop": "fc9c6457d94d9c7c64407cef6aae1fbcb9372b333a315c3293644d2553a651e3",
+        "reconstructed": "c3dce4e2f4009f3a1e3f76cf844f1dba3cefe2bdebdce006dd962af541ba298c"
+      },
+      "grids": {
+        "f1": [
+          14336,
+          1,
+          1
+        ],
+        "noop": [
+          14336,
+          1,
+          1
+        ],
+        "reconstructed": [
+          1792,
+          1,
+          1
+        ]
+      },
+      "source_sha256": "946b05ddb11d4eccff7d435fdadde3344be58e6cef16641788fec26ba3636195",
+      "generated_ttir_sha256": "a1dabc723ec21b108989d9b5680c118beaf32e837c12dc0e9bf5287fd34c8a10"
+    },
+    {
+      "case": "gc088",
+      "seed": 21373,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "9b74cb61501555f08ce16d365c4d668482bfebba51010f6c5fc861b425702582",
+      "report_sha256": "7278b6fb995e07acd6583b0acd077e4ef5c2cee4db8cfef946636aeb613e8baf",
+      "binaries": {
+        "f1": "51b2a5ebada414ab18590b8433dc6fb8190bee8214a78219eadaf897b6c57856",
+        "noop": "51b2a5ebada414ab18590b8433dc6fb8190bee8214a78219eadaf897b6c57856",
+        "reconstructed": "6b8d0b406b9306d9ba9835db04691326d2d1bbd275cee9646470902e297ab4b4"
+      },
+      "grids": {
+        "f1": [
+          1,
+          1792,
+          1
+        ],
+        "noop": [
+          1,
+          1792,
+          1
+        ],
+        "reconstructed": [
+          1,
+          56,
+          1
+        ]
+      },
+      "source_sha256": "fc19aa797eac8d0b2029cc775a4e216d6100895e4fa4c46bac11680ec9b6856b",
+      "generated_ttir_sha256": "d8b80bd9bdcc708629e3f593f01dcadaf0f010c8d0683b4c1b455ab98abbf8b4"
+    },
+    {
+      "case": "gc113",
+      "seed": 20006,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "da6458fa09aad14cc61e346193d667ceb04c31fb68449e02947cd28285353bfa",
+      "report_sha256": "d4dec18933356346d9198e761b3d90cb8ba72b46c7e6ddfade4b8b3c37c897e8",
+      "binaries": {
+        "f1": "405a4d70152be158f430049a6ef692107e0ecb7675f0bb08d2fe982008345a07",
+        "noop": "405a4d70152be158f430049a6ef692107e0ecb7675f0bb08d2fe982008345a07",
+        "reconstructed": "f22d7102365eeb411c5510b190a563151f33e4e650d7c81ff939f3a199df5672"
+      },
+      "grids": {
+        "f1": [
+          8,
+          128,
+          1
+        ],
+        "noop": [
+          8,
+          128,
+          1
+        ],
+        "reconstructed": [
+          8,
+          32,
+          1
+        ]
+      },
+      "source_sha256": "c3cb24573327adee2767f2e3d5ccb56465b2944b2e41b059759b80ccf26862cd",
+      "generated_ttir_sha256": "9dc63923f4462530be2bada7ba649a84c87c7a8787466b19d54f2ebb1244be1e"
+    },
+    {
+      "case": "lk003_4",
+      "seed": 4101,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "16c831ebf536caf5ad23260261d8318d7a577458ca8bb30095592bd7456de00a",
+      "report_sha256": "7b854b090c6a2ff6501d9c0340e4b3bbdb1cb927162a5ba4f9f1949cd8e6ffb4",
+      "binaries": {
+        "f1": "a0a47fa56fd71585f4c637ddcf18dafdacee9687d01482734e18cfebc9eca19a",
+        "noop": "a0a47fa56fd71585f4c637ddcf18dafdacee9687d01482734e18cfebc9eca19a",
+        "reconstructed": "7be541a5fd99173b12d68891a909f898ccb52bbf461cb70ea9c33aad74765751"
+      },
+      "grids": {
+        "f1": [
+          112,
+          1,
+          1
+        ],
+        "noop": [
+          112,
+          1,
+          1
+        ],
+        "reconstructed": [
+          28,
+          1,
+          1
+        ]
+      },
+      "source_sha256": "0e9513ed774857f481a95c3540eebce4b408f4ef8466e1ba349d1ddb8ad3ce54",
+      "generated_ttir_sha256": "361235617e70956b6d1787b645650cb9fd24134a34dae16fefd985a3a9cc3f05"
+    },
+    {
+      "case": "lk027_0",
+      "seed": 2005,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "16c831ebf536caf5ad23260261d8318d7a577458ca8bb30095592bd7456de00a",
+      "report_sha256": "105b42ae3866f1d263f220e0c49be640e6d29a99a64b81718fb802cedf57968c",
+      "binaries": {
+        "f1": "ef0a3a6ef6bfc0060db5678e6490e8109d706381f8ef7759f22e22b3ae82c1f3",
+        "noop": "ef0a3a6ef6bfc0060db5678e6490e8109d706381f8ef7759f22e22b3ae82c1f3",
+        "reconstructed": "a7a83d1d6e230feaaa0223506f2ac96cdd1e63c065958adb2388f478eafbf114"
+      },
+      "grids": {
+        "f1": [
+          1024,
+          1,
+          1
+        ],
+        "noop": [
+          1024,
+          1,
+          1
+        ],
+        "reconstructed": [
+          64,
+          1,
+          1
+        ]
+      },
+      "source_sha256": "2d6c55eb05a81a94dcd0183021a044cad01012ef68100a593a74fcf345877bca",
+      "generated_ttir_sha256": "1ef4ba0ac39be1b11e00a288647f1dc7e19007cc2d99c438d10ecf82d69bea0f"
+    },
+    {
+      "case": "sg002",
+      "seed": 14316,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "da6458fa09aad14cc61e346193d667ceb04c31fb68449e02947cd28285353bfa",
+      "report_sha256": "24c4cda26b12ddf4bf18562cc0c4ed737c970243eacdc616f2b8eabfde864018",
+      "binaries": {
+        "f1": "91728e73baf5cbb31d970b98084b490d95a30bdf16b42596a83d359a84609885",
+        "noop": "081e90cb99e70618e1dacf424b4a887c6c0151077af1c80c0b59212c9e5283f8",
+        "reconstructed": "fe18056fc80efb1af29b735e67fb58be39e5dc182af6daa1bb140e03cc18fca0"
+      },
+      "grids": {
+        "f1": [
+          28,
+          8,
+          1
+        ],
+        "noop": [
+          28,
+          8,
+          1
+        ],
+        "reconstructed": [
+          28,
+          2,
+          1
+        ]
+      },
+      "source_sha256": "0abe8cbdecc1b8adbb0c2b8cea54f8c6be3bba9a724e7313b314eff578c98825",
+      "generated_ttir_sha256": "cfc96968d85f3b7b7d6f21387142fcdf27aefe4a57615dcda7f41be00e405f0b"
+    },
+    {
+      "case": "sg002",
+      "seed": 14316,
+      "status": "invalid",
+      "error": "Incomplete or busy measurement",
+      "complete": true,
+      "quiet": false,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "da6458fa09aad14cc61e346193d667ceb04c31fb68449e02947cd28285353bfa",
+      "report_sha256": "8e43b51843fb48259a64c2335b8ab6b4342d787c87403060b6db4caa8a88b89a",
+      "binaries": {
+        "f1": "91728e73baf5cbb31d970b98084b490d95a30bdf16b42596a83d359a84609885",
+        "noop": "081e90cb99e70618e1dacf424b4a887c6c0151077af1c80c0b59212c9e5283f8",
+        "reconstructed": "1c069e65a2ad1f3aabd1cc5e361549f270d92367b740422464fbdc13113631d9"
+      },
+      "grids": {
+        "f1": [
+          28,
+          8,
+          1
+        ],
+        "noop": [
+          28,
+          8,
+          1
+        ],
+        "reconstructed": [
+          28,
+          2,
+          1
+        ]
+      },
+      "source_sha256": "0abe8cbdecc1b8adbb0c2b8cea54f8c6be3bba9a724e7313b314eff578c98825",
+      "generated_ttir_sha256": "c0fe273cb74a1098ea2a536704b45d01d163dfbbb1f18291b1098ffe949da1a1"
+    },
+    {
+      "case": "vl012",
+      "seed": 21337,
+      "status": "correct",
+      "error": null,
+      "complete": true,
+      "quiet": true,
+      "physical_card": "0",
+      "device": "Ascend950PR_9579",
+      "script_sha256": "9b74cb61501555f08ce16d365c4d668482bfebba51010f6c5fc861b425702582",
+      "report_sha256": "b807caf285aba754a1bd7eea8fdd9d1186cbdf2871c0e3a50d9298deec185ff7",
+      "binaries": {
+        "f1": "436016443f8d08305b88c802fb376f8703c90a50b973f67fcdbcad04a9f67694",
+        "noop": "436016443f8d08305b88c802fb376f8703c90a50b973f67fcdbcad04a9f67694",
+        "reconstructed": "1d5c3f902d0b41e245d425f6508144049af0827bbc05d3a5c1706406d2025c47"
+      },
+      "grids": {
+        "f1": [
+          56,
+          8,
+          1
+        ],
+        "noop": [
+          56,
+          8,
+          1
+        ],
+        "reconstructed": [
+          7,
+          8,
+          1
+        ]
+      },
+      "source_sha256": "6ffd029737703f6cb9cfbdaabc236ee76a84f6e741e15554882cde6ee9a3eef5",
+      "generated_ttir_sha256": "66731d09f09dcd841680d0f7dbb1c752956072d86ce5a2924d57de725864a074"
+    }
+  ]
+}

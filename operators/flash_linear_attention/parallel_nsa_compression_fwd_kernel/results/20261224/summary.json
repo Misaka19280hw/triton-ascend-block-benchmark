@@ -1,0 +1,14 @@
+{
+  "case": "gc098",
+  "source": "historical",
+  "device": "Ascend950PR_9579",
+  "unit": "us",
+  "timing_file": "timings.json",
+  "batches": 10,
+  "samples_per_batch": 16,
+  "speedup": 2.3361174242668628,
+  "passed_pairs": 10,
+  "threshold": 2,
+  "review": "前 15 个时间位置逐个执行，其余 1008 个沿 X 每 16 个一组。单个 KV 头、每个位置 16 个查询头，组内 (t+1)//64 相等。保留原有因果判断、归约和空前缀写回。",
+  "mode_change": null
+}

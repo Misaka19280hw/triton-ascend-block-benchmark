@@ -1,0 +1,66 @@
+{
+  "order": [
+    "logits",
+    "target_logits",
+    "loss",
+    "s_logits",
+    "s_loss",
+    "reduction",
+    "N",
+    "V",
+    "BV"
+  ],
+  "args": {
+    "logits": {
+      "dtype": "torch.float32",
+      "shape": [
+        4096,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        1
+      ]
+    },
+    "target_logits": {
+      "dtype": "torch.float32",
+      "shape": [
+        4096,
+        64
+      ],
+      "storage_offset": 0,
+      "stride": [
+        64,
+        1
+      ]
+    },
+    "loss": {
+      "dtype": "torch.float32",
+      "shape": [
+        4096
+      ],
+      "storage_offset": 0,
+      "stride": [
+        1
+      ]
+    },
+    "s_logits": 64,
+    "s_loss": 1,
+    "reduction": "batchmean",
+    "N": 4096,
+    "V": 64,
+    "BV": 64
+  },
+  "options": {
+    "num_warps": 32
+  },
+  "writes": [
+    "logits",
+    "loss"
+  ],
+  "restore": [
+    "logits"
+  ],
+  "seed": 21124
+}
